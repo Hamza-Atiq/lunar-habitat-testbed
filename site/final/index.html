@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
+[hidden] { display: none !important; }
 /* Layout: a cover (photo hero + one picture card per topic, grouped Paper / Our check / Our extension) and short
    picture-first topic pages, one shown at a time by #hash. Deeper material sits behind "Show the details".
    Deliberate single look: night header and hero, dust-grey reading pages. Every color is set explicitly. */
@@ -512,7 +513,7 @@ footer a { color: var(--night-mute); }
   <div class="wrap">
     <a class="back" href="#home">← All topics</a>
     <h1>Try the model</h1>
-    <p class="lead">Choose the backup modules and the mission length. This uses the paper's own equations (15)–(17) and Table I.</p>
+    <p class="lead">Choose the backup modules and the mission length. This uses the paper's own equations (15)–(17) and Table I. <span class="tag p">p. 6, 9</span> <span class="tag c">Our check</span></p>
     <div class="two">
       <div style="display:flex;flex-direction:column;gap:14px">
         <div class="controls">
@@ -524,6 +525,7 @@ footer a { color: var(--night-mute); }
         <div class="controls"><label for="tms">Mission (years)</label><input id="tms" type="number" min="0.1" max="5" step="0.1" value="1" style="width:76px"><button class="btn" id="rst" type="button">Reset</button></div>
         <div><div class="big" id="rv">–</div><p id="rtxt"></p></div>
         <p class="cap">Baseline 2, 9, 3, 2 for one year gives 0.951539 (the paper prints 0.951). Try 1.5 years: it drops below 0.95, and the paper's Case 5 needs 5, 25, 4, 3.</p>
+        <p class="cap">Picture: each column is a system; each row within it is one module, and each square one of its parts. Gold marks parts (2,1) and (3,4), the two parts our extension follows.</p>
       </div>
       <div class="art"><svg id="habcalc" data-pic="calc" viewBox="0 0 900 290" role="img" aria-label="The modules you chose"></svg></div>
     </div>
@@ -568,7 +570,7 @@ var T7 = [[0.951,1613573,0.0,"2,9,3,2","1,1",4,2093],[0.910,1346098,-16.6,"2,7,2
 var T3 = {"1,1":[0,0,0,0,0,1,1,1],"1,5":[0,0,0,0,0,0,1,2],"1,8":[0,0,0,0,0,0,1,1],"2,1":[0,0,0,0,0,0,1,0],"2,2":[0,0,0,0,0,0,0,0],"2,3":[0,0,0,0,0,1,0,0],"2,4":[0,0,0,0,0,0,0,0],"2,5":[0,0,0,0,0,0,0,0],"3,3":[0,0,0,0,0,0,0,0],"3,6":[0,0,0,0,0,0,0,0],"4,1":[0,0,0,0,0,1,0,1],"4,2":[0,0,0,0,0,0,0,1],"4,3":[0,0,1,1,0,0,0,0],"4,5":[0,0,0,0,0,0,0,2]};
 var T4 = {"1,2":[0,0,0,1,0,0,0],"1,4":[0,0,0,0,0,0,2],"1,5":[0,1,0,1,2,2,1],"1,8":[0,0,0,0,1,1,1],"4,2":[0,0,0,0,0,0,1],"4,5":[0,0,0,0,0,0,1]};
 var NODES = {EES:[60,350], LEO:[190,260], GTO:[360,120], GEO:[360,380], EML1:[600,140], EML2:[720,70], "EML4/5":[560,390], LLO:[800,270], LSP:[900,370]};
-var ARCS = [["EES","LEO","9.4"],["LEO","GTO","2.73 / 2.50"],["GTO","GEO","1.83"],["GTO","EML1","1.27"],["GTO","LLO","1.54"],["GTO","EML2","0.93"],["GTO","EML4/5","1.47"],["LEO","GEO","4.33"],["GEO","EML4/5","1.71"],["GEO","EML1","1.38"],["GEO","LLO","2.05"],["EML1","EML4/5","0.33"],["EML1","EML2","0.14"],["EML1","LLO","0.64"],["EML4/5","EML2","0.34"],["EML2","LLO","0.64"],["EML4/5","LLO","0.98"],["LEO","LLO","4.04"],["LEO","EML1","3.77 / 4.54"],["LEO","EML4/5","3.97 / 4.81"],["LEO","EML2","3.43 / 3.64"],["LLO","LSP","1.87"]];
+var ARCS = [["EES","LEO","9.4"],["LEO","GTO","2.73 / 2.50"],["GTO","GEO","1.83"],["GTO","EML1","1.27"],["GTO","LLO","1.54"],["GTO","EML2","0.93"],["GTO","EML4/5","1.47",0.7],["LEO","GEO","4.33"],["GEO","EML4/5","1.71"],["GEO","EML1","1.38",0.65],["GEO","LLO","2.05"],["EML1","EML4/5","0.33"],["EML1","EML2","0.14"],["EML1","LLO","0.64"],["EML4/5","EML2","0.34"],["EML2","LLO","0.64"],["EML4/5","LLO","0.98"],["LEO","LLO","4.04"],["LEO","EML1","3.77 / 4.54"],["LEO","EML4/5","3.97 / 4.81"],["LEO","EML2","3.43 / 3.64"],["LLO","LSP","1.87"]];
 var ROUTE = ["EES","LEO","GTO","LLO","LSP"];
 /* our Q2 headline: results/q2/q2_table_g9.json, 1 - U_hab mean, R = 32,000 per policy */
 var Q2 = [["All at once","every kind of part",0.931835,0.921959],["Spread evenly","every kind of part",0.999999,0.999994],["Spread evenly","2 earliest kinds only",1.000000,0.958612],["Spread by habitat","every kind of part",0.979632,0.984859],["Spread by habitat","2 earliest kinds only",0.986281,0.945772],["Random dates","every kind of part",0.999933,0.999931],["Random dates","2 earliest kinds only",0.999994,0.958838],["Base already running for years","comparison",0.999930,0.999932]];
@@ -595,7 +597,7 @@ var pics = {
     clear(s);
     function on(a, b) { var i = ROUTE.indexOf(a), j = ROUTE.indexOf(b); return hiRoute && i >= 0 && j >= 0 && Math.abs(i - j) === 1; }
     ARCS.forEach(function (r) { var A = NODES[r[0]], B = NODES[r[1]]; el("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: on(r[0], r[1]) ? "#E2B04A" : "#9AA3B2", "stroke-width": on(r[0], r[1]) ? 5 : 1.4 }, s); });
-    ARCS.forEach(function (r) { var A = NODES[r[0]], B = NODES[r[1]], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, w = r[2].length * 6.6 + 8, h = on(r[0], r[1]);
+    ARCS.forEach(function (r) { var A = NODES[r[0]], B = NODES[r[1]], f = r[3] || 0.5, mx = A[0] + (B[0] - A[0]) * f, my = A[1] + (B[1] - A[1]) * f, w = r[2].length * 6.6 + 8, h = on(r[0], r[1]);
       el("rect", { x: mx - w / 2, y: my - 9, width: w, height: 17, rx: 3, fill: h ? "#FFF3D6" : "#FFFFFF", stroke: h ? "#E2B04A" : "#D5D9DF" }, s);
       txt(s, mx, my + 4, r[2], { "text-anchor": "middle", "font-size": 11.5, "font-family": "IBM Plex Mono, monospace" }); });
     for (var k in NODES) { var P = NODES[k], surf = k === "EES" || k === "LSP";
@@ -662,7 +664,7 @@ var pics = {
     var pts = [["GA1", 1596, 0.999895, -1], ["GB1 = GA2", 1595, 0.999903, 1], ["GA4", 1599, 0.99996, 1], ["GB4", 1606, 0.99996, 1], ["GA6", 1606, 0.999982, -1]];
     var W = 520, H = 280, L = 74, B = 40, xs = function (m) { return L + (m - 1592) / 16 * (W - L - 16); }, ys = function (a) { return H - B - (a - 0.99988) / 0.00011 * (H - B - 16); };
     for (var a = 0.99988; a <= 0.999991; a += 0.00002) { el("line", { x1: L, x2: W - 16, y1: ys(a), y2: ys(a), stroke: "#E3E6EB" }, s); txt(s, L - 6, ys(a) + 4, a.toFixed(5), { "text-anchor": "end", "font-size": 11, fill: "#5B6575" }); }
-    for (var m = 1592; m <= 1608; m += 4) txt(s, xs(m), H - B + 16, fmt(m), { "text-anchor": "middle", "font-size": 11, fill: "#5B6575" });
+    for (var m = 1592; m <= 1608; m += 4) txt(s, xs(m), H - B + 16, fmt(m), { "text-anchor": m === 1592 ? "start" : "middle", "font-size": 11, fill: "#5B6575" });
     txt(s, (W + L) / 2, H - 4, "total mass (t)", { "text-anchor": "middle", "font-size": 12, fill: "#5B6575" });
     txt(s, 12, 14, "uptime", { "font-size": 12, fill: "#5B6575" });
     pts.forEach(function (p) { var gb = p[0].indexOf("GB") === 0; el("circle", { cx: xs(p[1]), cy: ys(p[2]), r: 6, fill: gb ? "#FFFFFF" : "#1F5FA8", stroke: "#1F5FA8", "stroke-width": 2 }, s);
@@ -676,7 +678,7 @@ var pics = {
   },
   cases: function (s) {
     clear(s);
-    var T = caseHi ? T7 : T6, W = 560, rowH = 21, top = 18, L = 64, R = 18, H = top + T.length * rowH + 30, lo = -40, hi = 130;
+    var T = caseHi ? T7 : T6, W = 560, rowH = 21, top = 18, L = 64, R = 18, H = top + T.length * rowH + 30, lo = -60, hi = 130;
     s.setAttribute("viewBox", "0 0 " + W + " " + H);
     var xs = function (v) { return L + (v - lo) / (hi - lo) * (W - L - R); };
     for (var v = -40; v <= 120; v += 40) { el("line", { x1: xs(v), x2: xs(v), y1: top - 6, y2: H - 26, stroke: v === 0 ? "#18202C" : "#E3E6EB" }, s); txt(s, xs(v), H - 10, (v > 0 ? "+" : "") + v + "%", { "text-anchor": "middle", "font-size": 11, fill: "#5B6575" }); }
@@ -805,7 +807,10 @@ function explorer() {
 }
 function calculator() {
   var ids = ["n1", "n2", "n3", "n4"];
-  function calc() { var nv = ids.map(function (id) { return Math.max(1, Math.min(40, Math.round(+$("#" + id).value || 1))); }), t = Math.max(.05, +$("#tms").value || 1), r = RLH(nv, t);
+  function calc() {
+    var bad = ids.concat(["tms"]).filter(function (id) { var e = $("#" + id), v = e.value === "" ? NaN : +e.value; return !(v >= +e.min && v <= +e.max) || (id !== "tms" && v !== Math.round(v)); });
+    if (bad.length) { $("#rv").textContent = "—"; $("#rtxt").textContent = "Enter whole numbers of modules (WRM, OGM, TCM 1–12; ARM 1–40) and a mission length of 0.1–5 years."; clear($("#habcalc")); return; }
+    var nv = ids.map(function (id) { return Math.max(1, Math.min(40, Math.round(+$("#" + id).value || 1))); }), t = Math.max(.05, +$("#tms").value || 1), r = RLH(nv, t);
     $("#rv").textContent = r.toFixed(6);
     $("#rtxt").innerHTML = "Chance no system loses all its modules in " + t + " year" + (t === 1 ? "" : "s") + ". " + (r >= .95 ? "<b style='color:#1E7A4D'>Meets</b>" : "<b style='color:#A2421F'>Does not meet</b>") + " the paper's 0.95 requirement.";
     pics.habs($("#habcalc"), nv); }
