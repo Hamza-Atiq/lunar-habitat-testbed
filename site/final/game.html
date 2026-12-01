@@ -420,7 +420,8 @@ th { color: var(--mute); font-weight: 600; }
     g.fillStyle = "#141D2E"; g.fillRect(0, 0, W, H);
     g.strokeStyle = "#26344F"; g.fillStyle = "#93A0B5"; g.font = "12px 'IBM Plex Mono', monospace";
     [0, .5, 1].forEach(function (v) { var y = T + (1 - v) * (H - T - B); g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); g.fillText(Math.round(v * 100) + "%", 2, y + 4); });
-    [0, 90, 180, 270, 365].forEach(function (d) { g.fillText("day " + d, L + d / DAYS * (W - L - R) - (d ? 30 : 0), H - 5); });
+    [0, 90, 180, 270, 365].forEach(function (d) { g.textAlign = d === 0 ? "left" : d === 365 ? "right" : "center"; g.fillText("day " + d, L + d / DAYS * (W - L - R), H - 5); });
+    g.textAlign = "left";
     series.forEach(function (s) {
       if (!s.hist.length) return;
       g.beginPath(); s.hist.forEach(function (p, i) { var x = L + p[0] / DAYS * (W - L - R), y = T + (1 - p[1]) * (H - T - B); i ? g.lineTo(x, y) : g.moveTo(x, y); });

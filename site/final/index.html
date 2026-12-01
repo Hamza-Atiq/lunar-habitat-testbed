@@ -172,7 +172,7 @@ footer a { color: var(--night-mute); }
     </ul>
     <details><summary>Show the details</summary><div class="in">
       <h3>The three contributions <span class="tag p">p. 2</span></h3>
-      <ul class="pts"><li>One model for launch vehicle, habitat availability, spares and on-orbit maintenance.</li><li>A repair shop in low Earth orbit (LEO) that rebuilds failed parts for the Moon base.</li><li>An exact solver (spatial branch-and-bound with piecewise linearization) for the hard, non-convex model.</li></ul>
+      <ul class="pts"><li>One model for launch vehicle, habitat availability, spares and on-orbit maintenance.</li><li>A repair shop in low Earth orbit (LEO) that rebuilds failed parts for the Moon base.</li><li>A global solver (spatial branch-and-bound with piecewise linearization) for the hard, non-convex model.</li></ul>
       <h3>What was missing before <span class="tag p">p. 2–3</span></h3>
       <p>The authors note that most space redundancy models assume static or exponential (constant-rate) failures and treat redundancy apart from maintenance and the launch vehicle. Several identical habitats form the base; the paper uses "LH" (lunar habitat) and "ECLSS" (life support) for the same system.</p>
     </div></details>
@@ -180,7 +180,7 @@ footer a { color: var(--night-mute); }
   </div>
 </section>
 
-<section class="page" data-view="route" data-group="p" data-title="Earth to the Moon" data-blurb="Nine stops, one best route, a four-stage rocket" data-pic="net">
+<section class="page" data-view="route" data-group="p" data-title="Earth to the Moon" data-blurb="Nine stops, the authors' route, a four-stage rocket" data-pic="net">
   <div class="wrap">
     <a class="back" href="#home">← All topics</a>
     <h1>Earth to the Moon</h1>
@@ -190,7 +190,7 @@ footer a { color: var(--night-mute); }
       <div class="cap">Our redraw of the paper's Fig. 1 from its labels (km/s). Pairs like "2.73 / 2.50" are two one-way links; which way each points is our reading.</div></div>
     <ul class="pts">
       <li>2 surface stops (Earth, the lunar south pole) and 7 orbits.<span class="tag p">p. 3</span></li>
-      <li>Best route: Earth → low Earth orbit → transfer orbit → low lunar orbit → south pole.<span class="tag p">p. 11</span></li>
+      <li>Route chosen by the authors: Earth → low Earth orbit → transfer orbit → low lunar orbit → south pole.<span class="tag p">p. 11</span> Under our reading of the printed equations and Fig. 1, a route through EML2 would be lighter (see "Checking the math").<span class="tag c">Our check</span></li>
       <li>Four stages: methane-oxygen first, hydrogen-oxygen above.<span class="tag p">p. 11</span></li>
     </ul>
     <details><summary>Show the details</summary><div class="in">
@@ -234,7 +234,7 @@ footer a { color: var(--night-mute); }
         <tr><th>Symbol</th><th>Plain meaning</th></tr>
         <tr><td>n<sub>u</sub>, k<sub>u</sub></td><td>Modules installed in system u; how many must work</td></tr>
         <tr><td>b</td><td>Number of habitats</td></tr>
-        <tr><td>α, β</td><td>Wear scale and wear-out shape of a part (the paper writes the shape as b<sub>uv</sub>)</td></tr>
+        <tr><td>α, β</td><td>Wear rate (inverse scale, per year; the usual Weibull scale is 1/α) and wear-out shape of a part (the paper writes the shape as b<sub>uv</sub>)</td></tr>
         <tr><td>τ<sub>uv</sub>, s<sub>uv</sub></td><td>Planned replacement age; spares stocked, per kind of part</td></tr>
         <tr><td>p, r</td><td>Renewal servers on the Moon; repair servers in LEO</td></tr>
         <tr><td>t<sub>MS</sub>, t<sub>ML</sub></td><td>Mission length; one-way cargo trip LEO ↔ Moon</td></tr>
@@ -292,7 +292,7 @@ footer a { color: var(--night-mute); }
       <li>Goal 1: keep life support up as much as possible (availability).<span class="tag p">p. 7</span></li>
       <li>Goal 2: launch as little total mass as possible.<span class="tag p">p. 7</span></li>
       <li>It decides together: backups, spares, replacement ages, shop servers, route, stages and fuels.<span class="tag p">p. 7</span></li>
-      <li>Solved two ways: an exact method in Gurobi and a genetic algorithm.<span class="tag p">p. 8–9</span></li>
+      <li>Solved two ways: branch-and-bound in Gurobi and a genetic algorithm.<span class="tag p">p. 8–9</span></li>
     </ul>
     <details><summary>Show the details: rules and solvers</summary><div class="in">
       <h3>The rules, in plain words <span class="tag p">p. 7–8</span></h3>
@@ -304,7 +304,7 @@ footer a { color: var(--night-mute); }
         <li>One fuel per stage (44); repair servers ≤ shop capacity (45); at least k modules (46); variable ranges (47)–(51).</li>
       </ul>
       <h3>How it is solved <span class="tag p">p. 8–9</span></h3>
-      <p><b>Exact method (GB):</b> spatial branch-and-bound with McCormick envelopes and piecewise-linear (SOS2) approximations, in Gurobi 13.0. <b>Genetic algorithm (GA):</b> for each availability target, a population evolves by tournament selection, crossover, ±1 mutation and elitism; rule breaks are penalized. Both ran on a 7th-generation Intel Core i5 with 16 GB RAM (p. 9).</p>
+      <p><b>Branch-and-bound (GB):</b> spatial branch-and-bound with McCormick envelopes and piecewise-linear (SOS2) approximations, in Gurobi 13.0. The paper states global optimality "within prescribed tolerances" for this approximated model (p. 8). <b>Genetic algorithm (GA):</b> for each availability target, a population evolves by tournament selection, crossover, ±1 mutation and elitism; rule breaks are penalized. Both ran on a 7th-generation Intel Core i5 with 16 GB RAM (p. 9).</p>
     </div></details>
     <div class="next"><a href="#shops">← Repairs and spares</a><a href="#results">The paper's results →</a></div>
   </div>
@@ -331,7 +331,7 @@ footer a { color: var(--night-mute); }
     </ul>
     <details><summary>Show the details: spares tables, replacement ages</summary><div class="in">
       <p>Both methods give similar results between 0.99988 and 0.99996 uptime; between 0.99996 and 0.99998 the GA finds lighter designs (GA4 1,599 t vs GB4 1,606 t). All designs reach reliability 0.951 (p. 10).</p>
-      <div class="seg" role="group" aria-label="Spares table"><button id="sp-ga" aria-pressed="true">GA (Table III)</button><button id="sp-gb" aria-pressed="false">Exact method (Table IV)</button></div>
+      <div class="seg" role="group" aria-label="Spares table"><button id="sp-ga" aria-pressed="true">GA (Table III)</button><button id="sp-gb" aria-pressed="false">Branch-and-bound (Table IV)</button></div>
       <div class="tbl"><table id="sp"></table></div>
       <p class="cap">Source: Abedin &amp; Jin 2026, Tables III–IV (p. 10). Below 0.999971 at most one spare per kind of part is needed. Both methods spare parts (1,5), (1,8), (4,2) and (4,5).</p>
       <p>Planned replacement ages (Figs. 7–8): for parts (1,5) and (4,5) they grow with uptime; for (2,1) and (3,4) they stay about the same (p. 10–11).</p>
@@ -356,7 +356,7 @@ footer a { color: var(--night-mute); }
         <li><b>Half-year mission:</b> −36% mass.<span class="tag p">p. 11</span></li>
         <li><b>1.5-year mission:</b> +123%; 5, 25, 4, 3 modules; two repair servers; no spares.<span class="tag p">p. 11</span></li>
         <li><b>10 habitats instead of 5:</b> +98%; 4 spares.<span class="tag p">p. 11</span></li>
-        <li><b>Part (2,1) wearing out 10× slower</b> (scale α 0.950 → 0.095): −31%; ARM needs 2 modules, not 9.<span class="tag p">p. 11–12</span></li>
+        <li><b>Part (2,1) wearing out 10× slower</b> (wear rate α 0.950 → 0.095 per year): −31%; ARM needs 2 modules, not 9.<span class="tag p">p. 11–12</span></li>
       </ul>
     </div>
     <div class="next"><a href="#results">← The paper's results</a><a href="#conclusions">Conclusions →</a></div>
@@ -397,7 +397,7 @@ footer a { color: var(--night-mute); }
     <h1>Checking the math <span class="tag c">Our check</span></h1>
     <p class="lead">We independently recomputed the paper's equations and published table entries where its inputs allow, in Python. A second, independent checker (OpenAI Codex) recomputed the key items: the 36 reliability and 36 mass-change entries and the rocket questions; it also built the second simulator (1,280 of 1,280 comparisons agree).</p>
     <div class="nums">
-      <div class="num"><b>36/36</b><span>reliability values match (paper truncates to 3 decimals)</span></div>
+      <div class="num"><b>36/36</b><span>reliability values agree within 0.001 (32 match truncation, 4 match rounding)</span></div>
       <div class="num"><b>36/36</b><span>mass-change values match</span></div>
       <div class="num"><b>1,540.6 h</b><span>shortest replacement age (paper: 1,540 h)</span></div>
     </div>
@@ -417,7 +417,7 @@ footer a { color: var(--night-mute); }
     </table></div>
     <details><summary>Show the details</summary><div class="in">
       <ul class="pts">
-        <li>The baseline reliability is 0.951539. It would round to 0.952; the paper prints 0.951, so it appears to truncate.</li>
+        <li>The baseline reliability is 0.951539. It would round to 0.952, but the paper prints 0.951. Across all 36 values, 32 match cutting off after 3 decimals and 4 (Cases 2 and 4 in both tables) match ordinary rounding, so the paper's rounding is not consistent. All 36 agree within 0.001.</li>
         <li>The LEO rocket (24.68 t) reproduces if Earth-to-LEO is about 9.3 km/s instead of 9.4.</li>
         <li>We tried 80 other readings of the rocket equations; none gives 1,499.95 t.</li>
         <li>Stock-out formula (19) at zero spares gives 0.917 where every demand must wait; for one or more spares our simulation agrees with it.</li>
@@ -435,7 +435,7 @@ footer a { color: var(--night-mute); }
     <a class="back" href="#home">← All topics</a>
     <h1>Our virtual habitat <span class="tag c">Our check</span></h1>
     <p class="lead">A computer model that follows every part in all five habitats, hour by hour.</p>
-    <div class="art"><svg class="pic" data-pic="shield" viewBox="0 0 800 220" role="img" aria-label="Three safeguards: fingerprinted files, two independent builds, same luck for every policy"></svg></div>
+    <div class="art"><svg class="pic" data-pic="shield" viewBox="0 0 800 220" role="img" aria-label="Three safeguards: fingerprinted files, two independent builds, the same random seeds for every policy"></svg></div>
     <ul class="pts">
       <li>Parts age, break, get swapped, queue at the shops and fly back.</li>
       <li>Each scenario is replayed many times with different luck: 250 times per design in the first design screen, 32,000 times per policy in the staggering test.</li>
@@ -476,7 +476,7 @@ footer a { color: var(--night-mute); }
   <div class="wrap">
     <a class="back" href="#home">← All topics</a>
     <h1>Spreading the work <span class="tag x">Our extension</span></h1>
-    <p class="lead">Service identical parts on different days, not all at once. It needs no extra spares or shop equipment.</p>
+    <p class="lead">Service identical parts on different days, not all at once. It needs no extra spares or shop servers at launch, but it brings some planned replacements forward.</p>
     <div class="two">
       <figure class="photo"><img src="img/ai-renewal-rush.jpg" alt="One worker at a bench in a Moon workshop, shelves and a cart full of worn units waiting" loading="lazy"><figcaption class="cap"><b>All at once:</b> worn parts pile up at the one renewal server.</figcaption></figure>
       <figure class="photo"><img src="img/ai-renewal-calm.jpg" alt="The same Moon workshop with empty shelves and only one unit waiting" loading="lazy"><figcaption class="cap"><b>Staggered:</b> the same room with one unit waiting.</figcaption></figure>
@@ -486,9 +486,10 @@ footer a { color: var(--night-mute); }
     <div class="nums">
       <div class="num"><b>93%</b><span>uptime, year 1, all at once</span></div>
       <div class="num"><b>≈100%</b><span>uptime for 3 years, every kind of part spread out</span></div>
-      <div class="num"><b>0</b><span>extra spares or shop servers</span></div>
+      <div class="num"><b>0</b><span>extra spares or shop servers at launch</span></div>
+      <div class="num"><b>+40%</b><span>planned replacements in year 1 (+16% over 3 years)</span></div>
     </div>
-    <div class="art"><svg id="q2" viewBox="0 0 640 290" role="img" aria-label="Share of time a habitat's life support is down, first 3 years, by policy"></svg><div class="cap">Share of time a habitat is down (some system has no working module), first 3 years. 32,000 replays per policy.</div></div>
+    <div class="art"><svg id="q2" viewBox="0 0 640 290" role="img" aria-label="Share of time a habitat's life support is down, first 3 years, by policy"></svg><div class="cap">Average habitat: share of time it is down (some system has no working module), over the first 3 years. 32,000 replays per policy; 95% confidence intervals are within ±0.02 percentage points.</div></div>
     <ul class="pts">
       <li>Spreading only the 2 earliest parts helps in year 1 but not later: the other kinds come due together.</li>
       <li>Spreading "by habitat" still loses about 2%: inside one habitat, identical parts go for service together.</li>
@@ -496,7 +497,22 @@ footer a { color: var(--night-mute); }
     </ul>
     <details><summary>Show the details</summary><div class="in">
       <div class="tbl"><table id="q2t"></table></div>
-      <p>Design tested: the paper's baseline (2, 9, 3, 2 modules, one server per shop; 5 habitats, inferred from Case 16), one spare of every kind except parts (2,1) and (3,4), and replacement ages we reconstructed, since the paper does not print them.</p>
+      <p class="cap">"3 yr" = averaged over the first 3 years. "Uptime" is the average habitat's share of time with every system working. "Worst habitat" is the least-available of the 5 habitats in each replay, averaged. "Any outage" is the share of replays in which at least one habitat lost a system at least once, so an uptime near 100% does not mean zero risk.</p>
+      <h3>What staggering costs <span class="tag x">Our extension</span></h3>
+      <div class="tbl"><table>
+        <tr><th>Per replay, 5 habitats</th><th class="n">At once yr 1</th><th class="n">Spread yr 1</th><th class="n">At once 3 yr</th><th class="n">Spread 3 yr</th></tr>
+        <tr><td>Planned replacements</td><td class="n">219</td><td class="n">307</td><td class="n">787</td><td class="n">915</td></tr>
+        <tr><td>… of which brought forward by staggering</td><td class="n">0</td><td class="n">112</td><td class="n">0</td><td class="n">159</td></tr>
+        <tr><td>Breakdown replacements</td><td class="n">15.2</td><td class="n">14.9</td><td class="n">61.8</td><td class="n">62.1</td></tr>
+        <tr><td>Crew hours on replacements</td><td class="n">1,238</td><td class="n">1,639</td><td class="n">4,347</td><td class="n">5,048</td></tr>
+        <tr><td>Busiest week, crew hours</td><td class="n">140</td><td class="n">77</td><td class="n">172</td><td class="n">85</td></tr>
+        <tr><td>Longest renewal-shop queue, parts</td><td class="n">43.5</td><td class="n">13.3</td><td class="n">44.3</td><td class="n">16.5</td></tr>
+        <tr><td>Broken-part logistics mass, t</td><td class="n">21.3</td><td class="n">20.8</td><td class="n">89.2</td><td class="n">89.6</td></tr>
+        <tr><td>Launch + logistics mass of this design, t</td><td class="n">199.0</td><td class="n">198.5</td><td class="n">266.9</td><td class="n">267.2</td></tr>
+      </table></div>
+      <p class="cap">Staggering adds no spares or servers at launch, but brings first replacements forward: about 40% more planned replacements and 32% more crew hours in year 1 (16% each over 3 years). The work is spread out, so the busiest week is about half as heavy. Mass changes by under 0.3% (0.5 t lighter in year 1, 0.4 t heavier over 3 years; masses use the printed rocket equations). Source: our simulation, results/q2/q2_table_g9.json.</p>
+      <p>Design tested: the paper's baseline (2, 9, 3, 2 modules, one server per shop; 5 habitats, inferred from Case 16), one spare of every kind except parts (2,1) and (3,4) (22 spares, 780.6 kg; our reconstructed design, not the paper's spare allocation), and replacement ages we reconstructed, since the paper does not print them.</p>
+      <p><b>Replacement rule (our simulator):</b> a part due for planned replacement is taken out even if no spare is on the shelf; its module then waits. The paper's downtime formulas (eqs. 18–20) count the wait for a part but do not spell out this order. Postponing the replacement until a spare is available, or never switching off a system's last working module, are policies we have not yet tested.</p>
       <p><b>One setting differs from Table I:</b> we schedule part (3,5) (PM), as the paper's Figs. 7–8 suggest, while Table I lists it as CM. With it as CM, the first unspread part would come due at 12,864 h instead of 9,882 h. The mechanism stays the same; that variant is still to be run.</p>
       <p class="cap">"Down" means a system has no working module. A real crew would switch to backup supplies; it does not mean harm to the crew.</p>
     </div></details>
@@ -576,7 +592,7 @@ var T1 = {"1,1":[57.4,3.6,0.287,2.51,3.09,"CM"],"1,2":[39.3,3.8,0.128,1.71,6.98,
 "3,1":[46.5,2.5,0.168,1.18,5.62,"PM"],"3,2":[32.6,2.5,0.078,2.19,11.33,"CM"],"3,3":[36.8,2.4,0.103,2.00,8.64,"PM"],"3,4":[136.7,14.0,0.264,2.91,3.37,"PM"],"3,5":[34.6,0.8,0.205,2.59,4.25,"CM"],"3,6":[23.1,2.1,0.055,2.35,16.00,"CM"],
 "4,1":[5.1,2.1,0.023,1.60,39.56,"CM"],"4,2":[7.5,4.7,0.086,1.40,10.57,"PM"],"4,3":[12.5,5.0,0.019,1.39,49.05,"PM"],"4,4":[54.2,2.8,0.009,1.61,95.05,"CM"],"4,5":[11.9,5.2,0.060,3.34,14.93,"PM"]};
 var T2 = [["LH2-LOX",450,[0.09,0.12,0.13,0.14]],["RP1-LOX",350,[0.068,0.07,0.075,0.08]],["MMH-N2O4",310,[0.11,0.12,0.125,0.13]],["LCH4-LOX",355,[0.085,0.09,0.095,0.10]]];
-var T5 = ["Baseline","Reliability requirement 0.90","Reliability requirement 0.97","Mission 0.5 year","Mission 1.5 years","Repair-shop rocket ratio λ = 2","Repair-shop rocket ratio λ = 6","LEO ↔ Moon flight 10 days","LEO ↔ Moon flight 50 days","Renewal rate cut to 1/3 part/day","Repair rate raised to 1 part/day","Repair-shop capacity cut to 10","Cargo vehicle dry mass +100% (300 kg)","Renewal equipment −50% (200 kg)","Repair equipment −50% (300 kg)","Habitats 5 → 10","Hands-on swap time +100%","Part (2,1) wear scale 0.950 → 0.095"];
+var T5 = ["Baseline","Reliability requirement 0.90","Reliability requirement 0.97","Mission 0.5 year","Mission 1.5 years","Repair-shop rocket ratio λ = 2","Repair-shop rocket ratio λ = 6","LEO ↔ Moon flight 10 days","LEO ↔ Moon flight 50 days","Renewal rate cut to 1/3 part/day","Repair rate raised to 1 part/day","Repair-shop capacity cut to 10","Cargo vehicle dry mass +100% (300 kg)","Renewal equipment −50% (200 kg)","Repair equipment −50% (300 kg)","Habitats 5 → 10","Hands-on swap time +100%","Part (2,1) wear rate 0.950 → 0.095"];
 var T6 = [[0.951,1594997,0.0,"2,9,3,2","1,1",0,1540],[0.910,1310133,-17.9,"2,7,2,2","1,1",0,1390],[0.975,1781946,11.7,"3,9,3,2","1,1",0,1571],[0.980,1018546,-36.1,"2,3,2,2","1,1",0,1245],[0.952,3558987,123.1,"5,25,4,3","2,1",0,1850],[0.951,1585260,-0.6,"2,9,3,2","1,1",0,1564],[0.951,1605671,0.7,"2,9,3,2","1,1",0,1661],[0.951,1601680,0.4,"2,9,3,2","1,1",0,1746],[0.953,1690976,6.0,"3,7,3,2","1,1",12,1531],[0.951,1617684,1.4,"2,9,3,2","1,1",0,4738],[0.951,1595131,0.0,"2,9,3,2","1,1",0,1466],[0.951,1595343,0.0,"2,9,3,2","1,1",0,1636],[0.951,1652894,3.6,"2,9,3,2","1,1",0,1576],[0.951,1576930,-1.1,"2,9,3,2","1,1",0,1579],[0.951,1582662,-0.8,"2,9,3,2","1,1",0,1555],[0.951,3153655,97.7,"2,9,3,2","1,1",4,3091],[0.951,1596100,0.1,"2,9,3,2","1,1",0,1620],[0.959,1108362,-30.5,"2,2,3,2","1,1",0,3156]];
 var T7 = [[0.951,1613573,0.0,"2,9,3,2","1,1",4,2093],[0.910,1346098,-16.6,"2,7,2,2","1,1",6,1732],[0.975,1782939,10.5,"3,9,3,2","1,1",0,1518],[0.980,1054637,-34.6,"2,3,2,2","1,1",10,2770],[0.952,3559901,120.6,"5,25,4,3","2,1",0,1834],[0.953,1633714,1.2,"3,7,3,2","1,1",0,1419],[0.951,1683725,4.3,"2,9,3,2","1,1",6,1949],[0.953,1703196,5.6,"3,7,3,2","1,1",1,1387],[0.957,1916227,18.8,"4,7,3,2","1,1",24,1728],[0.951,1703799,5.6,"2,9,3,2","1,1",9,4756],[0.951,1609554,-0.2,"2,9,3,2","1,1",2,1782],[0.953,1643430,1.9,"3,7,3,2","1,1",0,1354],[0.951,1678445,4.0,"2,9,3,2","1,1",5,1595],[0.953,1624749,0.7,"3,7,3,2","1,1",0,1419],[0.953,1630524,1.1,"3,7,3,2","1,1",0,1421],[0.951,3199513,98.3,"2,9,3,2","1,2",7,3343],[0.953,1644303,1.9,"3,7,3,2","1,1",0,1328],[0.962,1156220,-28.3,"3,2,2,2","1,1",2,8116]];
 var T3 = {"1,1":[0,0,0,0,0,1,1,1],"1,5":[0,0,0,0,0,0,1,2],"1,8":[0,0,0,0,0,0,1,1],"2,1":[0,0,0,0,0,0,1,0],"2,2":[0,0,0,0,0,0,0,0],"2,3":[0,0,0,0,0,1,0,0],"2,4":[0,0,0,0,0,0,0,0],"2,5":[0,0,0,0,0,0,0,0],"3,3":[0,0,0,0,0,0,0,0],"3,6":[0,0,0,0,0,0,0,0],"4,1":[0,0,0,0,0,1,0,1],"4,2":[0,0,0,0,0,0,0,1],"4,3":[0,0,1,1,0,0,0,0],"4,5":[0,0,0,0,0,0,0,2]};
@@ -585,7 +601,7 @@ var NODES = {EES:[60,350], LEO:[190,260], GTO:[360,120], GEO:[360,380], EML1:[60
 var ARCS = [["EES","LEO","9.4"],["LEO","GTO","2.73 / 2.50"],["GTO","GEO","1.83"],["GTO","EML1","1.27"],["GTO","LLO","1.54"],["GTO","EML2","0.93"],["GTO","EML4/5","1.47",0.7],["LEO","GEO","4.33"],["GEO","EML4/5","1.71"],["GEO","EML1","1.38",0.65],["GEO","LLO","2.05"],["EML1","EML4/5","0.33"],["EML1","EML2","0.14"],["EML1","LLO","0.64"],["EML4/5","EML2","0.34"],["EML2","LLO","0.64"],["EML4/5","LLO","0.98"],["LEO","LLO","4.04"],["LEO","EML1","3.77 / 4.54"],["LEO","EML4/5","3.97 / 4.81"],["LEO","EML2","3.43 / 3.64"],["LLO","LSP","1.87"]];
 var ROUTE = ["EES","LEO","GTO","LLO","LSP"];
 /* our Q2 headline: results/q2/q2_table_g9.json, 1 - U_hab mean, R = 32,000 per policy */
-var Q2 = [["All at once","every kind of part",0.931835,0.921959],["Spread evenly","every kind of part",0.999999,0.999994],["Spread evenly","2 earliest kinds only",1.000000,0.958612],["Spread by habitat","every kind of part",0.979632,0.984859],["Spread by habitat","2 earliest kinds only",0.986281,0.945772],["Random dates","every kind of part",0.999933,0.999931],["Random dates","2 earliest kinds only",0.999994,0.958838],["Base already running for years","comparison",0.999930,0.999932]];
+var Q2 = [["All at once","every kind of part",0.931835,0.921959,0.870277,1.0000],["Spread evenly","every kind of part",0.999999,0.999994,0.999968,0.0664],["Spread evenly","2 earliest kinds only",1.000000,0.958612,0.929583,1.0000],["Spread by habitat","every kind of part",0.979632,0.984859,0.974938,1.0000],["Spread by habitat","2 earliest kinds only",0.986281,0.945772,0.917915,1.0000],["Random dates","every kind of part",0.999933,0.999931,0.999666,0.2204],["Random dates","2 earliest kinds only",0.999994,0.958838,0.929215,1.0000],["Base already running for years","comparison",0.999930,0.999932,0.999675,0.2867]];
 
 /* ---------------- helpers ---------------- */
 var NS = "http://www.w3.org/2000/svg", $ = function (s) { return document.querySelector(s); };
@@ -715,7 +731,7 @@ var pics = {
   },
   shield: function (s) {
     clear(s);
-    [["Fingerprinted files", "Every result tied to the code that made it"], ["Two independent builds", "Built apart, compared after"], ["Same luck for every policy", "Differences come from the policy"]].forEach(function (r, i) { var x = 20 + i * 262;
+    [["Fingerprinted files", "Every result tied to the code that made it"], ["Two independent builds", "Built apart, compared after"], ["Same seeds for every policy", "Each replay starts from the same random seed"]].forEach(function (r, i) { var x = 20 + i * 262;
       el("circle", { cx: x + 30, cy: 60, r: 26, fill: "#E2F2E9", stroke: "#3FA672", "stroke-width": 2 }, s);
       el("path", { d: "M" + (x + 18) + " 60 l8 9 l16 -18", fill: "none", stroke: "#1E7A4D", "stroke-width": 4, "stroke-linecap": "round" }, s);
       txt(s, x, 120, r[0], { "font-family": "DM Serif Display, Georgia, serif", "font-size": 19 }); txt(s, x, 146, r[1], { fill: "#5B6575", "font-size": 12.5 }); });
@@ -787,8 +803,8 @@ function q2chart() {
     txt(s, L - 8, y + 19, r[0], { "text-anchor": "end", "font-size": 12.5 });
     el("rect", { x: xs(0), y: y + 7, width: Math.max(1.5, xs(r[1]) - xs(0)), height: 17, fill: r[1] > 1 ? "#A2421F" : "#1E7A4D" }, s);
     txt(s, xs(r[1]) + 6, y + 20, (r[1] < .01 ? r[1].toFixed(4) : r[1].toFixed(2)) + "%", { "font-size": 12 }); });
-  $("#q2t").innerHTML = "<tr><th>Service policy</th><th>Spread applied to</th><th class='n'>Uptime, year 1</th><th class='n'>Uptime, 3 years</th></tr>" +
-    Q2.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td class='n'>" + r[2].toFixed(5) + "</td><td class='n'>" + r[3].toFixed(5) + "</td></tr>"; }).join("");
+  $("#q2t").innerHTML = "<tr><th>Service policy</th><th>Spread applied to</th><th class='n'>Uptime yr 1</th><th class='n'>Uptime 3 yr</th><th class='n'>Worst habitat 3 yr</th><th class='n'>Any outage 3 yr</th></tr>" +
+    Q2.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td class='n'>" + r[2].toFixed(5) + "</td><td class='n'>" + r[3].toFixed(5) + "</td><td class='n'>" + r[4].toFixed(5) + "</td><td class='n'>" + (100 * r[5]).toFixed(1) + "%</td></tr>"; }).join("");
 }
 
 /* ---------------- interactive parts ---------------- */

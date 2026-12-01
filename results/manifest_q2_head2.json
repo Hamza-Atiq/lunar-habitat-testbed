@@ -1,0 +1,595 @@
+[
+ {
+  "id": "m00000",
+  "out": "results/q2/HEADLINE_s00_o1__SYNC_all_calendar.json",
+  "out_sha256": "e95d4155e9a57a99968bf2003ff9281a468effd5a689b50ee8f49f86230b90d9",
+  "code": {
+   "des/claude/habitat.py": "999ffe45c16f560b95ad7627247f2266ffef150d05b6f8ce3336b50800ab3861",
+   "des/claude/shops.py": "56658fdadea316e6bf533476868d4528a348bc5770d4b8ed89ab411ceab417b2",
+   "des/claude/stats.py": "7782a99e5454c1985672e57234aa6616014b0811b223d7b24916638b0ffe4804",
+   "des/claude/run_habitat.py": "ddac56921661564decdc7af7ff35a0918d82ff21b4e5ac7d40e90db25f155c08",
+   "engine1/model.py": "f2653db4d63fe4bc773d00b069e4e6e65135415c90666df120d5517312656e9f",
+   "engine1/data.py": "dcb1108493e28849c23d79d2b4c8cad967922d89d6f157b5d013f7edfe957ac9",
+   "engine1/mass.py": "2da7a8ea1cfb24dc076403ebc5167cf80085955021f4bc31e223e770afbc99bb",
+   "engine1/reference.py": "703f672d99c413ebbcd49e9e53b46b649dd995ff885f314d488ef1dd31d93505",
+   "experiments/runner.py": "f741a9af3a297b7ed8981019ace6603d2aafd4e2d44eaffa5865cf56cc8e8eef",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {
+   "engine1/reference_inputs.json": "33cfc5804ec91cf6a553f3538451ba9cceb8266359f203cd190217d43f438299"
+  },
+  "params_sha256": "bfbcd1b84173de6d4cb5a3f29f14874ad706d6ee5a7796bfa43f8811b01ea731",
+  "params": {
+   "R": 32000,
+   "T_list": [
+    4380,
+    8760,
+    13140,
+    26280
+   ],
+   "aging": "calendar",
+   "case_id": "HEADLINE_s00_o1__SYNC_all_calendar",
+   "chunk": 4000,
+   "design": {
+    "s": {
+     "1,1": 1,
+     "1,2": 1,
+     "1,3": 1,
+     "1,4": 1,
+     "1,5": 1,
+     "1,6": 1,
+     "1,7": 1,
+     "1,8": 1,
+     "2,1": 0,
+     "2,2": 1,
+     "2,3": 1,
+     "2,4": 1,
+     "2,5": 1,
+     "3,1": 1,
+     "3,2": 1,
+     "3,3": 1,
+     "3,4": 0,
+     "3,5": 1,
+     "3,6": 1,
+     "4,1": 1,
+     "4,2": 1,
+     "4,3": 1,
+     "4,4": 1,
+     "4,5": 1
+    }
+   },
+   "seed": 5000,
+   "stagger_policy": "SYNC",
+   "stagger_scope": "all",
+   "start": "NEW",
+   "warmup_h": 0.0
+  },
+  "seeds": [
+   5000
+  ],
+  "effective_R": 32000,
+  "created": "2026-11-30T08:49:42"
+ },
+ {
+  "id": "m00001",
+  "out": "results/q2/HEADLINE_s00_o1__STAG-U_all_calendar.json",
+  "out_sha256": "c44d3014ccafa525c7e8e84b22d769d6ee76b9ae139fe138bd685102aea00f31",
+  "code": {
+   "des/claude/habitat.py": "999ffe45c16f560b95ad7627247f2266ffef150d05b6f8ce3336b50800ab3861",
+   "des/claude/shops.py": "56658fdadea316e6bf533476868d4528a348bc5770d4b8ed89ab411ceab417b2",
+   "des/claude/stats.py": "7782a99e5454c1985672e57234aa6616014b0811b223d7b24916638b0ffe4804",
+   "des/claude/run_habitat.py": "ddac56921661564decdc7af7ff35a0918d82ff21b4e5ac7d40e90db25f155c08",
+   "engine1/model.py": "f2653db4d63fe4bc773d00b069e4e6e65135415c90666df120d5517312656e9f",
+   "engine1/data.py": "dcb1108493e28849c23d79d2b4c8cad967922d89d6f157b5d013f7edfe957ac9",
+   "engine1/mass.py": "2da7a8ea1cfb24dc076403ebc5167cf80085955021f4bc31e223e770afbc99bb",
+   "engine1/reference.py": "703f672d99c413ebbcd49e9e53b46b649dd995ff885f314d488ef1dd31d93505",
+   "experiments/runner.py": "f741a9af3a297b7ed8981019ace6603d2aafd4e2d44eaffa5865cf56cc8e8eef",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {
+   "engine1/reference_inputs.json": "33cfc5804ec91cf6a553f3538451ba9cceb8266359f203cd190217d43f438299"
+  },
+  "params_sha256": "2cda7ade5144894c40ac4dd53ed9d6f009585ce2df2d0d7f680c3b83a6e4e1bc",
+  "params": {
+   "R": 32000,
+   "T_list": [
+    4380,
+    8760,
+    13140,
+    26280
+   ],
+   "aging": "calendar",
+   "case_id": "HEADLINE_s00_o1__STAG-U_all_calendar",
+   "chunk": 4000,
+   "design": {
+    "s": {
+     "1,1": 1,
+     "1,2": 1,
+     "1,3": 1,
+     "1,4": 1,
+     "1,5": 1,
+     "1,6": 1,
+     "1,7": 1,
+     "1,8": 1,
+     "2,1": 0,
+     "2,2": 1,
+     "2,3": 1,
+     "2,4": 1,
+     "2,5": 1,
+     "3,1": 1,
+     "3,2": 1,
+     "3,3": 1,
+     "3,4": 0,
+     "3,5": 1,
+     "3,6": 1,
+     "4,1": 1,
+     "4,2": 1,
+     "4,3": 1,
+     "4,4": 1,
+     "4,5": 1
+    }
+   },
+   "seed": 5000,
+   "stagger_policy": "STAG-U",
+   "stagger_scope": "all",
+   "start": "NEW",
+   "warmup_h": 0.0
+  },
+  "seeds": [
+   5000
+  ],
+  "effective_R": 32000,
+  "created": "2026-11-30T09:26:39"
+ },
+ {
+  "id": "m00002",
+  "out": "results/q2/HEADLINE_s00_o1__STAG-U_iso_calendar.json",
+  "out_sha256": "fcb4af131ccee8a3f5534e1ac92c7ee60e935627683cbcba1efe19dfab094431",
+  "code": {
+   "des/claude/habitat.py": "999ffe45c16f560b95ad7627247f2266ffef150d05b6f8ce3336b50800ab3861",
+   "des/claude/shops.py": "56658fdadea316e6bf533476868d4528a348bc5770d4b8ed89ab411ceab417b2",
+   "des/claude/stats.py": "7782a99e5454c1985672e57234aa6616014b0811b223d7b24916638b0ffe4804",
+   "des/claude/run_habitat.py": "ddac56921661564decdc7af7ff35a0918d82ff21b4e5ac7d40e90db25f155c08",
+   "engine1/model.py": "f2653db4d63fe4bc773d00b069e4e6e65135415c90666df120d5517312656e9f",
+   "engine1/data.py": "dcb1108493e28849c23d79d2b4c8cad967922d89d6f157b5d013f7edfe957ac9",
+   "engine1/mass.py": "2da7a8ea1cfb24dc076403ebc5167cf80085955021f4bc31e223e770afbc99bb",
+   "engine1/reference.py": "703f672d99c413ebbcd49e9e53b46b649dd995ff885f314d488ef1dd31d93505",
+   "experiments/runner.py": "f741a9af3a297b7ed8981019ace6603d2aafd4e2d44eaffa5865cf56cc8e8eef",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {
+   "engine1/reference_inputs.json": "33cfc5804ec91cf6a553f3538451ba9cceb8266359f203cd190217d43f438299"
+  },
+  "params_sha256": "1961fc342857b8965639c279ba01bc60a7f6da107797ec116515c41e40bdd9ca",
+  "params": {
+   "R": 32000,
+   "T_list": [
+    4380,
+    8760,
+    13140,
+    26280
+   ],
+   "aging": "calendar",
+   "case_id": "HEADLINE_s00_o1__STAG-U_iso_calendar",
+   "chunk": 4000,
+   "design": {
+    "s": {
+     "1,1": 1,
+     "1,2": 1,
+     "1,3": 1,
+     "1,4": 1,
+     "1,5": 1,
+     "1,6": 1,
+     "1,7": 1,
+     "1,8": 1,
+     "2,1": 0,
+     "2,2": 1,
+     "2,3": 1,
+     "2,4": 1,
+     "2,5": 1,
+     "3,1": 1,
+     "3,2": 1,
+     "3,3": 1,
+     "3,4": 0,
+     "3,5": 1,
+     "3,6": 1,
+     "4,1": 1,
+     "4,2": 1,
+     "4,3": 1,
+     "4,4": 1,
+     "4,5": 1
+    }
+   },
+   "seed": 5000,
+   "stagger_policy": "STAG-U",
+   "stagger_scope": "iso",
+   "start": "NEW",
+   "warmup_h": 0.0
+  },
+  "seeds": [
+   5000
+  ],
+  "effective_R": 32000,
+  "created": "2026-11-30T10:01:18"
+ },
+ {
+  "id": "m00003",
+  "out": "results/q2/HEADLINE_s00_o1__STAG-H_all_calendar.json",
+  "out_sha256": "ffb6b3ab9d9a47996ba53f5e6b41bfb826513e89aa096912db7714e59344993c",
+  "code": {
+   "des/claude/habitat.py": "999ffe45c16f560b95ad7627247f2266ffef150d05b6f8ce3336b50800ab3861",
+   "des/claude/shops.py": "56658fdadea316e6bf533476868d4528a348bc5770d4b8ed89ab411ceab417b2",
+   "des/claude/stats.py": "7782a99e5454c1985672e57234aa6616014b0811b223d7b24916638b0ffe4804",
+   "des/claude/run_habitat.py": "ddac56921661564decdc7af7ff35a0918d82ff21b4e5ac7d40e90db25f155c08",
+   "engine1/model.py": "f2653db4d63fe4bc773d00b069e4e6e65135415c90666df120d5517312656e9f",
+   "engine1/data.py": "dcb1108493e28849c23d79d2b4c8cad967922d89d6f157b5d013f7edfe957ac9",
+   "engine1/mass.py": "2da7a8ea1cfb24dc076403ebc5167cf80085955021f4bc31e223e770afbc99bb",
+   "engine1/reference.py": "703f672d99c413ebbcd49e9e53b46b649dd995ff885f314d488ef1dd31d93505",
+   "experiments/runner.py": "f741a9af3a297b7ed8981019ace6603d2aafd4e2d44eaffa5865cf56cc8e8eef",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {
+   "engine1/reference_inputs.json": "33cfc5804ec91cf6a553f3538451ba9cceb8266359f203cd190217d43f438299"
+  },
+  "params_sha256": "0f44cd9bac7d421e735a54c4cc4c3b8e1219f7f75790943f09069e8194439444",
+  "params": {
+   "R": 32000,
+   "T_list": [
+    4380,
+    8760,
+    13140,
+    26280
+   ],
+   "aging": "calendar",
+   "case_id": "HEADLINE_s00_o1__STAG-H_all_calendar",
+   "chunk": 4000,
+   "design": {
+    "s": {
+     "1,1": 1,
+     "1,2": 1,
+     "1,3": 1,
+     "1,4": 1,
+     "1,5": 1,
+     "1,6": 1,
+     "1,7": 1,
+     "1,8": 1,
+     "2,1": 0,
+     "2,2": 1,
+     "2,3": 1,
+     "2,4": 1,
+     "2,5": 1,
+     "3,1": 1,
+     "3,2": 1,
+     "3,3": 1,
+     "3,4": 0,
+     "3,5": 1,
+     "3,6": 1,
+     "4,1": 1,
+     "4,2": 1,
+     "4,3": 1,
+     "4,4": 1,
+     "4,5": 1
+    }
+   },
+   "seed": 5000,
+   "stagger_policy": "STAG-H",
+   "stagger_scope": "all",
+   "start": "NEW",
+   "warmup_h": 0.0
+  },
+  "seeds": [
+   5000
+  ],
+  "effective_R": 32000,
+  "created": "2026-11-30T10:38:19"
+ },
+ {
+  "id": "m00004",
+  "out": "results/q2/HEADLINE_s00_o1__STAG-H_iso_calendar.json",
+  "out_sha256": "e4b173dc5613866d771e276cc4f43b462739615d3e970bb6cdb2cc40e947806c",
+  "code": {
+   "des/claude/habitat.py": "999ffe45c16f560b95ad7627247f2266ffef150d05b6f8ce3336b50800ab3861",
+   "des/claude/shops.py": "56658fdadea316e6bf533476868d4528a348bc5770d4b8ed89ab411ceab417b2",
+   "des/claude/stats.py": "7782a99e5454c1985672e57234aa6616014b0811b223d7b24916638b0ffe4804",
+   "des/claude/run_habitat.py": "ddac56921661564decdc7af7ff35a0918d82ff21b4e5ac7d40e90db25f155c08",
+   "engine1/model.py": "f2653db4d63fe4bc773d00b069e4e6e65135415c90666df120d5517312656e9f",
+   "engine1/data.py": "dcb1108493e28849c23d79d2b4c8cad967922d89d6f157b5d013f7edfe957ac9",
+   "engine1/mass.py": "2da7a8ea1cfb24dc076403ebc5167cf80085955021f4bc31e223e770afbc99bb",
+   "engine1/reference.py": "703f672d99c413ebbcd49e9e53b46b649dd995ff885f314d488ef1dd31d93505",
+   "experiments/runner.py": "f741a9af3a297b7ed8981019ace6603d2aafd4e2d44eaffa5865cf56cc8e8eef",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {
+   "engine1/reference_inputs.json": "33cfc5804ec91cf6a553f3538451ba9cceb8266359f203cd190217d43f438299"
+  },
+  "params_sha256": "4ededbf075018d97f270bc52aa180e6b8e17679a25e2fc693b6e9ab762962853",
+  "params": {
+   "R": 32000,
+   "T_list": [
+    4380,
+    8760,
+    13140,
+    26280
+   ],
+   "aging": "calendar",
+   "case_id": "HEADLINE_s00_o1__STAG-H_iso_calendar",
+   "chunk": 4000,
+   "design": {
+    "s": {
+     "1,1": 1,
+     "1,2": 1,
+     "1,3": 1,
+     "1,4": 1,
+     "1,5": 1,
+     "1,6": 1,
+     "1,7": 1,
+     "1,8": 1,
+     "2,1": 0,
+     "2,2": 1,
+     "2,3": 1,
+     "2,4": 1,
+     "2,5": 1,
+     "3,1": 1,
+     "3,2": 1,
+     "3,3": 1,
+     "3,4": 0,
+     "3,5": 1,
+     "3,6": 1,
+     "4,1": 1,
+     "4,2": 1,
+     "4,3": 1,
+     "4,4": 1,
+     "4,5": 1
+    }
+   },
+   "seed": 5000,
+   "stagger_policy": "STAG-H",
+   "stagger_scope": "iso",
+   "start": "NEW",
+   "warmup_h": 0.0
+  },
+  "seeds": [
+   5000
+  ],
+  "effective_R": 32000,
+  "created": "2026-11-30T11:11:51"
+ },
+ {
+  "id": "m00005",
+  "out": "results/q2/HEADLINE_s00_o1__STAG-R_all_calendar.json",
+  "out_sha256": "f17ab9c5696f11266f2a5964c5567d0c58cc2e0f323de577fe9f9d8adf63fc60",
+  "code": {
+   "des/claude/habitat.py": "999ffe45c16f560b95ad7627247f2266ffef150d05b6f8ce3336b50800ab3861",
+   "des/claude/shops.py": "56658fdadea316e6bf533476868d4528a348bc5770d4b8ed89ab411ceab417b2",
+   "des/claude/stats.py": "7782a99e5454c1985672e57234aa6616014b0811b223d7b24916638b0ffe4804",
+   "des/claude/run_habitat.py": "ddac56921661564decdc7af7ff35a0918d82ff21b4e5ac7d40e90db25f155c08",
+   "engine1/model.py": "f2653db4d63fe4bc773d00b069e4e6e65135415c90666df120d5517312656e9f",
+   "engine1/data.py": "dcb1108493e28849c23d79d2b4c8cad967922d89d6f157b5d013f7edfe957ac9",
+   "engine1/mass.py": "2da7a8ea1cfb24dc076403ebc5167cf80085955021f4bc31e223e770afbc99bb",
+   "engine1/reference.py": "703f672d99c413ebbcd49e9e53b46b649dd995ff885f314d488ef1dd31d93505",
+   "experiments/runner.py": "f741a9af3a297b7ed8981019ace6603d2aafd4e2d44eaffa5865cf56cc8e8eef",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {
+   "engine1/reference_inputs.json": "33cfc5804ec91cf6a553f3538451ba9cceb8266359f203cd190217d43f438299"
+  },
+  "params_sha256": "6b9ae5c1b01b5d9235117465b45296d0faaf5d6cb739dfd1393af1077e9753ca",
+  "params": {
+   "R": 32000,
+   "T_list": [
+    4380,
+    8760,
+    13140,
+    26280
+   ],
+   "aging": "calendar",
+   "case_id": "HEADLINE_s00_o1__STAG-R_all_calendar",
+   "chunk": 4000,
+   "design": {
+    "s": {
+     "1,1": 1,
+     "1,2": 1,
+     "1,3": 1,
+     "1,4": 1,
+     "1,5": 1,
+     "1,6": 1,
+     "1,7": 1,
+     "1,8": 1,
+     "2,1": 0,
+     "2,2": 1,
+     "2,3": 1,
+     "2,4": 1,
+     "2,5": 1,
+     "3,1": 1,
+     "3,2": 1,
+     "3,3": 1,
+     "3,4": 0,
+     "3,5": 1,
+     "3,6": 1,
+     "4,1": 1,
+     "4,2": 1,
+     "4,3": 1,
+     "4,4": 1,
+     "4,5": 1
+    }
+   },
+   "seed": 5000,
+   "stagger_policy": "STAG-R",
+   "stagger_scope": "all",
+   "start": "NEW",
+   "warmup_h": 0.0
+  },
+  "seeds": [
+   5000
+  ],
+  "effective_R": 32000,
+  "created": "2026-11-30T11:50:11"
+ },
+ {
+  "id": "m00006",
+  "out": "results/q2/HEADLINE_s00_o1__STAG-R_iso_calendar.json",
+  "out_sha256": "53394bb4f0cc484273a7560176d2166ce21a85ec294d6ee41683998c779eecf4",
+  "code": {
+   "des/claude/habitat.py": "999ffe45c16f560b95ad7627247f2266ffef150d05b6f8ce3336b50800ab3861",
+   "des/claude/shops.py": "56658fdadea316e6bf533476868d4528a348bc5770d4b8ed89ab411ceab417b2",
+   "des/claude/stats.py": "7782a99e5454c1985672e57234aa6616014b0811b223d7b24916638b0ffe4804",
+   "des/claude/run_habitat.py": "ddac56921661564decdc7af7ff35a0918d82ff21b4e5ac7d40e90db25f155c08",
+   "engine1/model.py": "f2653db4d63fe4bc773d00b069e4e6e65135415c90666df120d5517312656e9f",
+   "engine1/data.py": "dcb1108493e28849c23d79d2b4c8cad967922d89d6f157b5d013f7edfe957ac9",
+   "engine1/mass.py": "2da7a8ea1cfb24dc076403ebc5167cf80085955021f4bc31e223e770afbc99bb",
+   "engine1/reference.py": "703f672d99c413ebbcd49e9e53b46b649dd995ff885f314d488ef1dd31d93505",
+   "experiments/runner.py": "f741a9af3a297b7ed8981019ace6603d2aafd4e2d44eaffa5865cf56cc8e8eef",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {
+   "engine1/reference_inputs.json": "33cfc5804ec91cf6a553f3538451ba9cceb8266359f203cd190217d43f438299"
+  },
+  "params_sha256": "082c6d7e28ed27906d588a5ae90261b5ee1e4c6d5dc0d5040d38238f18f7b45e",
+  "params": {
+   "R": 32000,
+   "T_list": [
+    4380,
+    8760,
+    13140,
+    26280
+   ],
+   "aging": "calendar",
+   "case_id": "HEADLINE_s00_o1__STAG-R_iso_calendar",
+   "chunk": 4000,
+   "design": {
+    "s": {
+     "1,1": 1,
+     "1,2": 1,
+     "1,3": 1,
+     "1,4": 1,
+     "1,5": 1,
+     "1,6": 1,
+     "1,7": 1,
+     "1,8": 1,
+     "2,1": 0,
+     "2,2": 1,
+     "2,3": 1,
+     "2,4": 1,
+     "2,5": 1,
+     "3,1": 1,
+     "3,2": 1,
+     "3,3": 1,
+     "3,4": 0,
+     "3,5": 1,
+     "3,6": 1,
+     "4,1": 1,
+     "4,2": 1,
+     "4,3": 1,
+     "4,4": 1,
+     "4,5": 1
+    }
+   },
+   "seed": 5000,
+   "stagger_policy": "STAG-R",
+   "stagger_scope": "iso",
+   "start": "NEW",
+   "warmup_h": 0.0
+  },
+  "seeds": [
+   5000
+  ],
+  "effective_R": 32000,
+  "created": "2026-11-30T12:25:34"
+ },
+ {
+  "id": "m00007",
+  "out": "results/q2/HEADLINE_s00_o1__WARM.json",
+  "out_sha256": "d77346cb7bceda50bfeb2b41f2c16996dd33e3d58fb09d485495b4e702d011f8",
+  "code": {
+   "des/claude/habitat.py": "999ffe45c16f560b95ad7627247f2266ffef150d05b6f8ce3336b50800ab3861",
+   "des/claude/shops.py": "56658fdadea316e6bf533476868d4528a348bc5770d4b8ed89ab411ceab417b2",
+   "des/claude/stats.py": "7782a99e5454c1985672e57234aa6616014b0811b223d7b24916638b0ffe4804",
+   "des/claude/run_habitat.py": "ddac56921661564decdc7af7ff35a0918d82ff21b4e5ac7d40e90db25f155c08",
+   "engine1/model.py": "f2653db4d63fe4bc773d00b069e4e6e65135415c90666df120d5517312656e9f",
+   "engine1/data.py": "dcb1108493e28849c23d79d2b4c8cad967922d89d6f157b5d013f7edfe957ac9",
+   "engine1/mass.py": "2da7a8ea1cfb24dc076403ebc5167cf80085955021f4bc31e223e770afbc99bb",
+   "engine1/reference.py": "703f672d99c413ebbcd49e9e53b46b649dd995ff885f314d488ef1dd31d93505",
+   "experiments/runner.py": "f741a9af3a297b7ed8981019ace6603d2aafd4e2d44eaffa5865cf56cc8e8eef",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {
+   "engine1/reference_inputs.json": "33cfc5804ec91cf6a553f3538451ba9cceb8266359f203cd190217d43f438299"
+  },
+  "params_sha256": "639e416d126a2d8b72566ab43f6733a0fb0bfa40446422dbeb56a5a903817228",
+  "params": {
+   "R": 32000,
+   "T_list": [
+    4380,
+    8760,
+    13140,
+    26280
+   ],
+   "aging": "calendar",
+   "case_id": "HEADLINE_s00_o1__WARM",
+   "chunk": 4000,
+   "design": {
+    "s": {
+     "1,1": 1,
+     "1,2": 1,
+     "1,3": 1,
+     "1,4": 1,
+     "1,5": 1,
+     "1,6": 1,
+     "1,7": 1,
+     "1,8": 1,
+     "2,1": 0,
+     "2,2": 1,
+     "2,3": 1,
+     "2,4": 1,
+     "2,5": 1,
+     "3,1": 1,
+     "3,2": 1,
+     "3,3": 1,
+     "3,4": 0,
+     "3,5": 1,
+     "3,6": 1,
+     "4,1": 1,
+     "4,2": 1,
+     "4,3": 1,
+     "4,4": 1,
+     "4,5": 1
+    }
+   },
+   "seed": 5001,
+   "stagger_policy": "SYNC",
+   "stagger_scope": "all",
+   "start": "EQ-AGE",
+   "warmup_h": 87600
+  },
+  "seeds": [
+   5001
+  ],
+  "effective_R": 32000,
+  "created": "2026-11-30T13:38:16"
+ },
+ {
+  "id": "m00008",
+  "out": "results/q2/q2_table_g9.json",
+  "out_sha256": "20b3004addaa46df9aa6be6a8069f1c385c8f34745214d7cc975b139cd6a7e31",
+  "code": {
+   "experiments/q2.py": "d4903a6be176234d77493f1ad1573e9ea8c094033a97047d900afedbbbc95dda",
+   "experiments/common.py": "fde572a6333f2706d8f009a8ba7af67b28bdb32389fc6dd102f9c7904a5fe2b9"
+  },
+  "inputs": {},
+  "params_sha256": "63b204ebd95ed043bcc680b0d519b14fd6626efef98b98d44f839e572dc633c4",
+  "params": {
+   "R": 2000,
+   "groups": [
+    9
+   ],
+   "headline_R": 32000,
+   "table": "q2"
+  },
+  "seeds": [
+   5000,
+   5001
+  ],
+  "effective_R": 2000,
+  "created": "2026-11-30T13:39:01"
+ }
+]

@@ -31,14 +31,32 @@ def _flatten(summ, prefix=""):
                     yield f"{name}[{j}]", x["mean"], x["se"]
 
 
+def _leaf_paths(x, prefix=""):
+    """Dotted paths of every non-dict leaf in one replication record."""
+    if isinstance(x, dict):
+        out = set()
+        for k, v in x.items():
+            out |= _leaf_paths(v, f"{prefix}{k}.")
+        return out
+    return {prefix[:-1]}
+
+
 def compare_case(ra, rb, family_alpha=0.01):
+    """Schema first: an empty replication list, or a metric absent from any replication of either output, is a FAIL
+    (and the case is not aggregated, since summarize() needs a uniform schema)."""
+    if not ra or not rb:
+        return [("(replications)", "FAIL", f"empty output: {len(ra)} vs {len(rb)} replications")], float("nan")
+    paths = [_leaf_paths(r) for r in list(ra) + list(rb)]
+    common, every = set.intersection(*paths), set.union(*paths)
+    if every != common:
+        return [(p, "FAIL", "missing in some replications") for p in sorted(every - common)], float("nan")
     sa, sb = summarize(ra), summarize(rb)
     fa = {n: (m, s) for n, m, s in _flatten(sa)}
     fb = {n: (m, s) for n, m, s in _flatten(sb)}
     names = sorted(set(fa) & set(fb))
     m_tests = max(1, len(names))
     z_crit = norm.ppf(1 - family_alpha / (2 * m_tests))          # Bonferroni over the case's mean metrics
-    rows = []
+    rows = [(n, "FAIL", "missing in " + ("second" if n in fa else "first") + " output") for n in sorted(set(fa) ^ set(fb))]
     for n in names:
         (m1, s1), (m2, s2) = fa[n], fb[n]
         if m1 is None or m2 is None:
@@ -55,6 +73,9 @@ def compare_case(ra, rb, family_alpha=0.01):
             status = "WARN"
         rows.append((n, status, f"{m1:.6g} vs {m2:.6g}, z = {z:+.2f}"))
     for p in PEAKS:
+        if not all(p in r for r in ra) or not all(p in r for r in rb):
+            rows.append((p, "FAIL", "missing in an output"))
+            continue
         a, b = [r[p] for r in ra], [r[p] for r in rb]
         lo, hi = boot_ci_diff(a, b, stat="mean")
         d, ref = np.mean(a) - np.mean(b), max(abs(np.mean(a)), 1e-12)
@@ -70,19 +91,30 @@ def compare_case(ra, rb, family_alpha=0.01):
 
 
 def main(pa, pb):
+    """Every (case, horizon) must exist in both outputs; a missing one, a missing metric or an empty comparison FAILs.
+    WARN (|z| > 3 but within the Bonferroni bound) is counted separately and does not fail."""
     A, B = json.load(open(pa, encoding="utf-8")), json.load(open(pb, encoding="utf-8"))
-    total = fails = 0
+    n = dict(PASS=0, WARN=0, FAIL=0)
+    missing = [f"case {c} only in {'first' if c in A else 'second'} output" for c in sorted(set(A) ^ set(B))]
     for cid in sorted(set(A) & set(B)):
+        missing += [f"case {cid} T={t} only in {'first' if t in A[cid] else 'second'} output"
+                    for t in sorted(set(A[cid]) ^ set(B[cid]))]
         for Tk in sorted(set(A[cid]) & set(B[cid])):
             rows, zc = compare_case(A[cid][Tk], B[cid][Tk])
-            nf = sum(r[1] == "FAIL" for r in rows)
-            total += len(rows); fails += nf
-            print(f"\n== {cid} T={Tk}: {len(rows)} metrics, {nf} FAIL (Bonferroni z_crit {zc:.2f})")
+            for r in rows:
+                n[r[1]] += 1
+            print(f"\n== {cid} T={Tk}: {len(rows)} metrics, {sum(r[1] == 'FAIL' for r in rows)} FAIL (Bonferroni z_crit {zc:.2f})")
             for r in rows:
                 if r[1] != "PASS":
                     print(f"  {r[1]}  {r[0]}: {r[2]}")
-    print(f"\nOVERALL: {total - fails}/{total} PASS -> {'PASS' if fails == 0 else 'FAIL'}")
-    return fails == 0
+    for m in missing:
+        print(f"  MISSING  {m}")
+    ok = n["FAIL"] == 0 and not missing and sum(n.values()) > 0
+    print(f"\nOVERALL: {n['PASS']} PASS, {n['WARN']} WARN, {n['FAIL']} FAIL, {len(missing)} missing case/horizon"
+          f" -> {'PASS' if ok else 'FAIL'}")
+    print("Thresholds: mean metrics |z| <= Bonferroni z_crit per case (family alpha 0.01), WARN if |z| > 3; "
+          "peaks and wait p95: bootstrap CI of the difference contains 0, or |difference| <= 5%.")
+    return ok
 
 
 if __name__ == "__main__":
