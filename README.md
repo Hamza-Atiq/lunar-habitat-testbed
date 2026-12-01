@@ -15,11 +15,11 @@ The paper is not included in this repository. Please read it from the publisher.
 | `engine1/` | The paper's model in Python: reliability, both repair-shop queues, spare-part stock-out, availability and mass. |
 | `verify/` | Scripts that recompute the paper's equations and table values. Inputs read from the paper are in `verify/data.py`; anything we had to assume is marked `ASSUMED`. |
 | `des/claude/` | Our discrete-event simulator of a whole lunar base: every part ages, fails, is serviced, queues at a shop and returns. |
-| `des/codex_habitat/` | A second simulator written independently from the same specification, for cross-checking. `des/compare_habitat.py` gives 1,280 PASS, 0 WARN, 0 FAIL, 0 missing (it fails on any missing case or metric). |
+| `des/codex_habitat/` | A second simulator written independently from the same specification, for cross-checking. `des/compare_habitat.py des/out_claude.json des/out_codex.json des/crosscheck_cases.json des/required_metric_paths.json` gives 1,280 PASS, 0 WARN, 0 FAIL, 0 missing (it fails on any missing case, horizon or metric, including a required case or metric missing from both outputs). |
 | `experiments/` | Q1 (does a brand-new base change the best design?) and Q2 (should the first service of identical parts be staggered?), with SHA-256 provenance manifests. |
 | `analysis/` | Probes and comparison reports. |
 | `kaggle/` | Packs the code for cloud runs. The heavy runs were done on Kaggle. |
-| `site/` | The website and its build script for static hosting. |
+| `site/` | The website and its build script for static hosting. `site/final/*.html` are page bodies; `site/build_vercel.py` adds the doctype, `lang`, charset and viewport. |
 
 ## Run
 
@@ -33,7 +33,7 @@ PYTHONPATH=. python des/claude/run_habitat.py validate      # about 8 minutes
 
 Most result files are not included because of their size; they are available on request. Tests that need them are skipped.
 
-Included: the Q2 headline summary `results/q2/q2_table_g9.json` (8 service policies × 4 horizons, 32,000 replays each: mean, standard error and 95% CI for uptime, worst-habitat uptime, any-outage share, planned and breakdown replacements, crew hours, queue peaks and mass) and its provenance manifest `results/manifest_q2_head2.json` (SHA-256 of the code, inputs and output).
+Included: the Q2 headline summary `results/q2/q2_table_g9.json` (8 service policies × 4 horizons, 32,000 replays each: mean, standard error and 95% CI for uptime, worst-habitat uptime, any-outage share, planned and breakdown replacements, crew hours, queue peaks and mass) and its provenance manifest `results/manifest_q2_head2.json` (SHA-256 of the code, inputs and output). The table's intervals are mean ± 1.96 SE; for the yes/no outage share these are superseded by the exact (Clopper–Pearson) intervals in `results/q2/q2_table_g9_any_outage_exact_ci.json` (`analysis/q2_binomial_ci.py`), which do not collapse to zero width when every replay had an outage. Mass values in the table are a limited ledger of the terms that change between designs (spares, shop equipment and their launch, broken-part trips); they exclude fixed payload such as the habitats' life-support modules (15.9 t for five habitats) and the cargo vehicle's dry mass.
 
 Seeds: every policy in an experiment uses the same base seed per replay (common seed streams). Because policies change the order of events, this does not match randomness event by event. Q1 stages reuse the stage-1 seeds, so the first 250 replays of a later stage repeat stage 1; final candidates should be confirmed with fresh seeds.
 

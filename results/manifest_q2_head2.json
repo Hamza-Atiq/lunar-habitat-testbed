@@ -591,5 +591,24 @@
   ],
   "effective_R": 2000,
   "created": "2026-11-30T13:39:01"
+ },
+ {
+  "id": "m00009",
+  "out": "results\\q2\\q2_table_g9_any_outage_exact_ci.json",
+  "out_sha256": "d6d6d2fef49830d427312e45b060e70462c46eb2eae43b73ee89d1e59ce37f57",
+  "code": {
+   "analysis/q2_binomial_ci.py": "fe7b03ce9b263d0bbb8d306368c9a675e7fd3d77c44a2fb5854fa81d8fde1c90"
+  },
+  "inputs": {
+   "results\\q2\\q2_table_g9.json": "20b3004addaa46df9aa6be6a8069f1c385c8f34745214d7cc975b139cd6a7e31"
+  },
+  "params_sha256": "e79833e48de0f60b7a15755319b178fba29dad22f70cf11166b19c023b792f0e",
+  "params": {
+   "level": 0.95,
+   "method": "clopper-pearson"
+  },
+  "seeds": [],
+  "effective_R": 0,
+  "created": "2026-12-01T19:19:21"
  }
 ]

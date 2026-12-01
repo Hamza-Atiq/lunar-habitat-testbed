@@ -1,5 +1,7 @@
 """Statistical cross-check of two independent habitat DES outputs (plan Task 11). Reads ONLY the two output files.
-Usage: PYTHONPATH=. python des/compare_habitat.py <claude_out.json> <codex_out.json>
+Usage: PYTHONPATH=. python des/compare_habitat.py <claude_out.json> <codex_out.json> [<cases.json> [<metric_paths.json>]]
+With cases.json (e.g. des/crosscheck_cases.json), every listed case id and horizon must be present in both outputs.
+With metric_paths.json (e.g. des/required_metric_paths.json), every listed record path must be present in every replication.
 """
 import json
 import math
@@ -41,13 +43,16 @@ def _leaf_paths(x, prefix=""):
     return {prefix[:-1]}
 
 
-def compare_case(ra, rb, family_alpha=0.01):
+def compare_case(ra, rb, family_alpha=0.01, required=None):
     """Schema first: an empty replication list, or a metric absent from any replication of either output, is a FAIL
     (and the case is not aggregated, since summarize() needs a uniform schema)."""
     if not ra or not rb:
         return [("(replications)", "FAIL", f"empty output: {len(ra)} vs {len(rb)} replications")], float("nan")
     paths = [_leaf_paths(r) for r in list(ra) + list(rb)]
     common, every = set.intersection(*paths), set.union(*paths)
+    lost = sorted(set(required or ()) - every)                 # required but absent from BOTH outputs
+    if lost:
+        return [(p, "FAIL", "required metric missing from both outputs") for p in lost], float("nan")
     if every != common:
         return [(p, "FAIL", "missing in some replications") for p in sorted(every - common)], float("nan")
     sa, sb = summarize(ra), summarize(rb)
@@ -90,17 +95,23 @@ def compare_case(ra, rb, family_alpha=0.01):
     return rows, z_crit
 
 
-def main(pa, pb):
+def main(pa, pb, cases=None, metrics=None):
     """Every (case, horizon) must exist in both outputs; a missing one, a missing metric or an empty comparison FAILs.
     WARN (|z| > 3 but within the Bonferroni bound) is counted separately and does not fail."""
     A, B = json.load(open(pa, encoding="utf-8")), json.load(open(pb, encoding="utf-8"))
     n = dict(PASS=0, WARN=0, FAIL=0)
+    req = set(json.load(open(metrics, encoding="utf-8"))) if metrics else None
     missing = [f"case {c} only in {'first' if c in A else 'second'} output" for c in sorted(set(A) ^ set(B))]
+    if cases:                                         # required list: catches a case missing from BOTH outputs
+        for c in json.load(open(cases, encoding="utf-8")):
+            for t in map(str, c["T_h_list"]):
+                if t not in A.get(c["id"], {}) and t not in B.get(c["id"], {}):
+                    missing.append(f"required case {c['id']} T={t} in neither output")
     for cid in sorted(set(A) & set(B)):
         missing += [f"case {cid} T={t} only in {'first' if t in A[cid] else 'second'} output"
                     for t in sorted(set(A[cid]) ^ set(B[cid]))]
         for Tk in sorted(set(A[cid]) & set(B[cid])):
-            rows, zc = compare_case(A[cid][Tk], B[cid][Tk])
+            rows, zc = compare_case(A[cid][Tk], B[cid][Tk], required=req)
             for r in rows:
                 n[r[1]] += 1
             print(f"\n== {cid} T={Tk}: {len(rows)} metrics, {sum(r[1] == 'FAIL' for r in rows)} FAIL (Bonferroni z_crit {zc:.2f})")
@@ -118,4 +129,4 @@ def main(pa, pb):
 
 
 if __name__ == "__main__":
-    sys.exit(0 if main(sys.argv[1], sys.argv[2]) else 1)
+    sys.exit(0 if main(*sys.argv[1:5]) else 1)

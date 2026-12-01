@@ -56,3 +56,27 @@ def test_metric_missing_in_some_replications_fails_not_crashes():
 def test_empty_replications_fail():
     rows, _ = compare_case([], _reps(1, n=2))
     assert rows and all(s == "FAIL" for _, s, _ in rows)
+
+
+def test_required_case_missing_from_both_fails(tmp_path):
+    import json
+    from des.compare_habitat import main
+    r = _reps(1, n=10)
+    out = {"C1": {"2000": r}}
+    spec = [{"id": "C1", "T_h_list": [2000]}, {"id": "C2", "T_h_list": [2000]}]
+    pa, ps = tmp_path / "a.json", tmp_path / "spec.json"
+    pa.write_text(json.dumps(out)); ps.write_text(json.dumps(spec))
+    assert main(str(pa), str(pa), str(ps)) is False
+    spec_ok = tmp_path / "ok.json"; spec_ok.write_text(json.dumps(spec[:1]))
+    assert main(str(pa), str(pa), str(spec_ok)) is True
+
+
+def test_required_metric_missing_from_both_fails():
+    r = _reps(1, n=6)
+    a, b = copy.deepcopy(r), copy.deepcopy(r)
+    for x in a + b:
+        del x["A_pos"]["2,1"]
+    rows, _ = compare_case(a, b, required={"A_pos.2,1"})
+    assert any(n == "A_pos.2,1" and s == "FAIL" for n, s, _ in rows)
+    rows, _ = compare_case(a, b, required=set())
+    assert not any(n == "A_pos.2,1" for n, s, _ in rows)
