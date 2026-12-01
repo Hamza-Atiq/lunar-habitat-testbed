@@ -64,6 +64,8 @@ sub { font-size: .72em; }
 .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,30,50,.12); }
 .card .thumb { background: var(--soft); border-bottom: 1px solid var(--line); aspect-ratio: 16 / 9; max-width: 100%; display: flex; overflow: hidden; }
 .card .thumb svg, .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card .thumb { position: relative; }
+.card .thumb .ai { position: absolute; left: 6px; bottom: 6px; background: rgba(14,21,36,.8); color: #FFFFFF; font-size: .68rem; padding: 1px 7px; border-radius: 4px; }
 .card .txt { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
 .card h3 { font-size: 1.25rem; }
 .card span.b { color: var(--mute); font-size: .95rem; }
@@ -138,13 +140,13 @@ footer a { color: var(--night-mute); }
 <!-- ============================ COVER ============================ -->
 <section data-view="home">
   <div class="hero">
-    <img src="img/ARC-1978-AC78-0330-1.jpg" alt="">
+    <img src="img/ai-cover.jpg" alt="">
     <div class="wrap">
       <h1>Keeping a Moon base alive</h1>
       <p>How do you keep air and water running on the Moon, for the least launch mass? We studied one published answer, checked its math, and tested a new question: what happens when the base is brand new?</p>
       <p class="cite">Based on A. Abedin and T. Jin, <i>IEEE Transactions on Reliability</i>, vol. 75, 2026. <a href="https://doi.org/10.1109/TR.2026.3722861" target="_blank" rel="noopener">DOI 10.1109/TR.2026.3722861</a></p>
     </div>
-    <span class="credit">Concept art, 1978. Image: NASA / Rick Guidice (<a href="https://images.nasa.gov/details/ARC-1978-AC78-0330-1" target="_blank" rel="noopener">record</a>)</span>
+    <span class="credit">AI concept illustration of a five-habitat Moon base, not a real base.</span>
   </div>
   <div class="wrap">
     <div class="group"><h2>The paper <span class="tag p">From the paper</span></h2><p>What Abedin and Jin built, in plain words. Each page takes about a minute.</p></div>
@@ -202,7 +204,7 @@ footer a { color: var(--night-mute); }
   </div>
 </section>
 
-<section class="page" data-view="habitat" data-group="p" data-title="Inside a habitat" data-blurb="Four systems, backup modules, 24 kinds of parts" data-pic="habs">
+<section class="page" data-view="habitat" data-group="p" data-title="Inside a habitat" data-blurb="Four systems, backup modules, 24 kinds of parts" data-pic="habs" data-thumb="img/ai-lss-rack.jpg">
   <div class="wrap">
     <a class="back" href="#home">← All topics</a>
     <h1>Inside a habitat</h1>
@@ -215,6 +217,7 @@ footer a { color: var(--night-mute); }
       <li>A module stops if any one of its parts fails. 24 kinds of parts in total.<span class="tag p">p. 6, 9</span></li>
       <li>Parts wear out with age (Weibull lifetimes).<span class="tag p">p. 4</span></li>
     </ul>
+    <figure class="photo"><img src="img/ai-lss-rack.jpg" alt="A crew member pulls a box-shaped unit out of an open life-support rack; a replacement unit waits on a cart" loading="lazy"><figcaption class="cap">AI concept illustration, not a real habitat: swapping one unit in a life-support rack.</figcaption></figure>
     <details><summary>Show the details: wear-out curves, the 24 parts, symbols</summary><div class="in">
       <h3>Parts wear out <span class="tag p">p. 4, 9</span></h3>
       <div class="eq">R(t) = exp(−(α·t)^β)   chance a part still works at age t, eq. (2)</div>
@@ -242,7 +245,7 @@ footer a { color: var(--night-mute); }
   </div>
 </section>
 
-<section class="page" data-view="shops" data-group="p" data-title="Repairs and spares" data-blurb="A renewal shop on the Moon, a repair shop in orbit" data-pic="loop">
+<section class="page" data-view="shops" data-group="p" data-title="Repairs and spares" data-blurb="A renewal shop on the Moon, a repair shop in orbit" data-pic="loop" data-thumb="img/ai-leo-repair-shop.jpg">
   <div class="wrap">
     <a class="back" href="#home">← All topics</a>
     <h1>Repairs and spares</h1>
@@ -255,7 +258,10 @@ footer a { color: var(--night-mute); }
       <li>Spares are kept per kind of part. No spare on the shelf means waiting for a shop.<span class="tag p">p. 6</span></li>
       <li>Two launches: repair equipment to LEO; habitats, spares, renewal shop and cargo vehicle to the Moon.<span class="tag p">p. 4</span></li>
     </ul>
-    <figure class="photo"><img src="img/iss026e025142.jpg" alt="Astronaut working at a life-support rack on the space station"><figcaption class="cap">ISS example: work at the Atmosphere Revitalization / Oxygen Generation System rack, 2011. Image: NASA, <a href="https://images.nasa.gov/details/iss026e025142" target="_blank" rel="noopener">record</a>.</figcaption></figure>
+    <div class="two">
+      <figure class="photo"><img src="img/ai-leo-repair-shop.jpg" alt="A strapped-in crew member repairs a clamped unit at a workbench in orbit, Earth in the window, three units strapped to the wall waiting" loading="lazy"><figcaption class="cap">AI concept illustration of the paper's repair shop in low Earth orbit (p. 4); no such shop exists yet.</figcaption></figure>
+      <figure class="photo"><img src="img/iss026e025142.jpg" alt="Astronaut working at a life-support rack on the space station" loading="lazy"><figcaption class="cap">ISS example: work at the Atmosphere Revitalization / Oxygen Generation System rack, 2011. Image: NASA, <a href="https://images.nasa.gov/details/iss026e025142" target="_blank" rel="noopener">record</a>.</figcaption></figure>
+    </div>
     <details><summary>Show the details: queues, downtime, inputs</summary><div class="in">
       <h3>Two queues <span class="tag p">p. 5</span></h3>
       <p><b>Renewal shop</b> (Moon): p servers, 1 part per day each, no limit on waiting parts (M/M/p, eqs. 9–10). <b>Repair shop</b> (LEO): r servers, 0.333 part per day each, holds at most 20 parts (M/M/r/q, eqs. 11–13). Repair turnaround adds the cargo vehicle's round trip, 2 × 5 days (eq. 14). Demand from all habitats is treated as a steady Poisson stream; the paper notes this "may introduce a modeling error" for parts that age, and leaves it for future work.</p>
@@ -444,11 +450,12 @@ footer a { color: var(--night-mute); }
 </section>
 
 <!-- ============================ OUR EXTENSION ============================ -->
-<section class="page" data-view="newbase" data-group="x" data-title="A brand-new base" data-blurb="New parts all wear out together" data-pic="ages">
+<section class="page" data-view="newbase" data-group="x" data-title="A brand-new base" data-blurb="New parts all wear out together" data-pic="ages" data-thumb="img/ai-new-habitat.jpg">
   <div class="wrap">
     <a class="back" href="#home">← All topics</a>
     <h1>A brand-new base <span class="tag x">Our extension</span></h1>
     <p class="lead">The paper's formulas describe long-run average behaviour. A new base starts with every part the same age.</p>
+    <figure class="photo"><img src="img/ai-new-habitat.jpg" alt="A long row of identical new life-support units, some still in protective film, with a crew member walking past" loading="lazy"><figcaption class="cap">AI concept illustration, not data: a new habitat where identical units all start at age zero.</figcaption></figure>
     <div class="art"><svg class="pic" data-pic="ages" viewBox="0 0 800 300" role="img" aria-label="Old base: parts of mixed ages. New base: all parts the same age"></svg><div class="cap">Schematic, not data.</div></div>
     <ul class="pts">
       <li>Old base: parts of all ages, so work is spread out.</li>
@@ -465,11 +472,16 @@ footer a { color: var(--night-mute); }
   </div>
 </section>
 
-<section class="page" data-view="stagger" data-group="x" data-title="Spreading the work" data-blurb="Stagger the first service, avoid the rush" data-pic="rush">
+<section class="page" data-view="stagger" data-group="x" data-title="Spreading the work" data-blurb="Stagger the first service, avoid the rush" data-pic="rush" data-thumb="img/ai-renewal-rush.jpg">
   <div class="wrap">
     <a class="back" href="#home">← All topics</a>
     <h1>Spreading the work <span class="tag x">Our extension</span></h1>
     <p class="lead">Service identical parts on different days, not all at once. It needs no extra spares or shop equipment.</p>
+    <div class="two">
+      <figure class="photo"><img src="img/ai-renewal-rush.jpg" alt="One worker at a bench in a Moon workshop, shelves and a cart full of worn units waiting" loading="lazy"><figcaption class="cap"><b>All at once:</b> worn parts pile up at the one renewal server.</figcaption></figure>
+      <figure class="photo"><img src="img/ai-renewal-calm.jpg" alt="The same Moon workshop with empty shelves and only one unit waiting" loading="lazy"><figcaption class="cap"><b>Staggered:</b> the same room with one unit waiting.</figcaption></figure>
+    </div>
+    <p class="cap">AI concept illustrations, not data. Worn parts are renewed in a shop on the Moon (paper, p. 4); one renewal server in every Pareto design (p. 11).</p>
     <div class="art"><svg class="pic" data-pic="rush" viewBox="0 0 800 300" role="img" aria-label="Shop workload: one tall spike when all at once, a low even line when staggered"></svg><div class="cap">Illustration, not data.</div></div>
     <div class="nums">
       <div class="num"><b>93%</b><span>uptime, year 1, all at once</span></div>
@@ -547,7 +559,7 @@ footer a { color: var(--night-mute); }
     </ul>
     <p>The paper's work was supported in part by the Electric Power Research Institute and by the Center for Data Analytics and Decision Sciences at Texas State University (p. 1).</p>
     <p>Paper: A. Abedin and T. Jin, "A Multicriteria Reliability Design for Lunar Habitat Launch and Sustainment via On-Orbit Maintenance," <i>IEEE Transactions on Reliability</i>, vol. 75, 2026, pp. 3451–3463. <a href="https://doi.org/10.1109/TR.2026.3722861" target="_blank" rel="noopener">doi.org/10.1109/TR.2026.3722861</a>. Please read the original.</p>
-    <p class="cap">Images: NASA / Rick Guidice (ARC-1978-AC78-0330-1, -2); NASA / S. Auñón-Chancellor (iss056e014487); NASA (iss026e025142). Frames cropped. Page numbers refer to the 13 pages of the article PDF.</p>
+    <p class="cap">Images: NASA / Rick Guidice (ARC-1978-AC78-0330-2); NASA / S. Auñón-Chancellor (iss056e014487); NASA (iss026e025142). Frames cropped. The cover and the images marked "AI concept illustration" were made with OpenAI's image model for this site; they show no real base, shop or crew. Page numbers refer to the 13 pages of the article PDF.</p>
     <div class="next"><a href="#try">← Try the model</a><a href="#home">All topics</a></div>
   </div>
 </section>
@@ -827,7 +839,8 @@ var pages = Array.prototype.slice.call(document.querySelectorAll("section.page")
 pages.forEach(function (p) {
   var a = document.createElement("a"); a.className = "card"; a.href = "#" + p.dataset.view;
   var th = document.createElement("div"); th.className = "thumb";
-  if (p.dataset.thumb) { var im = document.createElement("img"); im.src = p.dataset.thumb; im.alt = ""; th.appendChild(im); }
+  if (p.dataset.thumb) { var im = document.createElement("img"); im.src = p.dataset.thumb; im.alt = ""; th.appendChild(im);
+    if (p.dataset.thumb.indexOf("img/ai-") === 0) { var lb = document.createElement("span"); lb.className = "ai"; lb.textContent = "AI illustration"; th.appendChild(lb); } }
   else { var src = p.querySelector('svg[data-pic="' + p.dataset.pic + '"]'); if (src) { var c = src.cloneNode(true); c.setAttribute("preserveAspectRatio", "xMidYMid meet"); c.removeAttribute("role"); c.setAttribute("aria-hidden", "true"); th.appendChild(c); } }
   var t = document.createElement("div"); t.className = "txt"; t.innerHTML = "<h3></h3><span class='b'></span>";
   t.querySelector("h3").textContent = p.dataset.title; t.querySelector(".b").textContent = p.dataset.blurb;
