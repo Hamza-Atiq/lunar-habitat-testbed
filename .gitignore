@@ -1,0 +1,15 @@
+# Never commit the paper or its page images (IEEE-copyrighted)
+*.pdf
+pages/
+refs/
+# Large or generated
+results/
+kaggle/out/
+kaggle/dataset/
+kaggle/kernel_*/
+kaggle/staging/
+site/vercel/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vercel/

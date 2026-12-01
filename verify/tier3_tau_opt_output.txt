@@ -1,0 +1,8 @@
+
+[paper stockout] max A_LH with s=0: 0.9999719  (needs >=0.9999 for Table VI, >=0.99999 for Table VII)
+   optimal tau/MTBF: (1, 2):0.74, (1, 3):0.86, (1, 5):0.88, (2, 1):0.25, (2, 2):0.29, (3, 1):0.50, (3, 3):0.28, (3, 4):0.38, (4, 2):0.65, (4, 3):0.66, (4, 5):0.52
+   min tau = 2,049 h at part (2, 1) (paper Table VI case 1: 1,540 h; VII: 2,093 h)
+
+[corrected stockout] max A_LH with s=0: 0.9973734  (needs >=0.9999 for Table VI, >=0.99999 for Table VII)
+   optimal tau/MTBF: (1, 2):0.45, (1, 3):0.45, (1, 5):0.49, (2, 1):0.35, (2, 2):0.38, (3, 1):0.78, (3, 3):0.37, (3, 4):0.43, (4, 2):0.53, (4, 3):0.54, (4, 5):0.48
+   min tau = 2,862 h at part (2, 1) (paper Table VI case 1: 1,540 h; VII: 2,093 h)

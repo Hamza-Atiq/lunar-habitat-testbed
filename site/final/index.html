@@ -1,0 +1,841 @@
+<title>Lunar Habitat Testbed</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A plain-language guide to Abedin & Jin (IEEE Transactions on Reliability, 2026) on lunar-habitat life support, with an independent check and a new study of brand-new habitats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a cover (photo hero + one picture card per topic, grouped Paper / Our check / Our extension) and short
+   picture-first topic pages, one shown at a time by #hash. Deeper material sits behind "Show the details".
+   Deliberate single look: night header and hero, dust-grey reading pages. Every color is set explicitly. */
+:root {
+  --night: #0E1524; --night-2: #18233A; --night-ink: #E8ECF2; --night-mute: #A3AEC0;
+  --dust: #ECEEF1; --card: #FFFFFF; --ink: #18202C; --mute: #5B6575; --line: #D5D9DF; --soft: #F5F6F8;
+  --amber: #E2B04A; --amber-deep: #8A5F0E;
+  --paper: #1F5FA8; --paper-bg: #E3EDF9;
+  --check: #1E7A4D; --check-bg: #E2F2E9;
+  --ext: #6A4FC9; --ext-bg: #EDE9FB;
+  --q: #A2421F; --q-bg: #FBECE5;
+  --f-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--dust); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55; margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 400; margin: 0; line-height: 1.1; text-wrap: balance; }
+p { margin: 0; max-width: 62ch; }
+a { color: var(--paper); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+sub { font-size: .72em; }
+
+/* top bar */
+.bar { background: var(--night); color: var(--night-ink); padding-block: 12px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.brand { font-family: var(--f-display); font-size: 1.2rem; text-decoration: none; color: var(--night-ink); }
+.legend { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* tags */
+.tag { display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; vertical-align: 2px; }
+.tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.tag.p { color: var(--paper); background: var(--paper-bg); }
+.tag.c { color: var(--check); background: var(--check-bg); }
+.tag.x { color: var(--ext); background: var(--ext-bg); }
+
+/* cover */
+.hero { position: relative; background: var(--night); color: var(--night-ink); overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,21,36,.95) 0%, rgba(14,21,36,.75) 45%, rgba(14,21,36,.15) 100%); }
+.hero .wrap { position: relative; z-index: 1; padding-block: 64px 54px; display: flex; flex-direction: column; gap: 14px; }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 4rem); max-width: 14ch; }
+.hero p { color: var(--night-ink); font-size: 1.15rem; max-width: 44ch; }
+.hero .cite { color: var(--night-mute); font-size: .92rem; }
+.hero .cite a { color: var(--amber); }
+.hero .credit { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 8px; z-index: 1; font-size: .72rem; color: var(--night-mute); }
+.hero .credit a { color: var(--night-mute); }
+.group { padding-top: 34px; display: flex; flex-direction: column; gap: 6px; }
+.group h2 { font-size: 1.8rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.group p { color: var(--mute); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; padding-block: 16px 8px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,30,50,.12); }
+.card .thumb { background: var(--soft); border-bottom: 1px solid var(--line); aspect-ratio: 16 / 9; max-width: 100%; display: flex; overflow: hidden; }
+.card .thumb svg, .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card .txt { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.card h3 { font-size: 1.25rem; }
+.card span.b { color: var(--mute); font-size: .95rem; }
+
+/* topic pages */
+.page { padding-block: 30px 60px; }
+.page > .wrap { display: flex; flex-direction: column; gap: 22px; }
+.back { font-size: .9rem; color: var(--mute); text-decoration: none; }
+.page h1 { font-size: clamp(2rem, 5vw, 3.1rem); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.lead { font-size: 1.2rem; color: var(--mute); }
+.art { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+.art svg { display: block; width: 100%; height: auto; }
+figure { margin: 0; }
+figure.photo img { display: block; width: 100%; border-radius: 8px; }
+.cap { font-size: .85rem; color: var(--mute); margin-top: 6px; }
+.pts { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 1.08rem; max-width: 66ch; }
+.pts .tag { margin-left: 6px; }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.num { display: flex; flex-direction: column; gap: 4px; }
+.num b { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.9rem, 4.4vw, 2.7rem); color: var(--amber-deep); line-height: 1; font-variant-numeric: tabular-nums; }
+.num span { color: var(--mute); font-size: .95rem; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.note { border-left: 3px solid var(--check); background: var(--check-bg); padding: 10px 14px; border-radius: 0 6px 6px 0; display: flex; flex-direction: column; gap: 4px; max-width: 74ch; }
+.note.x { border-color: var(--ext); background: var(--ext-bg); }
+.next { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; font-size: .95rem; }
+.next a { text-decoration: none; color: var(--amber-deep); font-weight: 600; }
+
+/* details */
+details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+details > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::after { content: "+"; font-family: var(--f-mono); color: var(--mute); }
+details[open] > summary::after { content: "–"; }
+details .in { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+details h3 { font-size: 1.2rem; }
+.eq { font-family: var(--f-mono); background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: .9rem; overflow-x: auto; white-space: nowrap; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { background: var(--soft); font-weight: 600; }
+td.n, th.n { text-align: right; font-family: var(--f-mono); }
+tr.hl td { background: #FFF6E2; }
+.pill { font-family: var(--f-mono); font-size: .72rem; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.pm, .pill.ok { background: var(--check-bg); color: var(--check); }
+.pill.cm, .pill.q { background: var(--q-bg); color: var(--q); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+select, input[type=number] { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: .9rem; border: 0; background: var(--card); color: var(--ink); padding: 6px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--night); color: var(--night-ink); }
+.kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.kv div { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; background: var(--card); }
+.kv div.chg { border-color: var(--amber); background: #FFF6E2; }
+.kv span { font-size: .8rem; color: var(--mute); }
+.kv b { font-family: var(--f-mono); font-weight: 500; }
+.qrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.btn { display: inline-block; background: var(--night); color: var(--night-ink); text-decoration: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; border: 0; font: inherit; cursor: pointer; }
+.big { font-family: var(--f-display); font-size: 2.6rem; line-height: 1; color: var(--amber-deep); font-variant-numeric: tabular-nums; }
+footer { background: var(--night); color: var(--night-mute); padding-block: 28px; font-size: .88rem; margin-top: 40px; }
+footer .wrap { display: flex; flex-direction: column; gap: 6px; }
+footer a { color: var(--night-mute); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#home">Lunar Habitat Testbed</a>
+  <div class="legend"><span class="tag p">From the paper</span><span class="tag c">Our check</span><span class="tag x">Our extension</span></div>
+</div></header>
+
+<main>
+<!-- ============================ COVER ============================ -->
+<section data-view="home">
+  <div class="hero">
+    <img src="img/ARC-1978-AC78-0330-1.jpg" alt="">
+    <div class="wrap">
+      <h1>Keeping a Moon base alive</h1>
+      <p>How do you keep air and water running on the Moon, for the least launch mass? We studied one published answer, checked its math, and tested a new question: what happens when the base is brand new?</p>
+      <p class="cite">Based on A. Abedin and T. Jin, <i>IEEE Transactions on Reliability</i>, vol. 75, 2026. <a href="https://doi.org/10.1109/TR.2026.3722861" target="_blank" rel="noopener">DOI 10.1109/TR.2026.3722861</a></p>
+    </div>
+    <span class="credit">Concept art, 1978. Image: NASA / Rick Guidice (<a href="https://images.nasa.gov/details/ARC-1978-AC78-0330-1" target="_blank" rel="noopener">record</a>)</span>
+  </div>
+  <div class="wrap">
+    <div class="group"><h2>The paper <span class="tag p">From the paper</span></h2><p>What Abedin and Jin built, in plain words. Each page takes about a minute.</p></div>
+    <div class="cards" id="cards-p"></div>
+    <div class="group"><h2>Our check <span class="tag c">Our check</span></h2><p>We recomputed the paper's numbers, and an independent second checker did too.</p></div>
+    <div class="cards" id="cards-c"></div>
+    <div class="group"><h2>Our extension <span class="tag x">Our extension</span></h2><p>Our response to a limit the paper notes (p. 5): what happens in a habitat where every part starts new?</p></div>
+    <div class="cards" id="cards-x"></div>
+  </div>
+</section>
+
+<!-- ============================ PAPER PAGES ============================ -->
+<section class="page" data-view="problem" data-group="p" data-title="The problem" data-blurb="Life support far from Earth, with few deliveries" data-thumb="img/iss056e014487.jpg">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>The problem</h1>
+    <p class="lead">Life support (air, water, oxygen, cooling) must almost never stop, and help from Earth is far away.</p>
+    <figure class="photo"><img src="img/iss056e014487.jpg" alt="Astronaut in front of an open life-support rack on the space station, holding a wrapped replacement part"><figcaption class="cap">ISS example: replacing a hydrogen sensor in the Oxygen Generation System, 2018. The space station, not a Moon base. Image: NASA (S. Auñón-Chancellor), <a href="https://images.nasa.gov/details/iss056e014487" target="_blank" rel="noopener">record</a>.</figcaption></figure>
+    <ul class="pts">
+      <li>On the Moon, resupply is costly and rare. One failure can cascade and put the crew at risk.<span class="tag p">p. 2</span></li>
+      <li>Spares, planned replacement and repairs all help. The paper weighs them against total launch mass.<span class="tag p">p. 2, 7</span></li>
+      <li>The authors find that earlier work mostly decided backups, maintenance and the rocket separately. This paper decides them together.<span class="tag p">p. 2–3</span></li>
+    </ul>
+    <details><summary>Show the details</summary><div class="in">
+      <h3>The three contributions <span class="tag p">p. 2</span></h3>
+      <ul class="pts"><li>One model for launch vehicle, habitat availability, spares and on-orbit maintenance.</li><li>A repair shop in low Earth orbit (LEO) that rebuilds failed parts for the Moon base.</li><li>An exact solver (spatial branch-and-bound with piecewise linearization) for the hard, non-convex model.</li></ul>
+      <h3>What was missing before <span class="tag p">p. 2–3</span></h3>
+      <p>The authors note that most space redundancy models assume static or exponential (constant-rate) failures and treat redundancy apart from maintenance and the launch vehicle. Several identical habitats form the base; the paper uses "LH" (lunar habitat) and "ECLSS" (life support) for the same system.</p>
+    </div></details>
+    <div class="next"><a href="#home">← All topics</a><a href="#route">Earth to the Moon →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="route" data-group="p" data-title="Earth to the Moon" data-blurb="Nine stops, one best route, a four-stage rocket" data-pic="net">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Earth to the Moon</h1>
+    <p class="lead">Every kilogram flies through a network of orbits. Each hop costs fuel.</p>
+    <div class="controls"><span class="seg" role="group" aria-label="Route display"><button id="rt-off" aria-pressed="false">All links</button><button id="rt-on" aria-pressed="true">The chosen route</button></span></div>
+    <div class="art"><svg class="pic" data-pic="net" viewBox="0 0 960 430" role="img" aria-label="Network of nine nodes with velocity changes; the chosen route is highlighted"></svg>
+      <div class="cap">Our redraw of the paper's Fig. 1 from its labels (km/s). Pairs like "2.73 / 2.50" are two one-way links; which way each points is our reading.</div></div>
+    <ul class="pts">
+      <li>2 surface stops (Earth, the lunar south pole) and 7 orbits.<span class="tag p">p. 3</span></li>
+      <li>Best route: Earth → low Earth orbit → transfer orbit → low lunar orbit → south pole.<span class="tag p">p. 11</span></li>
+      <li>Four stages: methane-oxygen first, hydrogen-oxygen above.<span class="tag p">p. 11</span></li>
+    </ul>
+    <details><summary>Show the details</summary><div class="in">
+      <h3>The rocket equation <span class="tag p">p. 4, 9</span></h3>
+      <p>Mass before a burn = mass after × exp(ΔV / (I<sub>sp</sub>·g<sub>0</sub>)), eq. (1). Higher I<sub>sp</sub> means less fuel: for example 450 s for liquid hydrogen–oxygen and 350 s for kerosene–oxygen (p. 4). Each stage's structure is a fixed fraction γ of its fuel, eq. (52). The paper assumes a constant Earth-to-LEO ΔV, no gravity losses or drag, and two-body transfers.</p>
+      <div class="tbl"><table id="t2"></table></div>
+      <p class="cap">Source: Abedin &amp; Jin 2026, Table II (p. 9), based on their refs. [45]–[46] and chosen to be consistent with R-4-D-class pressure-fed engines.</p>
+      <p>The south pole is chosen for possible ice and minerals in permanently shadowed craters (p. 3). The abstract speaks of "twenty-three velocity changes"; we count 26 labels in Fig. 1.</p>
+    </div></details>
+    <div class="next"><a href="#problem">← The problem</a><a href="#habitat">Inside a habitat →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="habitat" data-group="p" data-title="Inside a habitat" data-blurb="Four systems, backup modules, 24 kinds of parts" data-pic="habs">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Inside a habitat</h1>
+    <p class="lead">Four life-support systems. Each has backup modules. Each module is a chain of parts.</p>
+    <div class="art"><svg class="pic" data-pic="habs" viewBox="0 0 900 290" role="img" aria-label="Five habitats, each with WRM 2, ARM 9, OGM 3 and TCM 2 modules"></svg>
+      <div class="cap">5 habitats (implied by the paper's Case 16) · modules per system as chosen by every solution: 2, 9, 3, 2.</div></div>
+    <ul class="pts">
+      <li>WRM water recovery · ARM air revitalization · OGM oxygen generation · TCM thermal control.<span class="tag p">p. 5–6</span></li>
+      <li>A system works while at least one of its modules works.<span class="tag p">p. 6, 9</span></li>
+      <li>A module stops if any one of its parts fails. 24 kinds of parts in total.<span class="tag p">p. 6, 9</span></li>
+      <li>Parts wear out with age (Weibull lifetimes).<span class="tag p">p. 4</span></li>
+    </ul>
+    <details><summary>Show the details: wear-out curves, the 24 parts, symbols</summary><div class="in">
+      <h3>Parts wear out <span class="tag p">p. 4, 9</span></h3>
+      <div class="eq">R(t) = exp(−(α·t)^β)   chance a part still works at age t, eq. (2)</div>
+      <div class="art"><svg id="weib" viewBox="0 0 520 250" role="img" aria-label="Survival curves of parts (2,1) and (3,4)"></svg><div class="cap">Computed from Table I. β above 1 means wear-out.</div></div>
+      <h3>From parts to a habitat <span class="tag p">p. 6</span></h3>
+      <div class="eq">module = product of its parts (15) · system = at least k of n modules (16) · habitat = product of systems (17)</div>
+      <p>Modules are assumed to fail independently. Shared power or cooling would make the result "optimistic or upper bound" (p. 6).</p>
+      <h3>The 24 parts <span class="tag p">Table I, p. 9</span></h3>
+      <div class="controls"><label for="t1f">Show</label><select id="t1f"><option value="0">all systems</option><option value="1">WRM</option><option value="2">ARM</option><option value="3">OGM</option><option value="4">TCM</option></select></div>
+      <div class="tbl"><table id="t1"></table></div>
+      <p class="cap">Source: Abedin &amp; Jin 2026, Table I (from their reference [44] with minor changes). PM = replaced on a schedule; CM = replaced when it fails.</p>
+      <h3>Key symbols <span class="tag p">p. 1–2</span></h3>
+      <div class="tbl"><table>
+        <tr><th>Symbol</th><th>Plain meaning</th></tr>
+        <tr><td>n<sub>u</sub>, k<sub>u</sub></td><td>Modules installed in system u; how many must work</td></tr>
+        <tr><td>b</td><td>Number of habitats</td></tr>
+        <tr><td>α, β</td><td>Wear scale and wear-out shape of a part (the paper writes the shape as b<sub>uv</sub>)</td></tr>
+        <tr><td>τ<sub>uv</sub>, s<sub>uv</sub></td><td>Planned replacement age; spares stocked, per kind of part</td></tr>
+        <tr><td>p, r</td><td>Renewal servers on the Moon; repair servers in LEO</td></tr>
+        <tr><td>t<sub>MS</sub>, t<sub>ML</sub></td><td>Mission length; one-way cargo trip LEO ↔ Moon</td></tr>
+        <tr><td>R<sub>LH</sub>, A<sub>LH</sub></td><td>Habitat reliability over the mission; availability (share of time working)</td></tr>
+      </table></div>
+    </div></details>
+    <div class="next"><a href="#route">← Earth to the Moon</a><a href="#shops">Repairs and spares →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="shops" data-group="p" data-title="Repairs and spares" data-blurb="A renewal shop on the Moon, a repair shop in orbit" data-pic="loop">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Repairs and spares</h1>
+    <p class="lead">Worn parts are renewed on the Moon. Broken parts fly to a repair shop in Earth orbit.</p>
+    <div class="art"><svg class="pic" data-pic="loop" viewBox="0 0 960 420" role="img" aria-label="Logistics: two launches, renewal shop on the Moon, repair shop in low Earth orbit"></svg>
+      <div class="cap">Our redraw of the idea in the paper's Fig. 2.</div></div>
+    <ul class="pts">
+      <li><b>Planned (PM):</b> a part reaching its replacement age is swapped for a spare and renewed on the Moon.<span class="tag p">p. 4</span></li>
+      <li><b>Broken (CM):</b> a failed part is swapped for a spare and flown to the LEO repair shop, then back.<span class="tag p">p. 4</span></li>
+      <li>Spares are kept per kind of part. No spare on the shelf means waiting for a shop.<span class="tag p">p. 6</span></li>
+      <li>Two launches: repair equipment to LEO; habitats, spares, renewal shop and cargo vehicle to the Moon.<span class="tag p">p. 4</span></li>
+    </ul>
+    <figure class="photo"><img src="img/iss026e025142.jpg" alt="Astronaut working at a life-support rack on the space station"><figcaption class="cap">ISS example: work at the Atmosphere Revitalization / Oxygen Generation System rack, 2011. Image: NASA, <a href="https://images.nasa.gov/details/iss026e025142" target="_blank" rel="noopener">record</a>.</figcaption></figure>
+    <details><summary>Show the details: queues, downtime, inputs</summary><div class="in">
+      <h3>Two queues <span class="tag p">p. 5</span></h3>
+      <p><b>Renewal shop</b> (Moon): p servers, 1 part per day each, no limit on waiting parts (M/M/p, eqs. 9–10). <b>Repair shop</b> (LEO): r servers, 0.333 part per day each, holds at most 20 parts (M/M/r/q, eqs. 11–13). Repair turnaround adds the cargo vehicle's round trip, 2 × 5 days (eq. 14). Demand from all habitats is treated as a steady Poisson stream; the paper notes this "may introduce a modeling error" for parts that age, and leaves it for future work.</p>
+      <h3>Downtime and availability <span class="tag p">p. 6</span></h3>
+      <p>Each swap takes hands-on time t<sub>HR</sub>. If no spare is left, the wait for a shop is added (eqs. 18–20). Availability is uptime / (uptime + downtime) (eqs. 21–23).</p>
+      <p><b>Why a repair shop in Earth orbit:</b> repairs need skilled technicians, equipment and materials that are close to Earth; the broken-part trips are about 3.5% of total mass on average. A shop on the Moon or in lunar orbit is left for future work (p. 4). Crew time is precious, and robots such as the station's "Dextre" arm could one day do some replacements (p. 5).</p>
+      <p><b>Queue limits:</b> the paper gives the stability condition load &lt; 1 for both shops (p. 5). <span class="tag c">Our check</span> The repair shop holds at most 20 parts, so it cannot grow without limit; a higher load means more waiting and a full shop more often.</p>
+      <p><b>Two separate requirements:</b> reliability over the mission must be at least 0.95 (constraint 26); availability is the goal to maximize (24).</p>
+      <h3>Baseline inputs <span class="tag p">p. 9, 11</span></h3>
+      <div class="kv">
+        <div><span>Mission length</span><b>1 year</b></div><div><span>LEO ↔ Moon, one way</span><b>5 days</b></div>
+        <div><span>Renewal rate per server</span><b>1 part/day</b></div><div><span>Repair rate per server</span><b>0.333 part/day</b></div>
+        <div><span>Reliability requirement</span><b>0.95</b></div><div><span>Repair-shop capacity</span><b>20 parts</b></div>
+        <div><span>Cargo vehicle, dry</span><b>150 kg</b></div><div><span>Equipment per server</span><b>400 kg Moon · 600 kg LEO</b></div>
+      </div>
+    </div></details>
+    <div class="next"><a href="#habitat">← Inside a habitat</a><a href="#optimize">The trade-off →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="optimize" data-group="p" data-title="The trade-off" data-blurb="Least mass versus most uptime, solved two ways" data-pic="goals">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>The trade-off</h1>
+    <p class="lead">Two goals pull against each other. The model finds the best balance points.</p>
+    <div class="art"><svg class="pic" data-pic="goals" viewBox="0 0 800 300" role="img" aria-label="Balance: least launch mass on one side, most uptime on the other, with the decisions in between"></svg></div>
+    <ul class="pts">
+      <li>Goal 1: keep life support up as much as possible (availability).<span class="tag p">p. 7</span></li>
+      <li>Goal 2: launch as little total mass as possible.<span class="tag p">p. 7</span></li>
+      <li>It decides together: backups, spares, replacement ages, shop servers, route, stages and fuels.<span class="tag p">p. 7</span></li>
+      <li>Solved two ways: an exact method in Gurobi and a genetic algorithm.<span class="tag p">p. 8–9</span></li>
+    </ul>
+    <details><summary>Show the details: rules and solvers</summary><div class="in">
+      <h3>The rules, in plain words <span class="tag p">p. 7–8</span></h3>
+      <ul class="pts">
+        <li>Reliability over the mission ≥ 0.95 (26).</li>
+        <li>A planned replacement age is below the part's mean life (27); CM parts have none (28).</li>
+        <li>The rocket starts on Earth, enters LEO first, ends at the south pole and never flies back; one burn per stage (29)–(35).</li>
+        <li>Fuel and structure follow the rocket equation stage by stage; repair-shop launch and Moon–LEO trips are counted (36)–(43).</li>
+        <li>One fuel per stage (44); repair servers ≤ shop capacity (45); at least k modules (46); variable ranges (47)–(51).</li>
+      </ul>
+      <h3>How it is solved <span class="tag p">p. 8–9</span></h3>
+      <p><b>Exact method (GB):</b> spatial branch-and-bound with McCormick envelopes and piecewise-linear (SOS2) approximations, in Gurobi 13.0. <b>Genetic algorithm (GA):</b> for each availability target, a population evolves by tournament selection, crossover, ±1 mutation and elitism; rule breaks are penalized. Both ran on a 7th-generation Intel Core i5 with 16 GB RAM (p. 9).</p>
+    </div></details>
+    <div class="next"><a href="#shops">← Repairs and spares</a><a href="#results">The paper's results →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="results" data-group="p" data-title="The paper's results" data-blurb="Small mass, big gain in uptime; the rocket dominates" data-pic="pareto">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>The paper's results</h1>
+    <p class="lead">A little more mass buys a lot more uptime. The Moon rocket is almost all the mass.</p>
+    <div class="nums">
+      <div class="num"><b>0.85 h → 0.16 h</b><span>yearly downtime, design GA2 → GA6</span></div>
+      <div class="num"><b>+11 t</b><span>extra mass, about $33 million</span></div>
+      <div class="num"><b>93.9%</b><span>of mass is the Moon rocket (average)</span></div>
+    </div>
+    <div class="two">
+      <div class="art"><svg class="pic" data-pic="pareto" viewBox="0 0 520 280" role="img" aria-label="Five points of the mass-availability trade-off quoted in the text"></svg><div class="cap">Six designs quoted in the text (GB1 = GA2), redrawn. Full curves: paper's Fig. 5.</div></div>
+      <div class="art"><svg class="pic" data-pic="share" viewBox="0 0 520 120" role="img" aria-label="Average mass shares"></svg><div class="cap">Average mass shares over the eight GA designs (p. 10).</div></div>
+    </div>
+    <ul class="pts">
+      <li>Every design uses 2, 9, 3, 2 modules and one server in each shop.<span class="tag p">p. 10–11</span></li>
+      <li>Below uptime 0.999971, at most one spare of any kind of part is needed; above it, more spares become necessary, up to 2 of some kinds.<span class="tag p">p. 10</span></li>
+      <li>Both methods choose the same route and the same four-stage rocket.<span class="tag p">p. 11</span></li>
+    </ul>
+    <details><summary>Show the details: spares tables, replacement ages</summary><div class="in">
+      <p>Both methods give similar results between 0.99988 and 0.99996 uptime; between 0.99996 and 0.99998 the GA finds lighter designs (GA4 1,599 t vs GB4 1,606 t). All designs reach reliability 0.951 (p. 10).</p>
+      <div class="seg" role="group" aria-label="Spares table"><button id="sp-ga" aria-pressed="true">GA (Table III)</button><button id="sp-gb" aria-pressed="false">Exact method (Table IV)</button></div>
+      <div class="tbl"><table id="sp"></table></div>
+      <p class="cap">Source: Abedin &amp; Jin 2026, Tables III–IV (p. 10). Below 0.999971 at most one spare per kind of part is needed. Both methods spare parts (1,5), (1,8), (4,2) and (4,5).</p>
+      <p>Planned replacement ages (Figs. 7–8): for parts (1,5) and (4,5) they grow with uptime; for (2,1) and (3,4) they stay about the same (p. 10–11).</p>
+      <div class="note"><span class="tag c">Our check</span><p>On p. 10, GA2 is quoted as {0.999903, 1,595 t} and later as {0.9999131, 1,586.97 t}. Table III lists 14 kinds of parts; 9 of them get a spare in some design.</p></div>
+    </div></details>
+    <div class="next"><a href="#optimize">← The trade-off</a><a href="#cases">17 what-ifs →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="cases" data-group="p" data-title="17 what-ifs" data-blurb="Change one input, see the design change" data-pic="cases">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>17 what-ifs</h1>
+    <p class="lead">Each case changes one input and solves again. Pick a case.</p>
+    <div class="controls"><label for="cs">Case</label><select id="cs"></select>
+      <span class="seg" role="group" aria-label="Availability target"><button id="a4" aria-pressed="true">Uptime 0.9999</button><button id="a5" aria-pressed="false">0.99999</button></span></div>
+    <div id="cx" class="kv"></div>
+    <p class="cap" id="cxcap"></p>
+    <div class="two">
+      <div class="art"><svg class="pic" data-pic="cases" viewBox="0 0 560 420" role="img" aria-label="Change in total mass by case"></svg><div class="cap" id="mccap">Change in total mass from Case 1 (paper's Mass % column), redrawn. At uptime 0.99999 every case is heavier than at 0.9999 (p. 12).</div></div>
+      <ul class="pts">
+        <li><b>Half-year mission:</b> −36% mass.<span class="tag p">p. 11</span></li>
+        <li><b>1.5-year mission:</b> +123%; 5, 25, 4, 3 modules; two repair servers; no spares.<span class="tag p">p. 11</span></li>
+        <li><b>10 habitats instead of 5:</b> +98%; 4 spares.<span class="tag p">p. 11</span></li>
+        <li><b>Part (2,1) wearing out 10× slower</b> (scale α 0.950 → 0.095): −31%; ARM needs 2 modules, not 9.<span class="tag p">p. 11–12</span></li>
+      </ul>
+    </div>
+    <div class="next"><a href="#results">← The paper's results</a><a href="#conclusions">Conclusions →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="conclusions" data-group="p" data-title="Conclusions" data-blurb="Four insights and the authors' next steps" data-thumb="img/ARC-1978-AC78-0330-2.jpg">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Conclusions</h1>
+    <p class="lead">Four insights, and where the authors want to go next.</p>
+    <div class="two">
+      <ul class="pts">
+        <li>Both methods find the same four-stage route: robust.<span class="tag p">p. 12</span></li>
+        <li>Uptime 0.9999 → 0.99999 costs +1.2% mass; downtime drops from 0.9 h to 5 min a year.<span class="tag p">p. 12</span></li>
+        <li>The Moon rocket is over 90% of mass; repair, renewal and cargo under 5%.<span class="tag p">p. 12</span></li>
+        <li>The authors conclude that short missions favour maintenance capacity and long missions favour more spares.<span class="tag p">p. 1, 12</span> Their tables show this for flight time more clearly than for mission length (see below).<span class="tag c">Ours</span></li>
+      </ul>
+      <figure class="photo"><img src="img/ARC-1978-AC78-0330-2.jpg" alt="Painting of the inside of a domed lunar base with two people at control consoles"><figcaption class="cap">Concept art, 1978. Image: NASA / Rick Guidice, <a href="https://images.nasa.gov/details/ARC-1978-AC78-0330-2" target="_blank" rel="noopener">record</a>.</figcaption></figure>
+    </div>
+    <div class="note"><span class="tag c">Our check</span><p>The tables show the spares pattern clearly for <b>flight time</b> LEO ↔ Moon (Cases 8–9: 0 → 12 and 1 → 24 spares). For <b>mission length</b> (Cases 4–5) they show 0 and 0 spares at 0.9999, and 10 and 0 at 0.99999. We would like to ask which reading is meant.</p></div>
+    <h2>Future work named by the authors <span class="tag p">p. 4, 5, 12</span></h2>
+    <ul class="pts">
+      <li>Multi-burn, multi-fuel rocket stages.</li>
+      <li>Common-cause failures (shared power or cooling).</li>
+      <li>Crewed Mars missions.</li>
+      <li>Error of the steady-state formulas for parts that age. <a href="#newbase">Our extension starts here.</a></li>
+      <li>A repair shop on the Moon or in lunar orbit; halo orbits.</li>
+    </ul>
+    <div class="next"><a href="#cases">← 17 what-ifs</a><a href="#check">Our check →</a></div>
+  </div>
+</section>
+
+<!-- ============================ OUR CHECK ============================ -->
+<section class="page" data-view="check" data-group="c" data-title="Checking the math" data-blurb="Most numbers match; a few polite questions" data-pic="rockets">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Checking the math <span class="tag c">Our check</span></h1>
+    <p class="lead">We independently recomputed the paper's equations and published table entries where its inputs allow, in Python. A second, independent checker (OpenAI Codex) recomputed the key items: the 36 reliability and 36 mass-change entries and the rocket questions; it also built the second simulator (1,280 of 1,280 comparisons agree).</p>
+    <div class="nums">
+      <div class="num"><b>36/36</b><span>reliability values match (paper truncates to 3 decimals)</span></div>
+      <div class="num"><b>36/36</b><span>mass-change values match</span></div>
+      <div class="num"><b>1,540.6 h</b><span>shortest replacement age (paper: 1,540 h)</span></div>
+    </div>
+    <div class="art"><svg class="pic" data-pic="rockets" viewBox="0 0 800 330" role="img" aria-label="Paper's Moon rocket 1,500 tonnes; our recomputation 2,102 tonnes"></svg>
+      <div class="cap">Biggest open question: the Moon rocket. Our reading of the printed equations gives about 40% more; we may be missing an assumption.</div></div>
+    <div class="tbl"><table>
+      <tr><th>Item</th><th>Ours</th><th>Paper</th><th></th></tr>
+      <tr><td>Habitat reliability, Tables VI–VII</td><td>36 values</td><td>36 values</td><td><span class="pill ok">match</span></td></tr>
+      <tr><td>Mass change %, Tables VI–VII</td><td>36 values</td><td>36 values</td><td><span class="pill ok">match</span></td></tr>
+      <tr><td>Lightest backups for reliability 0.95</td><td>2, 9, 3, 2</td><td>2, 9, 3, 2</td><td><span class="pill ok">match</span></td></tr>
+      <tr><td>Queue formulas (9)–(13)</td><td>exact solve</td><td>formulas</td><td><span class="pill ok">match</span></td></tr>
+      <tr><td>Moon rocket mass</td><td>2,101.6 t</td><td>1,499.95 t</td><td><span class="pill q">question</span></td></tr>
+      <tr><td>Methane first stage (γ 0.085, I<sub>sp</sub> 355 s, 9.4 km/s)</td><td>no positive solution</td><td>used</td><td><span class="pill q">question</span></td></tr>
+      <tr><td>Velocity changes in Fig. 1</td><td>26 labels</td><td>"twenty-three"</td><td><span class="pill q">question</span></td></tr>
+      <tr><td>GA2 on p. 10</td><td colspan="2">quoted as 1,595 t and as 1,586.97 t</td><td><span class="pill q">question</span></td></tr>
+      <tr><td>Parts needing spares</td><td>9 with a spare</td><td>"14 out of 24"</td><td><span class="pill q">question</span></td></tr>
+    </table></div>
+    <details><summary>Show the details</summary><div class="in">
+      <ul class="pts">
+        <li>The baseline reliability is 0.951539. It would round to 0.952; the paper prints 0.951, so it appears to truncate.</li>
+        <li>The LEO rocket (24.68 t) reproduces if Earth-to-LEO is about 9.3 km/s instead of 9.4.</li>
+        <li>We tried 80 other readings of the rocket equations; none gives 1,499.95 t.</li>
+        <li>Stock-out formula (19) at zero spares gives 0.917 where every demand must wait; for one or more spares our simulation agrees with it.</li>
+        <li>Table I matches its source [44] except two small values: (1,7) α and (3,5) MTBF.</li>
+        <li>The 1,540.6 h match needs part (3,5) on a schedule (PM), as the paper's Figs. 7–8 show; Table I lists it as CM.</li>
+      </ul>
+      <p class="cap">We list these as questions. We may have misread something, and we would be glad to be corrected.</p>
+    </div></details>
+    <div class="next"><a href="#conclusions">← Conclusions</a><a href="#sim">Our virtual habitat →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="sim" data-group="c" data-title="Our virtual habitat" data-blurb="A simulator that follows every part, built twice" data-pic="shield">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Our virtual habitat <span class="tag c">Our check</span></h1>
+    <p class="lead">A computer model that follows every part in all five habitats, hour by hour.</p>
+    <div class="art"><svg class="pic" data-pic="shield" viewBox="0 0 800 220" role="img" aria-label="Three safeguards: fingerprinted files, two independent builds, same luck for every policy"></svg></div>
+    <ul class="pts">
+      <li>Parts age, break, get swapped, queue at the shops and fly back.</li>
+      <li>Each scenario is replayed many times with different luck: 250 times per design in the first design screen, 32,000 times per policy in the staggering test.</li>
+      <li>Built twice, separately (by us and by Codex) from one written spec.</li>
+    </ul>
+    <div class="nums">
+      <div class="num"><b>1,280/1,280</b><span>comparisons agree between the two builds</span></div>
+      <div class="num"><b>32,000</b><span>replays per policy in the main test</span></div>
+    </div>
+    <div class="next"><a href="#check">← Checking the math</a><a href="#newbase">A brand-new base →</a></div>
+  </div>
+</section>
+
+<!-- ============================ OUR EXTENSION ============================ -->
+<section class="page" data-view="newbase" data-group="x" data-title="A brand-new base" data-blurb="New parts all wear out together" data-pic="ages">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>A brand-new base <span class="tag x">Our extension</span></h1>
+    <p class="lead">The paper's formulas describe long-run average behaviour. A new base starts with every part the same age.</p>
+    <div class="art"><svg class="pic" data-pic="ages" viewBox="0 0 800 300" role="img" aria-label="Old base: parts of mixed ages. New base: all parts the same age"></svg><div class="cap">Schematic, not data.</div></div>
+    <ul class="pts">
+      <li>Old base: parts of all ages, so work is spread out.</li>
+      <li>New base: identical parts are due for service on the same day.</li>
+      <li>The paper notes its steady-state formulas may be inaccurate for parts that age.<span class="tag p">p. 5</span> Testing a brand-new base is our response to that note.<span class="tag x">Ours</span></li>
+    </ul>
+    <h2>First answer</h2>
+    <div class="nums">
+      <div class="num"><b>97.7%</b><span>best year-1 uptime of 300 tested designs: brand-new base, identical parts serviced on the same day</span></div>
+      <div class="num"><b>≥ 99.999%</b><span>best of the same 300 designs when parts start at mixed ages (simulated)</span></div>
+    </div>
+    <div class="note x"><span class="tag x">Our extension</span><p>First round (completed): 300 designs with different spares and shop servers, 250 replays each. Planned replacements follow their normal intervals (identical parts on the same day); other parts fail at random. A shorter, more precise second round on the most promising designs is planned; a full search needs more computing power and is future work.</p></div>
+    <div class="next"><a href="#sim">← Our virtual habitat</a><a href="#stagger">Spreading the work →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="stagger" data-group="x" data-title="Spreading the work" data-blurb="Stagger the first service, avoid the rush" data-pic="rush">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Spreading the work <span class="tag x">Our extension</span></h1>
+    <p class="lead">Service identical parts on different days, not all at once. It needs no extra spares or shop equipment.</p>
+    <div class="art"><svg class="pic" data-pic="rush" viewBox="0 0 800 300" role="img" aria-label="Shop workload: one tall spike when all at once, a low even line when staggered"></svg><div class="cap">Illustration, not data.</div></div>
+    <div class="nums">
+      <div class="num"><b>93%</b><span>uptime, year 1, all at once</span></div>
+      <div class="num"><b>≈100%</b><span>uptime for 3 years, every kind of part spread out</span></div>
+      <div class="num"><b>0</b><span>extra spares or shop servers</span></div>
+    </div>
+    <div class="art"><svg id="q2" viewBox="0 0 640 290" role="img" aria-label="Share of time a habitat's life support is down, first 3 years, by policy"></svg><div class="cap">Share of time a habitat is down (some system has no working module), first 3 years. 32,000 replays per policy.</div></div>
+    <ul class="pts">
+      <li>Spreading only the 2 earliest parts helps in year 1 but not later: the other kinds come due together.</li>
+      <li>Spreading "by habitat" still loses about 2%: inside one habitat, identical parts go for service together.</li>
+      <li>Lesson: spread every kind of part, and spread it inside each habitat.</li>
+    </ul>
+    <details><summary>Show the details</summary><div class="in">
+      <div class="tbl"><table id="q2t"></table></div>
+      <p>Design tested: the paper's baseline (2, 9, 3, 2 modules, one server per shop; 5 habitats, inferred from Case 16), one spare of every kind except parts (2,1) and (3,4), and replacement ages we reconstructed, since the paper does not print them.</p>
+      <p><b>One setting differs from Table I:</b> we schedule part (3,5) (PM), as the paper's Figs. 7–8 suggest, while Table I lists it as CM. With it as CM, the first unspread part would come due at 12,864 h instead of 9,882 h. The mechanism stays the same; that variant is still to be run.</p>
+      <p class="cap">"Down" means a system has no working module. A real crew would switch to backup supplies; it does not mean harm to the crew.</p>
+    </div></details>
+    <div class="next"><a href="#newbase">← A brand-new base</a><a href="#game">Play the game →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="game" data-group="x" data-title="Play the game" data-blurb="Run a small Moon base at your own speed" data-pic="dots">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Play the game <span class="tag x">Our extension</span></h1>
+    <p class="lead">Run a small Moon base: two shops, a spares shelf, five habitats. Watch the rush when everything is due at once.</p>
+    <div class="art"><svg class="pic" data-pic="dots" viewBox="0 0 460 210" role="img" aria-label="Four ways to pick each part's first service time"></svg><div class="cap">Schematic: four ways to pick each part's first service time.</div></div>
+    <ul class="pts">
+      <li>Guided tour with pauses that explain each moment, speeds 0.2× to 5×.</li>
+      <li>Side by side: all at once versus staggered.</li>
+      <li>Challenge: reach 99.99% with the least mass.</li>
+    </ul>
+    <p><a class="btn" href="game.html">Open the game</a></p>
+    <p class="cap">A teaching toy with simplified rules (two kinds of parts and a made-up random-failure rate). The numbers on the other pages come from the full simulator.</p>
+    <div class="next"><a href="#stagger">← Spreading the work</a><a href="#try">Try the model →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="try" data-group="x" data-title="Try the model" data-blurb="Change the backups, see the reliability" data-pic="calc">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Try the model</h1>
+    <p class="lead">Choose the backup modules and the mission length. This uses the paper's own equations (15)–(17) and Table I.</p>
+    <div class="two">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="controls">
+          <label for="n1">WRM</label><input id="n1" type="number" min="1" max="12" value="2" style="width:62px">
+          <label for="n2">ARM</label><input id="n2" type="number" min="1" max="40" value="9" style="width:62px">
+          <label for="n3">OGM</label><input id="n3" type="number" min="1" max="12" value="3" style="width:62px">
+          <label for="n4">TCM</label><input id="n4" type="number" min="1" max="12" value="2" style="width:62px">
+        </div>
+        <div class="controls"><label for="tms">Mission (years)</label><input id="tms" type="number" min="0.1" max="5" step="0.1" value="1" style="width:76px"><button class="btn" id="rst" type="button">Reset</button></div>
+        <div><div class="big" id="rv">–</div><p id="rtxt"></p></div>
+        <p class="cap">Baseline 2, 9, 3, 2 for one year gives 0.951539 (the paper prints 0.951). Try 1.5 years: it drops below 0.95, and the paper's Case 5 needs 5, 25, 4, 3.</p>
+      </div>
+      <div class="art"><svg id="habcalc" data-pic="calc" viewBox="0 0 900 290" role="img" aria-label="The modules you chose"></svg></div>
+    </div>
+    <div class="next"><a href="#game">← Play the game</a><a href="#limits">Limits and credits →</a></div>
+  </div>
+</section>
+
+<section class="page" data-view="limits" data-group="c" data-title="Limits and credits" data-blurb="What we do not claim, and who made what" data-pic="limits">
+  <div class="wrap">
+    <a class="back" href="#home">← All topics</a>
+    <h1>Limits and credits</h1>
+    <div class="art"><svg class="pic" data-pic="limits" viewBox="0 0 800 200" role="img" aria-label="Three tags: from the paper, our check, our extension"></svg></div>
+    <ul class="pts">
+      <li>The model is by A. Abedin and Prof. T. Jin, Texas State University. We describe it in our own words and redraw every chart from its numbers.</li>
+      <li>Some inputs are our reconstruction: the replacement ages are not printed, and the 5 habitats are inferred from the paper's Case 16.</li>
+      <li>"Brand new" is an ideal starting point; the game uses simplified rules.</li>
+      <li>Limits the paper states: steady-state queues, independent modules, simple orbit transfers.<span class="tag p">p. 4–6</span></li>
+      <li>NASA images are used under NASA's media guidelines. NASA does not endorse this project.</li>
+    </ul>
+    <p>The paper's work was supported in part by the Electric Power Research Institute and by the Center for Data Analytics and Decision Sciences at Texas State University (p. 1).</p>
+    <p>Paper: A. Abedin and T. Jin, "A Multicriteria Reliability Design for Lunar Habitat Launch and Sustainment via On-Orbit Maintenance," <i>IEEE Transactions on Reliability</i>, vol. 75, 2026, pp. 3451–3463. <a href="https://doi.org/10.1109/TR.2026.3722861" target="_blank" rel="noopener">doi.org/10.1109/TR.2026.3722861</a>. Please read the original.</p>
+    <p class="cap">Images: NASA / Rick Guidice (ARC-1978-AC78-0330-1, -2); NASA / S. Auñón-Chancellor (iss056e014487); NASA (iss026e025142). Frames cropped. Page numbers refer to the 13 pages of the article PDF.</p>
+    <div class="next"><a href="#try">← Try the model</a><a href="#home">All topics</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Lunar Habitat Testbed · an independent study based on Abedin &amp; Jin (2026)</span><span>Our simulation runs are recorded with SHA-256 fingerprints of the code and inputs that made them. Code: <a href="https://github.com/Hamza-Atiq/lunar-habitat-testbed" target="_blank" rel="noopener">github.com/Hamza-Atiq/lunar-habitat-testbed</a>.</span></div></footer>
+
+<script>
+(function () {
+/* ---------------- data from the paper (tables redrawn, not copied) ---------------- */
+var SUBN = {1: "WRM", 2: "ARM", 3: "OGM", 4: "TCM"};
+var T1 = {"1,1":[57.4,3.6,0.287,2.51,3.09,"CM"],"1,2":[39.3,3.8,0.128,1.71,6.98,"PM"],"1,3":[50.0,4.0,0.022,2.55,39.91,"PM"],"1,4":[36.8,3.1,0.111,3.40,8.08,"CM"],"1,5":[27.6,19.0,0.197,2.31,4.50,"PM"],"1,6":[87.4,3.1,0.180,3.23,4.99,"CM"],"1,7":[39.2,3.9,0.131,1.23,7.05,"CM"],"1,8":[49.2,3.7,0.194,3.27,4.62,"CM"],
+"2,1":[13.9,4.8,0.950,1.90,0.93,"PM"],"2,2":[38.4,4.3,0.036,2.48,24.54,"PM"],"2,3":[12.6,3.7,0.091,1.27,10.22,"CM"],"2,4":[42.9,4.7,0.101,1.99,8.80,"CM"],"2,5":[35.0,3.2,0.050,1.54,17.83,"CM"],
+"3,1":[46.5,2.5,0.168,1.18,5.62,"PM"],"3,2":[32.6,2.5,0.078,2.19,11.33,"CM"],"3,3":[36.8,2.4,0.103,2.00,8.64,"PM"],"3,4":[136.7,14.0,0.264,2.91,3.37,"PM"],"3,5":[34.6,0.8,0.205,2.59,4.25,"CM"],"3,6":[23.1,2.1,0.055,2.35,16.00,"CM"],
+"4,1":[5.1,2.1,0.023,1.60,39.56,"CM"],"4,2":[7.5,4.7,0.086,1.40,10.57,"PM"],"4,3":[12.5,5.0,0.019,1.39,49.05,"PM"],"4,4":[54.2,2.8,0.009,1.61,95.05,"CM"],"4,5":[11.9,5.2,0.060,3.34,14.93,"PM"]};
+var T2 = [["LH2-LOX",450,[0.09,0.12,0.13,0.14]],["RP1-LOX",350,[0.068,0.07,0.075,0.08]],["MMH-N2O4",310,[0.11,0.12,0.125,0.13]],["LCH4-LOX",355,[0.085,0.09,0.095,0.10]]];
+var T5 = ["Baseline","Reliability requirement 0.90","Reliability requirement 0.97","Mission 0.5 year","Mission 1.5 years","Repair-shop rocket ratio λ = 2","Repair-shop rocket ratio λ = 6","LEO ↔ Moon flight 10 days","LEO ↔ Moon flight 50 days","Renewal rate cut to 1/3 part/day","Repair rate raised to 1 part/day","Repair-shop capacity cut to 10","Cargo vehicle dry mass +100% (300 kg)","Renewal equipment −50% (200 kg)","Repair equipment −50% (300 kg)","Habitats 5 → 10","Hands-on swap time +100%","Part (2,1) wear scale 0.950 → 0.095"];
+var T6 = [[0.951,1594997,0.0,"2,9,3,2","1,1",0,1540],[0.910,1310133,-17.9,"2,7,2,2","1,1",0,1390],[0.975,1781946,11.7,"3,9,3,2","1,1",0,1571],[0.980,1018546,-36.1,"2,3,2,2","1,1",0,1245],[0.952,3558987,123.1,"5,25,4,3","2,1",0,1850],[0.951,1585260,-0.6,"2,9,3,2","1,1",0,1564],[0.951,1605671,0.7,"2,9,3,2","1,1",0,1661],[0.951,1601680,0.4,"2,9,3,2","1,1",0,1746],[0.953,1690976,6.0,"3,7,3,2","1,1",12,1531],[0.951,1617684,1.4,"2,9,3,2","1,1",0,4738],[0.951,1595131,0.0,"2,9,3,2","1,1",0,1466],[0.951,1595343,0.0,"2,9,3,2","1,1",0,1636],[0.951,1652894,3.6,"2,9,3,2","1,1",0,1576],[0.951,1576930,-1.1,"2,9,3,2","1,1",0,1579],[0.951,1582662,-0.8,"2,9,3,2","1,1",0,1555],[0.951,3153655,97.7,"2,9,3,2","1,1",4,3091],[0.951,1596100,0.1,"2,9,3,2","1,1",0,1620],[0.959,1108362,-30.5,"2,2,3,2","1,1",0,3156]];
+var T7 = [[0.951,1613573,0.0,"2,9,3,2","1,1",4,2093],[0.910,1346098,-16.6,"2,7,2,2","1,1",6,1732],[0.975,1782939,10.5,"3,9,3,2","1,1",0,1518],[0.980,1054637,-34.6,"2,3,2,2","1,1",10,2770],[0.952,3559901,120.6,"5,25,4,3","2,1",0,1834],[0.953,1633714,1.2,"3,7,3,2","1,1",0,1419],[0.951,1683725,4.3,"2,9,3,2","1,1",6,1949],[0.953,1703196,5.6,"3,7,3,2","1,1",1,1387],[0.957,1916227,18.8,"4,7,3,2","1,1",24,1728],[0.951,1703799,5.6,"2,9,3,2","1,1",9,4756],[0.951,1609554,-0.2,"2,9,3,2","1,1",2,1782],[0.953,1643430,1.9,"3,7,3,2","1,1",0,1354],[0.951,1678445,4.0,"2,9,3,2","1,1",5,1595],[0.953,1624749,0.7,"3,7,3,2","1,1",0,1419],[0.953,1630524,1.1,"3,7,3,2","1,1",0,1421],[0.951,3199513,98.3,"2,9,3,2","1,2",7,3343],[0.953,1644303,1.9,"3,7,3,2","1,1",0,1328],[0.962,1156220,-28.3,"3,2,2,2","1,1",2,8116]];
+var T3 = {"1,1":[0,0,0,0,0,1,1,1],"1,5":[0,0,0,0,0,0,1,2],"1,8":[0,0,0,0,0,0,1,1],"2,1":[0,0,0,0,0,0,1,0],"2,2":[0,0,0,0,0,0,0,0],"2,3":[0,0,0,0,0,1,0,0],"2,4":[0,0,0,0,0,0,0,0],"2,5":[0,0,0,0,0,0,0,0],"3,3":[0,0,0,0,0,0,0,0],"3,6":[0,0,0,0,0,0,0,0],"4,1":[0,0,0,0,0,1,0,1],"4,2":[0,0,0,0,0,0,0,1],"4,3":[0,0,1,1,0,0,0,0],"4,5":[0,0,0,0,0,0,0,2]};
+var T4 = {"1,2":[0,0,0,1,0,0,0],"1,4":[0,0,0,0,0,0,2],"1,5":[0,1,0,1,2,2,1],"1,8":[0,0,0,0,1,1,1],"4,2":[0,0,0,0,0,0,1],"4,5":[0,0,0,0,0,0,1]};
+var NODES = {EES:[60,350], LEO:[190,260], GTO:[360,120], GEO:[360,380], EML1:[600,140], EML2:[720,70], "EML4/5":[560,390], LLO:[800,270], LSP:[900,370]};
+var ARCS = [["EES","LEO","9.4"],["LEO","GTO","2.73 / 2.50"],["GTO","GEO","1.83"],["GTO","EML1","1.27"],["GTO","LLO","1.54"],["GTO","EML2","0.93"],["GTO","EML4/5","1.47"],["LEO","GEO","4.33"],["GEO","EML4/5","1.71"],["GEO","EML1","1.38"],["GEO","LLO","2.05"],["EML1","EML4/5","0.33"],["EML1","EML2","0.14"],["EML1","LLO","0.64"],["EML4/5","EML2","0.34"],["EML2","LLO","0.64"],["EML4/5","LLO","0.98"],["LEO","LLO","4.04"],["LEO","EML1","3.77 / 4.54"],["LEO","EML4/5","3.97 / 4.81"],["LEO","EML2","3.43 / 3.64"],["LLO","LSP","1.87"]];
+var ROUTE = ["EES","LEO","GTO","LLO","LSP"];
+/* our Q2 headline: results/q2/q2_table_g9.json, 1 - U_hab mean, R = 32,000 per policy */
+var Q2 = [["All at once","every kind of part",0.931835,0.921959],["Spread evenly","every kind of part",0.999999,0.999994],["Spread evenly","2 earliest kinds only",1.000000,0.958612],["Spread by habitat","every kind of part",0.979632,0.984859],["Spread by habitat","2 earliest kinds only",0.986281,0.945772],["Random dates","every kind of part",0.999933,0.999931],["Random dates","2 earliest kinds only",0.999994,0.958838],["Base already running for years","comparison",0.999930,0.999932]];
+
+/* ---------------- helpers ---------------- */
+var NS = "http://www.w3.org/2000/svg", $ = function (s) { return document.querySelector(s); };
+function el(tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function txt(p, x, y, s, a) { a = a || {}; var t = el("text", Object.assign({ x: x, y: y, "font-family": "Source Sans 3, Segoe UI, sans-serif", "font-size": 16, fill: "#18202C" }, a), p); t.textContent = s; return t; }
+function clear(s) { while (s.firstChild) s.removeChild(s.firstChild); }
+function fmt(x, d) { return x.toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+function marker(s, id, col) { var d = el("defs", {}, s); var m = el("marker", { id: id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, d); el("path", { d: "M0,0 L10,5 L0,10 z", fill: col }, m); }
+
+/* reliability, eqs (15)-(17), k = 1 */
+function RM(u, t) { var r = 1; for (var k in T1) if (+k[0] === u) r *= Math.exp(-Math.pow(T1[k][2] * t, T1[k][3])); return r; }
+function binom(n, k) { var c = 1; for (var i = 1; i <= k; i++) c = c * (n - k + i) / i; return c; }
+function koon(p, k, n) { var s = 0; for (var l = k; l <= n; l++) s += binom(n, l) * Math.pow(p, l) * Math.pow(1 - p, n - l); return s; }
+function RLH(nv, t) { var r = 1; for (var u = 1; u <= 4; u++) r *= koon(RM(u, t), 1, nv[u - 1]); return r; }
+
+/* ---------------- pictures ---------------- */
+var hiRoute = true, caseHi = false;
+var pics = {
+  net: function (s) {
+    clear(s);
+    function on(a, b) { var i = ROUTE.indexOf(a), j = ROUTE.indexOf(b); return hiRoute && i >= 0 && j >= 0 && Math.abs(i - j) === 1; }
+    ARCS.forEach(function (r) { var A = NODES[r[0]], B = NODES[r[1]]; el("line", { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: on(r[0], r[1]) ? "#E2B04A" : "#9AA3B2", "stroke-width": on(r[0], r[1]) ? 5 : 1.4 }, s); });
+    ARCS.forEach(function (r) { var A = NODES[r[0]], B = NODES[r[1]], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, w = r[2].length * 6.6 + 8, h = on(r[0], r[1]);
+      el("rect", { x: mx - w / 2, y: my - 9, width: w, height: 17, rx: 3, fill: h ? "#FFF3D6" : "#FFFFFF", stroke: h ? "#E2B04A" : "#D5D9DF" }, s);
+      txt(s, mx, my + 4, r[2], { "text-anchor": "middle", "font-size": 11.5, "font-family": "IBM Plex Mono, monospace" }); });
+    for (var k in NODES) { var P = NODES[k], surf = k === "EES" || k === "LSP";
+      el("circle", { cx: P[0], cy: P[1], r: surf ? 13 : 10, fill: surf ? "#18202C" : "#FFFFFF", stroke: "#18202C", "stroke-width": 2 }, s);
+      txt(s, P[0], P[1] - 18, k, { "text-anchor": "middle", "font-size": 14, "font-weight": 700 }); }
+  },
+  habs: function (s, nv) {
+    clear(s); nv = nv || [2, 9, 3, 2];
+    var names = ["WRM", "ARM", "OGM", "TCM"], nh = s.id === "habcalc" ? 1 : 5;
+    if (nh === 1) {
+      var parts = [8, 5, 6, 5], mx = Math.max.apply(null, nv), cell = Math.min(16, Math.max(5, 240 / mx));
+      s.setAttribute("viewBox", "0 0 900 " + (60 + mx * (cell + 4)));
+      nv.forEach(function (n, i) { var x0 = 10 + i * 225; txt(s, x0, 24, names[i] + " · " + n + " modules", { "font-size": 16, "font-weight": 700 });
+        for (var m = 0; m < n; m++) for (var p = 0; p < parts[i]; p++) el("rect", { x: x0 + p * 20, y: 38 + m * (cell + 4), width: 16, height: cell, rx: 2, fill: (i === 1 && p === 0) || (i === 2 && p === 3) ? "#E2B04A" : "#D9E4F2", stroke: "#1F5FA8", "stroke-width": .7 }, s); });
+      return;
+    }
+    for (var h = 0; h < 5; h++) {
+      var x0 = 10 + h * 178;
+      el("path", { d: "M" + x0 + " 280 L" + x0 + " 50 Q" + (x0 + 83) + " 0 " + (x0 + 166) + " 50 L" + (x0 + 166) + " 280Z", fill: "#F5F6F8", stroke: "#B8BFC9" }, s);
+      txt(s, x0 + 83, 44, "Habitat " + (h + 1), { "text-anchor": "middle", "font-family": "DM Serif Display, Georgia, serif", "font-size": 17 });
+      for (var u = 0; u < 4; u++) { var y = 62 + u * 54;
+        txt(s, x0 + 12, y + 12, names[u], { fill: "#5B6575", "font-size": 12, "font-family": "IBM Plex Mono, monospace" });
+        for (var m2 = 0; m2 < nv[u]; m2++) el("rect", { x: x0 + 12 + m2 * 16, y: y + 20, width: 12, height: 12, rx: 2, fill: "#E2B04A", stroke: "#8A5F0E", "stroke-width": .6 }, s); }
+    }
+  },
+  loop: function (s) {
+    clear(s); marker(s, "ahb", "#1F5FA8"); marker(s, "ahr", "#A2421F"); marker(s, "ahk", "#18202C");
+    function box(x, y, w, h, t1, t2, fill) { el("rect", { x: x, y: y, width: w, height: h, rx: 8, fill: fill, stroke: "#18202C", "stroke-width": 1.5 }, s); txt(s, x + w / 2, y + h / 2 - 3, t1, { "text-anchor": "middle", "font-size": 16, "font-weight": 700 }); txt(s, x + w / 2, y + h / 2 + 16, t2, { "text-anchor": "middle", "font-size": 13, fill: "#5B6575" }); }
+    function arr(d, col, id, lab, lx, ly, anc) { el("path", { d: d, fill: "none", stroke: col, "stroke-width": 2.6, "marker-end": "url(#" + id + ")" }, s); txt(s, lx, ly, lab, { "text-anchor": anc || "middle", "font-size": 13, fill: col, "font-weight": 600 }); }
+    el("rect", { x: 560, y: 20, width: 390, height: 390, rx: 12, fill: "#F5F6F8", stroke: "#D5D9DF" }, s);
+    txt(s, 755, 44, "ON THE MOON (south pole)", { "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#5B6575" });
+    box(20, 300, 150, 70, "Earth", "launch site", "#E3EDF9");
+    box(250, 60, 190, 76, "Repair shop", "in low Earth orbit", "#FBECE5");
+    box(600, 70, 150, 70, "Habitats", "5 identical", "#FFFFFF");
+    box(790, 190, 140, 70, "Spares shelf", "per kind of part", "#FFFFFF");
+    box(600, 300, 150, 70, "Renewal shop", "on the Moon", "#E3EDF9");
+    arr("M95,300 C95,200 160,110 245,100", "#18202C", "ahk", "Launch 1: repair equipment", 140, 215, "start");
+    arr("M170,350 C330,410 470,330 556,300", "#18202C", "ahk", "Launch 2: habitats, spares, renewal shop, cargo vehicle", 260, 405, "start");
+    arr("M650,140 L650,295", "#1F5FA8", "ahb", "PM: part due", 643, 230, "end");
+    arr("M750,330 C800,330 850,300 858,265", "#1F5FA8", "ahb", "renewed", 830, 320, "start");
+    arr("M790,215 C760,190 760,140 755,115", "#18202C", "ahk", "spare in", 800, 160, "start");
+    arr("M600,95 C520,80 480,85 445,92", "#A2421F", "ahr", "CM: broken part, by cargo vehicle", 520, 50);
+    arr("M445,120 C560,170 700,225 785,225", "#A2421F", "ahr", "repaired, flown back", 470, 175);
+  },
+  goals: function (s) {
+    clear(s);
+    el("path", { d: "M400 250 L370 290 L430 290 Z", fill: "#5B6575" }, s);
+    el("line", { x1: 120, y1: 230, x2: 680, y2: 270, stroke: "#18202C", "stroke-width": 6, "stroke-linecap": "round" }, s);
+    el("rect", { x: 60, y: 140, width: 130, height: 86, rx: 8, fill: "#E3EDF9", stroke: "#1F5FA8" }, s);
+    txt(s, 125, 175, "Least mass", { "text-anchor": "middle", "font-family": "DM Serif Display, Georgia, serif", "font-size": 21 });
+    txt(s, 125, 202, "rocket + payload", { "text-anchor": "middle", "font-size": 13, fill: "#5B6575" });
+    el("rect", { x: 610, y: 170, width: 130, height: 86, rx: 8, fill: "#E2F2E9", stroke: "#1E7A4D" }, s);
+    txt(s, 675, 205, "Most uptime", { "text-anchor": "middle", "font-family": "DM Serif Display, Georgia, serif", "font-size": 21 });
+    txt(s, 675, 232, "life support on", { "text-anchor": "middle", "font-size": 13, fill: "#5B6575" });
+    ["backups", "spares", "replacement ages", "shop servers", "route", "stages", "fuels"].forEach(function (w, i) {
+      var x = 250 + (i % 4) * 85, y = 40 + Math.floor(i / 4) * 44;
+      el("rect", { x: x - 40, y: y, width: 80 + (w.length > 8 ? 30 : 0), height: 28, rx: 14, fill: "#FFF3D6", stroke: "#E2B04A" }, s);
+      txt(s, x + (w.length > 8 ? 15 : 0), y + 19, w, { "text-anchor": "middle", "font-size": 13 });
+    });
+    txt(s, 400, 140, "decided together", { "text-anchor": "middle", "font-size": 13, fill: "#5B6575", "font-family": "IBM Plex Mono, monospace" });
+  },
+  pareto: function (s) {
+    clear(s);
+    var pts = [["GA1", 1596, 0.999895, -1], ["GB1 = GA2", 1595, 0.999903, 1], ["GA4", 1599, 0.99996, 1], ["GB4", 1606, 0.99996, 1], ["GA6", 1606, 0.999982, -1]];
+    var W = 520, H = 280, L = 74, B = 40, xs = function (m) { return L + (m - 1592) / 16 * (W - L - 16); }, ys = function (a) { return H - B - (a - 0.99988) / 0.00011 * (H - B - 16); };
+    for (var a = 0.99988; a <= 0.999991; a += 0.00002) { el("line", { x1: L, x2: W - 16, y1: ys(a), y2: ys(a), stroke: "#E3E6EB" }, s); txt(s, L - 6, ys(a) + 4, a.toFixed(5), { "text-anchor": "end", "font-size": 11, fill: "#5B6575" }); }
+    for (var m = 1592; m <= 1608; m += 4) txt(s, xs(m), H - B + 16, fmt(m), { "text-anchor": "middle", "font-size": 11, fill: "#5B6575" });
+    txt(s, (W + L) / 2, H - 4, "total mass (t)", { "text-anchor": "middle", "font-size": 12, fill: "#5B6575" });
+    txt(s, 12, 14, "uptime", { "font-size": 12, fill: "#5B6575" });
+    pts.forEach(function (p) { var gb = p[0].indexOf("GB") === 0; el("circle", { cx: xs(p[1]), cy: ys(p[2]), r: 6, fill: gb ? "#FFFFFF" : "#1F5FA8", stroke: "#1F5FA8", "stroke-width": 2 }, s);
+      txt(s, xs(p[1]) + (p[1] > 1604 ? -10 : 10), ys(p[2]) + (p[3] > 0 ? -8 : 16), p[0], { "text-anchor": p[1] > 1604 ? "end" : "start", "font-size": 12 }); });
+  },
+  share: function (s) {
+    clear(s);
+    var seg = [["Moon rocket", 93.9, "#1F5FA8"], ["Broken-part logistics", 3.5, "#A2421F"], ["LEO rocket", 1.5, "#E2B04A"], ["Everything else", 1.1, "#9AA3B2"]], x = 10;
+    seg.forEach(function (g) { var w = g[1] / 100 * 500; el("rect", { x: x, y: 12, width: w, height: 34, fill: g[2] }, s); x += w; });
+    seg.forEach(function (g, i) { var lx = 10 + (i % 2) * 260, ly = 72 + Math.floor(i / 2) * 24; el("rect", { x: lx, y: ly - 11, width: 12, height: 12, fill: g[2] }, s); txt(s, lx + 18, ly, g[0] + ": " + g[1] + "%", { "font-size": 13 }); });
+  },
+  cases: function (s) {
+    clear(s);
+    var T = caseHi ? T7 : T6, W = 560, rowH = 21, top = 18, L = 64, R = 18, H = top + T.length * rowH + 30, lo = -40, hi = 130;
+    s.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var xs = function (v) { return L + (v - lo) / (hi - lo) * (W - L - R); };
+    for (var v = -40; v <= 120; v += 40) { el("line", { x1: xs(v), x2: xs(v), y1: top - 6, y2: H - 26, stroke: v === 0 ? "#18202C" : "#E3E6EB" }, s); txt(s, xs(v), H - 10, (v > 0 ? "+" : "") + v + "%", { "text-anchor": "middle", "font-size": 11, fill: "#5B6575" }); }
+    T.forEach(function (r, i) { var y = top + i * rowH, val = r[2];
+      txt(s, L - 8, y + 14, "Case " + (i + 1), { "text-anchor": "end", "font-size": 11.5 });
+      el("rect", { x: Math.min(xs(0), xs(val)), y: y + 4, width: Math.max(1.5, Math.abs(xs(val) - xs(0))), height: 13, fill: val > 0 ? "#A2421F" : "#1E7A4D" }, s);
+      txt(s, val >= 0 ? xs(val) + 5 : xs(val) - 5, y + 15, (val > 0 ? "+" : "") + val.toFixed(1), { "text-anchor": val >= 0 ? "start" : "end", "font-size": 11 }); });
+  },
+  rockets: function (s) {
+    clear(s);
+    function rk(x, h, col, label, val) { var base = 290, top = base - h, w = 46;
+      el("path", { d: "M" + x + " " + base + " L" + x + " " + (top + 40) + " Q" + (x + w / 2) + " " + (top - 10) + " " + (x + w) + " " + (top + 40) + " L" + (x + w) + " " + base + "Z", fill: col, stroke: "#5B6575" }, s);
+      el("path", { d: "M" + x + " " + (base - 30) + " l-16 30 l16 0z M" + (x + w) + " " + (base - 30) + " l16 30 l-16 0z", fill: "#C9CED6", stroke: "#5B6575" }, s);
+      txt(s, x + w / 2, base + 26, label, { "text-anchor": "middle", fill: "#5B6575", "font-size": 15 });
+      txt(s, x + w / 2, top - 18, val, { "text-anchor": "middle", "font-family": "DM Serif Display, Georgia, serif", "font-size": 28 }); }
+    el("line", { x1: 40, x2: 760, y1: 290, y2: 290, stroke: "#B8BFC9" }, s);
+    rk(250, 160, "#E8EAEE", "Paper", "1,500 t"); rk(500, 224, "#F3E2BD", "Our reading", "2,102 t");
+    txt(s, 400, 200, "≈ +40%", { "text-anchor": "middle", "font-size": 22, fill: "#A2421F", "font-weight": 700 });
+  },
+  shield: function (s) {
+    clear(s);
+    [["Fingerprinted files", "Every result tied to the code that made it"], ["Two independent builds", "Built apart, compared after"], ["Same luck for every policy", "Differences come from the policy"]].forEach(function (r, i) { var x = 20 + i * 262;
+      el("circle", { cx: x + 30, cy: 60, r: 26, fill: "#E2F2E9", stroke: "#3FA672", "stroke-width": 2 }, s);
+      el("path", { d: "M" + (x + 18) + " 60 l8 9 l16 -18", fill: "none", stroke: "#1E7A4D", "stroke-width": 4, "stroke-linecap": "round" }, s);
+      txt(s, x, 120, r[0], { "font-family": "DM Serif Display, Georgia, serif", "font-size": 19 }); txt(s, x, 146, r[1], { fill: "#5B6575", "font-size": 12.5 }); });
+  },
+  ages: function (s) {
+    clear(s); seed = 7;
+    function panel(x, title, ages, note) { txt(s, x + 170, 34, title, { "text-anchor": "middle", "font-family": "DM Serif Display, Georgia, serif", "font-size": 22 });
+      for (var i = 0; i < 10; i++) { var bx = x + 20 + i * 32; el("rect", { x: bx, y: 60, width: 22, height: 150, rx: 4, fill: "#fff", stroke: "#B8BFC9" }, s);
+        var hg = 146 * ages[i]; el("rect", { x: bx + 2, y: 208 - hg, width: 18, height: hg, rx: 3, fill: ages[i] > .85 ? "#D2603A" : "#E2B04A" }, s); }
+      txt(s, x + 170, 240, note, { "text-anchor": "middle", fill: "#5B6575", "font-size": 15 }); }
+    panel(20, "Mixed-age base", [.15, .62, .38, .9, .27, .71, .5, .08, .84, .44], "Ages mixed → work spread out");
+    panel(440, "Brand-new base", [.92, .92, .92, .92, .92, .92, .92, .92, .92, .92], "Same age → all due on the same day");
+    txt(s, 400, 285, "bar height = part age   ·   red = due for service", { "text-anchor": "middle", fill: "#5B6575", "font-size": 13, "font-family": "IBM Plex Mono, monospace" });
+  },
+  rush: function (s) {
+    clear(s); seed = 11;
+    function lane(y, title, vals, col) { txt(s, 20, y - 60, title, { "font-family": "DM Serif Display, Georgia, serif", "font-size": 20 }); el("line", { x1: 20, x2: 780, y1: y, y2: y, stroke: "#B8BFC9" }, s);
+      vals.forEach(function (v, i) { el("rect", { x: 24 + i * 25, y: y - v, width: 19, height: v, rx: 2, fill: col }, s); }); }
+    var a = [], b = []; for (var i = 0; i < 30; i++) { a.push(i === 18 ? 95 : i === 19 ? 60 : 3); b.push(8 + Math.round(rnd() * 8)); }
+    lane(140, "All at once: renewal shop overloaded", a, "#D2603A"); lane(270, "Staggered: steady, light load", b, "#3FA672");
+    txt(s, 780, 290, "time →", { "text-anchor": "end", fill: "#5B6575", "font-size": 13 });
+  },
+  dots: function (s) {
+    clear(s);
+    var N = 10, X0 = 120, W = 320, rows = [["All at once", function () { return 1; }], ["Spread evenly", function (j) { return (j + 1) / N; }], ["By habitat", function (j) { return (Math.floor(j / 2) + 1) / 5; }], ["Random", function (j) { return [.83, .21, .57, .94, .38, .12, .69, .46, .77, .29][j]; }]];
+    rows.forEach(function (r, i) { var y = 32 + i * 44, seen = {}; txt(s, 0, y + 4, r[0], { "font-size": 13 });
+      el("line", { x1: X0, x2: X0 + W, y1: y, y2: y, stroke: "#B8BFC9" }, s);
+      for (var j = 0; j < N; j++) { var f = r[1](j), k = f.toFixed(3), off = (seen[k] = (seen[k] || 0) + 1) - 1; el("circle", { cx: X0 + f * W, cy: y - off * 7, r: 4.5, fill: "#8A5F0E" }, s); } });
+    [["0", 0], ["½ interval", .5], ["normal interval", 1]].forEach(function (a) { txt(s, X0 + a[1] * W, 204, a[0], { fill: "#5B6575", "font-size": 11, "font-family": "IBM Plex Mono, monospace", "text-anchor": a[1] === 1 ? "end" : "middle" }); });
+  },
+  sliders: function (s) {
+    clear(s);
+    [["WRM modules", .2], ["ARM modules", .55], ["OGM modules", .3], ["Mission length", .35]].forEach(function (r, i) { var y = 40 + i * 56;
+      txt(s, 20, y + 6, r[0], { fill: "#5B6575", "font-size": 15 });
+      el("rect", { x: 220, y: y, width: 360, height: 6, rx: 3, fill: "#D5D9DF" }, s); el("rect", { x: 220, y: y, width: 360 * r[1], height: 6, rx: 3, fill: "#E2B04A" }, s);
+      el("circle", { cx: 220 + 360 * r[1], cy: y + 3, r: 10, fill: "#fff", stroke: "#8A5F0E", "stroke-width": 2 }, s); });
+    el("rect", { x: 620, y: 70, width: 160, height: 120, rx: 8, fill: "#0E1524" }, s);
+    txt(s, 700, 115, "Reliability", { "text-anchor": "middle", fill: "#A3AEC0", "font-size": 13 });
+    txt(s, 700, 152, "0.9515", { "text-anchor": "middle", fill: "#E2B04A", "font-size": 26, "font-family": "DM Serif Display, Georgia, serif" });
+  },
+  limits: function (s) {
+    clear(s);
+    [["From the paper", "#1F5FA8", "#E3EDF9", "what Abedin & Jin wrote"], ["Our check", "#1E7A4D", "#E2F2E9", "what we recomputed"], ["Our extension", "#6A4FC9", "#EDE9FB", "what we added"]].forEach(function (r, i) { var x = 20 + i * 262;
+      el("rect", { x: x, y: 50, width: 240, height: 100, rx: 12, fill: r[2], stroke: r[1], "stroke-width": 2 }, s);
+      el("circle", { cx: x + 26, cy: 82, r: 8, fill: r[1] }, s);
+      txt(s, x + 44, 88, r[0], { "font-family": "DM Serif Display, Georgia, serif", "font-size": 20, fill: r[1] }); txt(s, x + 20, 124, r[3], { "font-size": 14, fill: "#5B6575" }); });
+  }
+};
+
+function weibull() {
+  var s = $("#weib"); clear(s);
+  var W = 520, H = 250, L = 46, B = 34, xs = function (t) { return L + t / 5 * (W - L - 12); }, ys = function (r) { return H - B - r * (H - B - 14); };
+  for (var r = 0; r <= 1.0001; r += .25) { el("line", { x1: L, x2: W - 12, y1: ys(r), y2: ys(r), stroke: "#E3E6EB" }, s); txt(s, L - 6, ys(r) + 4, r.toFixed(2), { "text-anchor": "end", "font-size": 11, fill: "#5B6575" }); }
+  for (var t = 0; t <= 5; t++) txt(s, xs(t), H - B + 16, String(t), { "text-anchor": "middle", "font-size": 11, fill: "#5B6575" });
+  txt(s, (W + L) / 2, H - 4, "years in service", { "text-anchor": "middle", "font-size": 12, fill: "#5B6575" });
+  [["2,1", "#A2421F"], ["3,4", "#1F5FA8"]].forEach(function (c) { var a = T1[c[0]][2], b = T1[c[0]][3], d = "";
+    for (var i = 0; i <= 100; i++) { var tt = i / 20; d += (i ? "L" : "M") + xs(tt).toFixed(1) + "," + ys(Math.exp(-Math.pow(a * tt, b))).toFixed(1); }
+    el("path", { d: d, fill: "none", stroke: c[1], "stroke-width": 2.6 }, s); });
+  txt(s, xs(1.65), ys(.2), "(2,1) ARM part · mean life 0.93 y", { "font-size": 12.5, fill: "#A2421F", "font-weight": 600 });
+  txt(s, xs(3.0), ys(.86), "(3,4) OGM part · 3.37 y", { "font-size": 12.5, fill: "#1F5FA8", "font-weight": 600 });
+}
+function q2chart() {
+  var s = $("#q2"); clear(s);
+  var rows = Q2.map(function (r) { return [r[0] + " · " + r[1], (1 - r[3]) * 100]; }).sort(function (a, b) { return b[1] - a[1]; });
+  var W = 640, rowH = 32, top = 10, L = 300, R = 80, H = top + rows.length * rowH + 30, xs = function (v) { return L + v / 8 * (W - L - R); };
+  s.setAttribute("viewBox", "0 0 " + W + " " + H);
+  for (var v = 0; v <= 8; v += 2) { el("line", { x1: xs(v), x2: xs(v), y1: top, y2: H - 26, stroke: "#E3E6EB" }, s); txt(s, xs(v), H - 10, v + "%", { "text-anchor": "middle", "font-size": 11, fill: "#5B6575" }); }
+  rows.forEach(function (r, i) { var y = top + i * rowH;
+    txt(s, L - 8, y + 19, r[0], { "text-anchor": "end", "font-size": 12.5 });
+    el("rect", { x: xs(0), y: y + 7, width: Math.max(1.5, xs(r[1]) - xs(0)), height: 17, fill: r[1] > 1 ? "#A2421F" : "#1E7A4D" }, s);
+    txt(s, xs(r[1]) + 6, y + 20, (r[1] < .01 ? r[1].toFixed(4) : r[1].toFixed(2)) + "%", { "font-size": 12 }); });
+  $("#q2t").innerHTML = "<tr><th>Service policy</th><th>Spread applied to</th><th class='n'>Uptime, year 1</th><th class='n'>Uptime, 3 years</th></tr>" +
+    Q2.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td class='n'>" + r[2].toFixed(5) + "</td><td class='n'>" + r[3].toFixed(5) + "</td></tr>"; }).join("");
+}
+
+/* ---------------- interactive parts ---------------- */
+function tables() {
+  $("#t2").innerHTML = "<tr><th>Fuel</th><th class='n'>I<sub>sp</sub> (s)</th><th class='n'>γ stage 1</th><th class='n'>γ 2</th><th class='n'>γ 3</th><th class='n'>γ 4</th></tr>" +
+    T2.map(function (r) { return "<tr><td>" + r[0] + "</td><td class='n'>" + r[1] + "</td>" + r[2].map(function (g) { return "<td class='n'>" + g + "</td>"; }).join("") + "</tr>"; }).join("");
+  function t1() { var f = +$("#t1f").value;
+    $("#t1").innerHTML = "<tr><th>Part</th><th>System</th><th class='n'>Mass kg</th><th class='n'>Swap h</th><th class='n'>α /yr</th><th class='n'>β</th><th class='n'>Mean life yr</th><th>Policy</th></tr>" +
+      Object.keys(T1).filter(function (k) { return !f || +k[0] === f; }).map(function (k) { var r = T1[k];
+        return "<tr" + (k === "2,1" || k === "3,4" ? " class='hl'" : "") + "><td>(" + k + ")</td><td>" + SUBN[k[0]] + "</td><td class='n'>" + r[0].toFixed(1) + "</td><td class='n'>" + r[1].toFixed(1) + "</td><td class='n'>" + r[2].toFixed(3) + "</td><td class='n'>" + r[3].toFixed(2) + "</td><td class='n'>" + r[4].toFixed(2) + "</td><td><span class='pill " + r[5].toLowerCase() + "'>" + r[5] + "</span></td></tr>"; }).join(""); }
+  $("#t1f").onchange = t1; t1();
+  function sp(ga) { var T = ga ? T3 : T4, n = ga ? 8 : 7, pre = ga ? "GA" : "GB", h = "<tr><th>Part</th>";
+    for (var i = 0; i < n; i++) h += "<th class='n'>" + pre + (i + 1) + "</th>"; h += "<th>Policy</th></tr>";
+    Object.keys(T).forEach(function (k) { h += "<tr><td>(" + k + ")</td>" + T[k].map(function (x) { return "<td class='n' style='" + (x ? "font-weight:700" : "color:#9AA3B2") + "'>" + x + "</td>"; }).join("") + "<td><span class='pill " + T1[k][5].toLowerCase() + "'>" + T1[k][5] + "</span></td></tr>"; });
+    h += "<tr><td><b>Total</b></td>"; for (var j = 0; j < n; j++) { var t = 0; for (var k2 in T) t += T[k2][j]; h += "<td class='n'><b>" + t + "</b></td>"; } h += "<td></td></tr>";
+    $("#sp").innerHTML = h; $("#sp-ga").setAttribute("aria-pressed", ga); $("#sp-gb").setAttribute("aria-pressed", !ga); }
+  $("#sp-ga").onclick = function () { sp(true); }; $("#sp-gb").onclick = function () { sp(false); }; sp(true);
+  function rt(on) { hiRoute = on; document.querySelectorAll('svg[data-pic="net"]').forEach(function (s) { pics.net(s); }); $("#rt-on").setAttribute("aria-pressed", on); $("#rt-off").setAttribute("aria-pressed", !on); }
+  $("#rt-on").onclick = function () { rt(true); }; $("#rt-off").onclick = function () { rt(false); };
+}
+function explorer() {
+  $("#cs").innerHTML = T5.map(function (t, i) { return "<option value='" + i + "'>" + (i + 1) + ". " + t + "</option>"; }).join("");
+  function draw() { var i = +$("#cs").value, T = caseHi ? T7 : T6, r = T[i], b = T[0];
+    function cell(lab, v, base) { return "<div" + (i && v !== base ? " class='chg'" : "") + "><span>" + lab + "</span><b>" + v + "</b></div>"; }
+    $("#cx").innerHTML = cell("Reliability", r[0].toFixed(3), b[0].toFixed(3)) + cell("Total mass", fmt(r[1]) + " kg", fmt(b[1]) + " kg") + cell("Change vs Case 1", (r[2] > 0 ? "+" : "") + r[2].toFixed(1) + "%", "0.0%") +
+      cell("Modules WRM, ARM, OGM, TCM", r[3].replace(/,/g, ", "), b[3].replace(/,/g, ", ")) + cell("Repair, renewal servers", r[4].replace(",", ", "), b[4].replace(",", ", ")) + cell("Total spares", String(r[5]), String(b[5])) + cell("Shortest replacement age", fmt(r[6]) + " h", fmt(b[6]) + " h");
+    $("#cxcap").textContent = "Source: Abedin & Jin 2026, Table V and Table " + (caseHi ? "VII (uptime target 0.99999, p. 12)" : "VI (uptime target 0.9999, p. 11)") + ". Highlighted: different from Case 1.";
+    document.querySelectorAll('svg[data-pic="cases"]').forEach(function (s) { pics.cases(s); });
+    $("#a4").setAttribute("aria-pressed", !caseHi); $("#a5").setAttribute("aria-pressed", caseHi); }
+  $("#cs").onchange = draw; $("#a4").onclick = function () { caseHi = false; draw(); }; $("#a5").onclick = function () { caseHi = true; draw(); }; draw();
+}
+function calculator() {
+  var ids = ["n1", "n2", "n3", "n4"];
+  function calc() { var nv = ids.map(function (id) { return Math.max(1, Math.min(40, Math.round(+$("#" + id).value || 1))); }), t = Math.max(.05, +$("#tms").value || 1), r = RLH(nv, t);
+    $("#rv").textContent = r.toFixed(6);
+    $("#rtxt").innerHTML = "Chance no system loses all its modules in " + t + " year" + (t === 1 ? "" : "s") + ". " + (r >= .95 ? "<b style='color:#1E7A4D'>Meets</b>" : "<b style='color:#A2421F'>Does not meet</b>") + " the paper's 0.95 requirement.";
+    pics.habs($("#habcalc"), nv); }
+  ids.concat(["tms"]).forEach(function (id) { $("#" + id).addEventListener("input", calc); });
+  $("#rst").onclick = function () { [2, 9, 3, 2].forEach(function (v, i) { $("#" + ids[i]).value = v; }); $("#tms").value = 1; calc(); };
+  calc();
+}
+
+/* ---------------- build ---------------- */
+document.querySelectorAll("svg.pic").forEach(function (s) { pics[s.dataset.pic](s); });
+weibull(); q2chart(); tables(); explorer(); calculator();
+
+var pages = Array.prototype.slice.call(document.querySelectorAll("section.page"));
+pages.forEach(function (p) {
+  var a = document.createElement("a"); a.className = "card"; a.href = "#" + p.dataset.view;
+  var th = document.createElement("div"); th.className = "thumb";
+  if (p.dataset.thumb) { var im = document.createElement("img"); im.src = p.dataset.thumb; im.alt = ""; th.appendChild(im); }
+  else { var src = p.querySelector('svg[data-pic="' + p.dataset.pic + '"]'); if (src) { var c = src.cloneNode(true); c.setAttribute("preserveAspectRatio", "xMidYMid meet"); c.removeAttribute("role"); c.setAttribute("aria-hidden", "true"); th.appendChild(c); } }
+  var t = document.createElement("div"); t.className = "txt"; t.innerHTML = "<h3></h3><span class='b'></span>";
+  t.querySelector("h3").textContent = p.dataset.title; t.querySelector(".b").textContent = p.dataset.blurb;
+  a.appendChild(th); a.appendChild(t); document.getElementById("cards-" + p.dataset.group).appendChild(a);
+});
+
+var views = document.querySelectorAll("[data-view]");
+function show() {
+  var h = (location.hash || "#home").slice(1), found = false;
+  views.forEach(function (v) { var on = v.dataset.view === h; v.hidden = !on; if (on) found = true; });
+  if (!found) views.forEach(function (v) { v.hidden = v.dataset.view !== "home"; });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", show); show();
+})();
+</script>

@@ -1,0 +1,158 @@
+
+== Table I: MTBF = Gamma(1+1/beta)/alpha ==
+MATCH     Table I MTBF (1,1)                                      ours=3.09182        paper=3.09
+MISMATCH  Table I MTBF (1,2)                                      ours=6.96792        paper=6.98
+MISMATCH  Table I MTBF (1,3)                                      ours=40.3509        paper=39.91
+MISMATCH  Table I MTBF (1,4)                                      ours=8.09353        paper=8.08
+MATCH     Table I MTBF (1,5)                                      ours=4.49726        paper=4.5
+MISMATCH  Table I MTBF (1,6)                                      ours=4.97812        paper=4.99
+MISMATCH  Table I MTBF (1,7)                                      ours=7.13665        paper=7.05
+MATCH     Table I MTBF (1,8)                                      ours=4.62168        paper=4.62
+MATCH     Table I MTBF (2,1)                                      ours=0.934067       paper=0.93
+MISMATCH  Table I MTBF (2,2)                                      ours=24.6415        paper=24.54
+MISMATCH  Table I MTBF (2,3)                                      ours=10.1989        paper=10.22
+MISMATCH  Table I MTBF (2,4)                                      ours=8.77535        paper=8.8
+MISMATCH  Table I MTBF (2,5)                                      ours=18.0004        paper=17.83
+MATCH     Table I MTBF (3,1)                                      ours=5.62406        paper=5.62
+MISMATCH  Table I MTBF (3,2)                                      ours=11.354         paper=11.33
+MISMATCH  Table I MTBF (3,3)                                      ours=8.60414        paper=8.64
+MISMATCH  Table I MTBF (3,4)                                      ours=3.37809        paper=3.37
+MISMATCH  Table I MTBF (3,5)                                      ours=4.33224        paper=4.25
+MISMATCH  Table I MTBF (3,6)                                      ours=16.1121        paper=16.0
+MISMATCH  Table I MTBF (4,1)                                      ours=38.9815        paper=39.56
+MISMATCH  Table I MTBF (4,2)                                      ours=10.5979        paper=10.57
+MISMATCH  Table I MTBF (4,3)                                      ours=48.0244        paper=49.05
+MISMATCH  Table I MTBF (4,4)                                      ours=99.5631        paper=95.05
+MISMATCH  Table I MTBF (4,5)                                      ours=14.9594        paper=14.93
+
+== Eqs (9)-(10) Erlang-C vs CTMC ==
+MATCH     eq(9) pi_p lam=200,mu=365,p=1                           ours=0.547945       paper=0.5479452054835385
+MATCH     eq(10) t_p (Little) lam=200,p=1                         ours=0.00606061     paper=0.006060606066759495
+MATCH     eq(9) pi_p lam=500,mu=365,p=2                           ours=0.556855       paper=0.5568548836123411
+MATCH     eq(10) t_p (Little) lam=500,p=2                         ours=0.00516083     paper=0.005160834213993596
+MATCH     eq(9) pi_p lam=900,mu=365,p=3                           ours=0.683209       paper=0.6832094254881312
+MATCH     eq(10) t_p (Little) lam=900,p=3                         ours=0.00624336     paper=0.006243364111396729
+
+== Eqs (11)-(13) M/M/r/q vs CTMC ==
+MATCH     eq(11) pi0 lam=30,r=1,q=20                              ours=0.753086       paper=0.7530864197532225
+MISMATCH  eq(12) piq lam=30,r=1,q=20                              ours=5.3425e-13     paper=5.342446184877434e-13
+MATCH     eq(13) N_R lam=30,r=1,q=20                              ours=0.327869       paper=0.3278688524553287
+MATCH     eq(14) sojourn N_R/lam vs N_R/(lam(1-piq)) lam=30,q=20  ours=0.010929       paper=0.010928961748517102
+MATCH     eq(11) pi0 lam=100,r=1,q=20                             ours=0.179968       paper=0.17996839354847072
+MATCH     eq(12) piq lam=100,r=1,q=20                             ours=0.0036616      paper=0.0036615981613913177
+MATCH     eq(13) N_R lam=100,r=1,q=20                             ours=4.29352        paper=4.293518319119868
+MISMATCH  eq(14) sojourn N_R/lam vs N_R/(lam(1-piq)) lam=100,q=20 ours=0.0429352      paper=0.043092972339486224
+MATCH     eq(11) pi0 lam=150,r=2,q=20                             ours=0.236653       paper=0.23665287712346555
+MATCH     eq(12) piq lam=150,r=2,q=20                             ours=3.05381e-05    paper=3.053806348528657e-05
+MATCH     eq(13) N_R lam=150,r=2,q=20                             ours=1.99357        paper=1.993567060952135
+MATCH     eq(14) sojourn N_R/lam vs N_R/(lam(1-piq)) lam=150,q=20 ours=0.0132904      paper=0.013290852949924905
+MATCH     eq(11) pi0 lam=300,r=2,q=5                              ours=0.048396       paper=0.048396003837858685
+MATCH     eq(12) piq lam=300,r=2,q=5                              ours=0.277597       paper=0.2775967669465242
+MATCH     eq(13) N_R lam=300,r=2,q=5                              ours=3.24834        paper=3.2483399886383477
+MISMATCH  eq(14) sojourn N_R/lam vs N_R/(lam(1-piq)) lam=300,q=5  ours=0.0108278      paper=0.01498858181511807
+
+== Module reliability at t=1 year ==
+   R_M,1(1y) = 0.82853
+   R_M,2(1y) = 0.37704
+   R_M,3(1y) = 0.83983
+   R_M,4(1y) = 0.96149
+
+== R_LH(t_MS) eq (26) for the Table VI/VII redundancy vectors ==
+MATCH     Table VI case 1 R_LH n=(2, 9, 3, 2) tMS=1.0             ours=0.951539       paper=0.951
+MATCH     Table VII case 1 R_LH n=(2, 9, 3, 2) tMS=1.0            ours=0.951539       paper=0.951
+MATCH     Table VI case 2 R_LH n=(2, 7, 2, 2) tMS=1.0             ours=0.909915       paper=0.91
+MATCH     Table VII case 2 R_LH n=(2, 7, 2, 2) tMS=1.0            ours=0.909915       paper=0.91
+MATCH     Table VI case 3 R_LH n=(3, 9, 3, 2) tMS=1.0             ours=0.975421       paper=0.975
+MATCH     Table VII case 3 R_LH n=(3, 9, 3, 2) tMS=1.0            ours=0.975421       paper=0.975
+MATCH     Table VI case 4 R_LH n=(2, 3, 2, 2) tMS=0.5             ours=0.979944       paper=0.98
+MATCH     Table VII case 4 R_LH n=(2, 3, 2, 2) tMS=0.5            ours=0.979944       paper=0.98
+MATCH     Table VI case 5 R_LH n=(5, 25, 4, 3) tMS=1.5            ours=0.952604       paper=0.952
+MATCH     Table VII case 5 R_LH n=(5, 25, 4, 3) tMS=1.5           ours=0.952604       paper=0.952
+MATCH     Table VI case 6 R_LH n=(2, 9, 3, 2) tMS=1.0             ours=0.951539       paper=0.951
+MATCH     Table VII case 6 R_LH n=(3, 7, 3, 2) tMS=1.0            ours=0.953377       paper=0.953
+MATCH     Table VI case 8 R_LH n=(2, 9, 3, 2) tMS=1.0             ours=0.951539       paper=0.951
+MATCH     Table VII case 8 R_LH n=(3, 7, 3, 2) tMS=1.0            ours=0.953377       paper=0.953
+MATCH     Table VI case 9 R_LH n=(3, 7, 3, 2) tMS=1.0             ours=0.953377       paper=0.953
+MATCH     Table VII case 9 R_LH n=(4, 7, 3, 2) tMS=1.0            ours=0.95738        paper=0.957
+MATCH     Table VI case 18 R_LH n=(2, 2, 3, 2) tMS=1.0            ours=0.959515       paper=0.959
+MATCH     Table VII case 18 R_LH n=(3, 2, 2, 2) tMS=1.0           ours=0.962318       paper=0.962
+
+== Is n=(2,9,3,2) the lightest redundancy meeting R_LH>=0.95? ==
+   case1: lightest n=(2, 9, 3, 2)  R_LH=0.9515  module mass/hab=3172.3 kg
+   case2: lightest n=(2, 7, 2, 2)  R_LH=0.9099  module mass/hab=2576.4 kg
+   case3: lightest n=(3, 9, 3, 2)  R_LH=0.9754  module mass/hab=3559.2 kg
+   case4: lightest n=(2, 3, 2, 1)  R_LH=0.9658  module mass/hab=1914.0 kg
+   case5: lightest n=(4, 27, 4, 3)  R_LH=0.9527  module mass/hab=6918.0 kg
+   case18: lightest n=(2, 2, 3, 2)  R_LH=0.9595  module mass/hab=2172.7 kg
+   module masses per subsystem (kg): [386.9, 142.8, 310.3, 91.2]
+
+== Arithmetic claims in the text ==
+MATCH     Downtime GA2 (1-0.999903)*8760 h                        ours=0.84972        paper=0.85
+MATCH     Downtime GA6 (1-0.999982)*8760 h                        ours=0.15768        paper=0.16
+MATCH     Cost 11 t * $3000/kg ($M)                               ours=33             paper=33
+MISMATCH  Share (1499.95+55.33+24.68)/1586.97 %                   ours=99.5583        paper=98.9
+MATCH     Downtime A=0.9999 (h/yr)                                ours=0.876          paper=0.9
+MATCH     Downtime A=0.99999 (min/yr)                             ours=5.256          paper=5
+MATCH     Mass increase 0.9999->0.99999 (case 1) %                ours=1.16464        paper=1.2
+MATCH     Case 18 n2 9->2 'saving' (9-2)/2 %                      ours=350            paper=350
+MISMATCH  Case 18 n2 9->2 saving relative to 9: (9-2)/9 %         ours=77.7778        paper=350
+
+== Table VI / VII Mass(%) column ==
+MATCH     Table VI case 1 mass %                                  ours=0              paper=0.0
+MATCH     Table VI case 2 mass %                                  ours=-17.8598       paper=-17.9
+MATCH     Table VI case 3 mass %                                  ours=11.721         paper=11.7
+MATCH     Table VI case 4 mass %                                  ours=-36.1412       paper=-36.1
+MATCH     Table VI case 5 mass %                                  ours=123.134        paper=123.1
+MATCH     Table VI case 6 mass %                                  ours=-0.610471      paper=-0.6
+MATCH     Table VI case 7 mass %                                  ours=0.669218       paper=0.7
+MATCH     Table VI case 8 mass %                                  ours=0.418998       paper=0.4
+MATCH     Table VI case 9 mass %                                  ours=6.0175         paper=6.0
+MATCH     Table VI case 10 mass %                                 ours=1.42239        paper=1.4
+MATCH     Table VI case 11 mass %                                 ours=0.00840127     paper=0.0
+MATCH     Table VI case 12 mass %                                 ours=0.0216928      paper=0.0
+MATCH     Table VI case 13 mass %                                 ours=3.62991        paper=3.6
+MATCH     Table VI case 14 mass %                                 ours=-1.13273       paper=-1.1
+MATCH     Table VI case 15 mass %                                 ours=-0.773356      paper=-0.8
+MATCH     Table VI case 16 mass %                                 ours=97.7217        paper=97.7
+MATCH     Table VI case 17 mass %                                 ours=0.0691537      paper=0.1
+MATCH     Table VI case 18 mass %                                 ours=-30.5101       paper=-30.5
+MATCH     Table VII case 1 mass %                                 ours=0              paper=0.0
+MATCH     Table VII case 2 mass %                                 ours=-16.5766       paper=-16.6
+MATCH     Table VII case 3 mass %                                 ours=10.4963        paper=10.5
+MATCH     Table VII case 4 mass %                                 ours=-34.6396       paper=-34.6
+MATCH     Table VII case 5 mass %                                 ours=120.622        paper=120.6
+MATCH     Table VII case 6 mass %                                 ours=1.24822        paper=1.2
+MATCH     Table VII case 7 mass %                                 ours=4.34762        paper=4.3
+MATCH     Table VII case 8 mass %                                 ours=5.55432        paper=5.6
+MATCH     Table VII case 9 mass %                                 ours=18.7568        paper=18.8
+MATCH     Table VII case 10 mass %                                ours=5.59169        paper=5.6
+MATCH     Table VII case 11 mass %                                ours=-0.249075      paper=-0.2
+MATCH     Table VII case 12 mass %                                ours=1.85037        paper=1.9
+MATCH     Table VII case 13 mass %                                ours=4.02039        paper=4.0
+MATCH     Table VII case 14 mass %                                ours=0.692624       paper=0.7
+MATCH     Table VII case 15 mass %                                ours=1.05053        paper=1.1
+MATCH     Table VII case 16 mass %                                ours=98.2875        paper=98.3
+MATCH     Table VII case 17 mass %                                ours=1.90447        paper=1.9
+MATCH     Table VII case 18 mass %                                ours=-28.3441       paper=-28.3
+
+== Table VII mass >= Table VI mass for every case (higher availability target) ==
+   case  1: VI=1,594,997  VII=1,613,573  diff=  18,576  OK
+   case  2: VI=1,310,133  VII=1,346,098  diff=  35,965  OK
+   case  3: VI=1,781,946  VII=1,782,939  diff=     993  OK
+   case  4: VI=1,018,546  VII=1,054,637  diff=  36,091  OK
+   case  5: VI=3,558,987  VII=3,559,901  diff=     914  OK
+   case  6: VI=1,585,260  VII=1,633,714  diff=  48,454  OK
+   case  7: VI=1,605,671  VII=1,683,725  diff=  78,054  OK
+   case  8: VI=1,601,680  VII=1,703,196  diff= 101,516  OK
+   case  9: VI=1,690,976  VII=1,916,227  diff= 225,251  OK
+   case 10: VI=1,617,684  VII=1,703,799  diff=  86,115  OK
+   case 11: VI=1,595,131  VII=1,609,554  diff=  14,423  OK
+   case 12: VI=1,595,343  VII=1,643,430  diff=  48,087  OK
+   case 13: VI=1,652,894  VII=1,678,445  diff=  25,551  OK
+   case 14: VI=1,576,930  VII=1,624,749  diff=  47,819  OK
+   case 15: VI=1,582,662  VII=1,630,524  diff=  47,862  OK
+   case 16: VI=3,153,655  VII=3,199,513  diff=  45,858  OK
+   case 17: VI=1,596,100  VII=1,644,303  diff=  48,203  OK
+   case 18: VI=1,108,362  VII=1,156,220  diff=  47,858  OK
+
+85 match, 24 mismatch

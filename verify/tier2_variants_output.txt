@@ -1,0 +1,13 @@
+dV(LEO->GTO)=2.5 LCH4+3LH2  A eq38 as printed (m_S inside bracket)                  -> INFEASIBLE
+dV(LEO->GTO)=2.5 LCH4+3LH2  B m_S omitted from bracket (structure not accelerated)  ->   1133.67 t
+dV(LEO->GTO)=2.5 LCH4+3LH2  C gamma = m_S/(m_S+m_F)                                 -> INFEASIBLE
+dV(LEO->GTO)=2.5 4xLH2      A eq38 as printed (m_S inside bracket)                  ->   1969.06 t
+dV(LEO->GTO)=2.5 4xLH2      B m_S omitted from bracket (structure not accelerated)  ->    634.11 t
+dV(LEO->GTO)=2.5 4xLH2      C gamma = m_S/(m_S+m_F)                                 ->   2548.55 t
+dV(LEO->GTO)=2.73 LCH4+3LH2  A eq38 as printed (m_S inside bracket)                  -> INFEASIBLE
+dV(LEO->GTO)=2.73 LCH4+3LH2  B m_S omitted from bracket (structure not accelerated)  ->   1199.16 t
+dV(LEO->GTO)=2.73 LCH4+3LH2  C gamma = m_S/(m_S+m_F)                                 -> INFEASIBLE
+dV(LEO->GTO)=2.73 4xLH2      A eq38 as printed (m_S inside bracket)                  ->   2101.60 t
+dV(LEO->GTO)=2.73 4xLH2      B m_S omitted from bracket (structure not accelerated)  ->    671.16 t
+dV(LEO->GTO)=2.73 4xLH2      C gamma = m_S/(m_S+m_F)                                 ->   2725.03 t
+paper: 1499.95 t

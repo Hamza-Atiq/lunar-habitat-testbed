@@ -1,0 +1,7 @@
+steady-state CM failures/yr     : 28.15528   (GPT 28.15528, ours 28.16)
+from-new expected CM failures y1: 4.72596   (GPT 4.72598, Codex 4.725982)
+ratio 5.958x ; reduction 83.2%   (GPT 5.96x, 83.2%)
+critical CCF fraction           : 3.72413%  (GPT 3.72413%)
+ceiling at c=3.72%              : 95.0054%  (GPT 95.005%)
+LEO rocket 3000*exp(9300/(450*9.80665)) = 24680.80 kg (GPT 24,680.80)
+part (2,1): mass 13.9, tHR 4.8, alpha 0.95, beta 1.9, MTBF 0.93, PM, copies 45

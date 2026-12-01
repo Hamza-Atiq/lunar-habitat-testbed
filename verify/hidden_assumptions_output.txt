@@ -1,0 +1,38 @@
+LEO->GTO numbering                                structure                        fuels                        mass (t)  vs 1499.95
+2.5      bottom-up (eq 29: stage 1 leaves EES)    accelerated (eq 38 as printed)   paper: Stage1 LCH4, rest LH2 INFEASIBLE
+2.5      bottom-up (eq 29: stage 1 leaves EES)    accelerated (eq 38 as printed)   all LH2                        1969.06   +31.3%
+2.5      bottom-up (eq 29: stage 1 leaves EES)    structure not accelerated        paper: Stage1 LCH4, rest LH2   1133.67   -24.4%
+2.5      bottom-up (eq 29: stage 1 leaves EES)    structure not accelerated        all LH2                         634.11   -57.7%
+2.5      bottom-up (eq 29: stage 1 leaves EES)    gamma = mS/(mS+mF)               paper: Stage1 LCH4, rest LH2 INFEASIBLE
+2.5      bottom-up (eq 29: stage 1 leaves EES)    gamma = mS/(mS+mF)               all LH2                        2548.55   +69.9%
+2.5      bottom-up (eq 29: stage 1 leaves EES)    gamma = mS/(stage+above)         paper: Stage1 LCH4, rest LH2   1440.51    -4.0%
+2.5      bottom-up (eq 29: stage 1 leaves EES)    gamma = mS/(stage+above)         all LH2                         811.45   -45.9%
+2.5      top-down (stage 1 = lunar lander)        accelerated (eq 38 as printed)   paper: Stage1 LCH4, rest LH2 INFEASIBLE
+2.5      top-down (stage 1 = lunar lander)        accelerated (eq 38 as printed)   all LH2                      INFEASIBLE
+2.5      top-down (stage 1 = lunar lander)        structure not accelerated        paper: Stage1 LCH4, rest LH2    733.46   -51.1%
+2.5      top-down (stage 1 = lunar lander)        structure not accelerated        all LH2                         650.35   -56.6%
+2.5      top-down (stage 1 = lunar lander)        gamma = mS/(mS+mF)               paper: Stage1 LCH4, rest LH2 INFEASIBLE
+2.5      top-down (stage 1 = lunar lander)        gamma = mS/(mS+mF)               all LH2                      INFEASIBLE
+2.5      top-down (stage 1 = lunar lander)        gamma = mS/(stage+above)         paper: Stage1 LCH4, rest LH2    906.57   -39.6%
+2.5      top-down (stage 1 = lunar lander)        gamma = mS/(stage+above)         all LH2                         811.45   -45.9%
+2.73     bottom-up (eq 29: stage 1 leaves EES)    accelerated (eq 38 as printed)   paper: Stage1 LCH4, rest LH2 INFEASIBLE
+2.73     bottom-up (eq 29: stage 1 leaves EES)    accelerated (eq 38 as printed)   all LH2                        2101.60   +40.1%
+2.73     bottom-up (eq 29: stage 1 leaves EES)    structure not accelerated        paper: Stage1 LCH4, rest LH2   1199.16   -20.1%
+2.73     bottom-up (eq 29: stage 1 leaves EES)    structure not accelerated        all LH2                         671.16   -55.3%
+2.73     bottom-up (eq 29: stage 1 leaves EES)    gamma = mS/(mS+mF)               paper: Stage1 LCH4, rest LH2 INFEASIBLE
+2.73     bottom-up (eq 29: stage 1 leaves EES)    gamma = mS/(mS+mF)               all LH2                        2725.03   +81.7%
+2.73     bottom-up (eq 29: stage 1 leaves EES)    gamma = mS/(stage+above)         paper: Stage1 LCH4, rest LH2   1518.43    +1.2%
+2.73     bottom-up (eq 29: stage 1 leaves EES)    gamma = mS/(stage+above)         all LH2                         855.73   -42.9%
+2.73     top-down (stage 1 = lunar lander)        accelerated (eq 38 as printed)   paper: Stage1 LCH4, rest LH2 INFEASIBLE
+2.73     top-down (stage 1 = lunar lander)        accelerated (eq 38 as printed)   all LH2                      INFEASIBLE
+2.73     top-down (stage 1 = lunar lander)        structure not accelerated        paper: Stage1 LCH4, rest LH2    776.36   -48.2%
+2.73     top-down (stage 1 = lunar lander)        structure not accelerated        all LH2                         688.51   -54.1%
+2.73     top-down (stage 1 = lunar lander)        gamma = mS/(mS+mF)               paper: Stage1 LCH4, rest LH2 INFEASIBLE
+2.73     top-down (stage 1 = lunar lander)        gamma = mS/(mS+mF)               all LH2                      INFEASIBLE
+2.73     top-down (stage 1 = lunar lander)        gamma = mS/(stage+above)         paper: Stage1 LCH4, rest LH2    955.94   -36.3%
+2.73     top-down (stage 1 = lunar lander)        gamma = mS/(stage+above)         all LH2                         855.73   -42.9%
+
+Uniform Isp scale factor needed (printed eq 38, all LH2, LEO->GTO 2.5 / 2.73):
+   2.5: x1.0344  -> LH2 Isp 465.5 s
+   2.73: x1.0432  -> LH2 Isp 469.4 s
+LEO rocket: needs Isp 454.7 s at 9.4 km/s, or dV 9.303 km/s at 450 s

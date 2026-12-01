@@ -1,0 +1,7 @@
+beta_ccf  R_LH(2,9,3,2)  ceiling(n->inf)  lightest n with R_LH>=0.95
+    0.00         0.9515           1.0000  (2, 9, 3, 2) (+0% module mass)
+    0.01         0.9399           0.9863  (3, 8, 3, 2) (+8% module mass)
+    0.02         0.9283           0.9728  (3, 9, 3, 2) (+12% module mass)
+    0.05         0.8943           0.9335  NONE - target unreachable by redundancy
+    0.10         0.8398           0.8713  NONE - target unreachable by redundancy
+module cumulative hazards H_u(1y): [0.188, 0.975, 0.175, 0.039]

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "BASE_EQAGE",
+  "design": {},
+  "start": "EQ-AGE",
+  "T_h_list": [
+   8760
+  ],
+  "stagger_policy": "SYNC",
+  "stagger_scope": "all",
+  "warmup_h": 0.0,
+  "aging": "calendar",
+  "R": 2000,
+  "seed": 101
+ },
+ {
+  "id": "BASE_WARM",
+  "design": {},
+  "start": "EQ-AGE",
+  "T_h_list": [
+   8760
+  ],
+  "stagger_policy": "SYNC",
+  "stagger_scope": "all",
+  "warmup_h": 87600.0,
+  "aging": "calendar",
+  "R": 2000,
+  "seed": 102
+ },
+ {
+  "id": "BASE_SYNC",
+  "design": {},
+  "start": "NEW",
+  "T_h_list": [
+   8760
+  ],
+  "stagger_policy": "SYNC",
+  "stagger_scope": "all",
+  "warmup_h": 0.0,
+  "aging": "calendar",
+  "R": 2000,
+  "seed": 103
+ },
+ {
+  "id": "BASE_STAGU",
+  "design": {},
+  "start": "NEW",
+  "T_h_list": [
+   8760
+  ],
+  "stagger_policy": "STAG-U",
+  "stagger_scope": "all",
+  "warmup_h": 0.0,
+  "aging": "calendar",
+  "R": 2000,
+  "seed": 104
+ }
+]

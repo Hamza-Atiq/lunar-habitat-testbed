@@ -1,0 +1,12 @@
+Baseline n=(2,9,3,2), r=p=1, b=5, s=0 everywhere (Table VI case 1 has total s=0)
+
+x=tau/MTBF   lam_p  lam_r  rho_p  rho_r  t_p(h)  t_r(d)  A_LH paper eq19  A_LH corrected
+      0.10  unstable queue
+      0.15  unstable queue
+      0.20   315.0   40.7  0.863  0.334  175.15   14.51         0.999805        0.992722
+      0.30   204.3   45.4  0.560  0.374   54.51   14.80         0.999959        0.997126
+      0.50   112.5   54.4  0.308  0.448   34.70   15.44         0.999967        0.997307
+      0.70    70.7   62.7  0.194  0.516   29.76   16.20         0.999964        0.996975
+      0.90    46.1   70.2  0.126  0.577   27.47   17.10         0.999958        0.996471
+
+Paper: Pareto f1 in [0.99988, 1.0]; Table VI design must reach A_LH = 0.9999 with total s = 0.

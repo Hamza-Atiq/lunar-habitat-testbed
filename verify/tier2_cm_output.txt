@@ -1,0 +1,6 @@
+dV=5.91 SCV fuel LH2-LOX   exp=3.814: CM-policy parts  40.78 t  +PM(tau=0.2MTBF) 16.33 =>  57.11 t  +PM(tau=0.5MTBF) 34.47 =>  75.25 t  +PM(tau=0.8MTBF) 50.87 =>  91.65 t
+dV=5.91 SCV fuel LCH4-LOX  exp=5.458: CM-policy parts  58.35 t  +PM(tau=0.2MTBF) 23.37 =>  81.72 t  +PM(tau=0.5MTBF) 49.32 => 107.67 t  +PM(tau=0.8MTBF) 72.78 => 131.13 t
+dV=6.14 SCV fuel LH2-LOX   exp=4.018: CM-policy parts  42.96 t  +PM(tau=0.2MTBF) 17.20 =>  60.16 t  +PM(tau=0.5MTBF) 36.31 =>  79.27 t  +PM(tau=0.8MTBF) 53.59 =>  96.55 t
+dV=6.14 SCV fuel LCH4-LOX  exp=5.830: CM-policy parts  62.33 t  +PM(tau=0.2MTBF) 24.96 =>  87.29 t  +PM(tau=0.5MTBF) 52.68 => 115.02 t  +PM(tau=0.8MTBF) 77.75 => 140.09 t
+paper CM logistics mass: 55.33 t
+aggregate CM-part failure rate (b=5, n=2,9,3,2) = 28.16 /yr

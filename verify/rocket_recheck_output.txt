@@ -1,0 +1,65 @@
+STEP 1. Lunar payload m_LPL, eq (36), p.7
+  m_LPL = p*m_E^PM + m_D^SCV + sum(s_uv*m_uv) + b*sum(n_u*m_uv)
+  subsystem 1: one module weighs   386.9 kg  x n=2  =    773.8 kg
+  subsystem 2: one module weighs   142.8 kg  x n=9  =   1285.2 kg
+  subsystem 3: one module weighs   310.3 kg  x n=3  =    930.9 kg
+  subsystem 4: one module weighs    91.2 kg  x n=2  =    182.4 kg
+  one habitat = 3,172.3 kg; five habitats = 15,861.5 kg
+  m_LPL = 400 + 150 + 0 + 15,861.5 = 16,411.5 kg = 16.41 t
+
+STEP 2. Route chosen by the paper (p.10): EES->LEO->GTO->LLO->LSP, 4 stages
+  EES->LEO: dV = 9.4 km/s   (Fig. 1)
+  LEO->GTO: dV = 2.73 km/s   (Fig. 1)
+  GTO->LLO: dV = 1.54 km/s   (Fig. 1)
+  LLO->LSP: dV = 1.87 km/s   (Fig. 1)
+  Fuels (p.10): stage 1 LCH4-LOX, stages 2-4 LH2-LOX
+
+STEP 3. Equations (37)-(39) exactly as printed (solved as a linear system)
+ a) Paper's fuels: LCH4 + 3x LH2
+  stage 1 LCH4-LOX dV=9.40 phi= 13.867 gamma=0.085 phi*gamma=1.179  fuel= -6510.47 t  structure= -553.39 t   <-- phi*gamma >= 1: NEGATIVE mass, physically impossible
+  stage 2 LH2-LOX  dV=2.73 phi=  0.856 gamma=0.120 phi*gamma=0.103  fuel=    38.70 t  structure=    4.64 t
+  stage 3 LH2-LOX  dV=1.54 phi=  0.417 gamma=0.130 phi*gamma=0.054  fuel=    11.95 t  structure=    1.55 t
+  stage 4 LH2-LOX  dV=1.87 phi=  0.527 gamma=0.140 phi*gamma=0.074  fuel=     9.35 t  structure=    1.31 t
+    -> total rocket = -6,996.36 t  (negative/meaningless because stage 1 is impossible)
+ b) Same route, all four stages LH2
+  stage 1 LH2-LOX  dV=9.40 phi=  7.409 gamma=0.090 phi*gamma=0.667  fuel=  1866.15 t  structure=  167.95 t
+  stage 2 LH2-LOX  dV=2.73 phi=  0.856 gamma=0.120 phi*gamma=0.103  fuel=    38.70 t  structure=    4.64 t
+  stage 3 LH2-LOX  dV=1.54 phi=  0.417 gamma=0.130 phi*gamma=0.054  fuel=    11.95 t  structure=    1.55 t
+  stage 4 LH2-LOX  dV=1.87 phi=  0.527 gamma=0.140 phi*gamma=0.074  fuel=     9.35 t  structure=    1.31 t
+    -> total rocket = 2,101.60 t   vs paper 1,499.95 t   ratio 1.401
+
+STEP 4. Why LCH4 cannot be stage 1 (plain arithmetic)
+  exhaust speed = Isp*g0 = 355*9.81 = 3482.6 m/s
+  mass ratio exp(9.4/3.4826) = 14.867  -> phi = 13.867
+  For each kg of fuel the tank/engine weighs gamma = 0.085 kg. phi*gamma = 1.179 > 1.
+  Meaning: even an EMPTY stage (no payload) can only reach dV = Isp*g0*ln(1+1/gamma) = 8.87 km/s < 9.4 km/s.
+    LH2-LOX   Isp=450 gamma1=0.090: max dV of a single stage, zero payload = 11.01 km/s  OK
+    RP1-LOX   Isp=350 gamma1=0.068: max dV of a single stage, zero payload =  9.46 km/s  OK
+    MMH-N2O4  Isp=310 gamma1=0.110: max dV of a single stage, zero payload =  7.03 km/s  CANNOT reach LEO
+    LCH4-LOX  Isp=355 gamma1=0.085: max dV of a single stage, zero payload =  8.87 km/s  CANNOT reach LEO
+
+STEP 5. Every alternative reading we can think of (paper fuels LCH4+3LH2 unless noted)
+  80 combinations, 36 physically impossible. Closest 10 to 1,499.95 t:
+      1518.43 t  (  +1.2%)  LEO->GTO=2.73 g0=9.81 gamma_of_carried   bottom-up gamma LCH4+3LH2
+      1520.57 t  (  +1.4%)  LEO->GTO=2.73 g0=9.80665 gamma_of_carried   bottom-up gamma LCH4+3LH2
+      1473.48 t  (  -1.8%)  LEO->GTO=2.73 g0=9.80665 gamma_of_carried   top-down gamma  LCH4+3LH2
+      1471.40 t  (  -1.9%)  LEO->GTO=2.73 g0=9.81 gamma_of_carried   top-down gamma  LCH4+3LH2
+      1442.52 t  (  -3.8%)  LEO->GTO=2.5 g0=9.80665 gamma_of_carried   bottom-up gamma LCH4+3LH2
+      1440.51 t  (  -4.0%)  LEO->GTO=2.5 g0=9.81 gamma_of_carried   bottom-up gamma LCH4+3LH2
+      1397.81 t  (  -6.8%)  LEO->GTO=2.5 g0=9.80665 gamma_of_carried   top-down gamma  LCH4+3LH2
+      1395.86 t  (  -6.9%)  LEO->GTO=2.5 g0=9.81 gamma_of_carried   top-down gamma  LCH4+3LH2
+      1200.91 t  ( -19.9%)  LEO->GTO=2.73 g0=9.80665 struct_not_pushed  bottom-up gamma LCH4+3LH2
+      1199.16 t  ( -20.1%)  LEO->GTO=2.73 g0=9.81 struct_not_pushed  bottom-up gamma LCH4+3LH2
+  (with payload included in 'rocket mass', add 16.41 t)
+
+STEP 6. Reverse question: what SINGLE change makes the printed equations give 1,499.95 t?
+  (a) 4xLH2, payload would have to be 11.71 t instead of 16.41 t
+  (b) 4xLH2, EES->LEO dV would have to be 8.895 km/s instead of 9.4
+  (c) LCH4 stage 1 (gamma 0.085), Isp would have to be 468.5 s instead of 355 s
+  (d) LCH4 stage 1 (Isp 355), gamma_1 would have to be 0.0128 instead of 0.085
+
+STEP 7. The paper's own numbers for GA2 (p.10)
+  Moon rocket 1499.95 + CM 55.33 + LEO rocket 24.68 = 1579.96 t
+  f2 printed as 1586.97 (p.10) and as 1595 (p.10, Fig.5 text); payload we compute = 16.41 t
+  1579.96 + 16.41 = 1596.37 t  -> consistent with ~1595-1597, so 1586.97 is the typo
+  Implied 'gear ratio' (rocket per kg payload) in the paper: 91.4; printed equations with 4xLH2: 128.1

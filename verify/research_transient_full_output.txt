@@ -1,0 +1,35 @@
+check: tau(2,1) = 1540.6 h (Codex 1540.56)
+
+part    pol  tau(h)   CM ss  CM new   PM ss  PM new
+(1, 1)  CM        -    3.23    0.43    0.00    0.00
+(1, 2)  PM    19139    0.51    0.30    4.26    0.00
+(1, 3)  PM    93195    0.02    0.00    0.92    0.00
+(1, 4)  CM        -    1.24    0.01    0.00    0.00
+(1, 5)  PM    15291    0.48    0.23    5.40    0.00
+(1, 6)  CM        -    2.01    0.04    0.00    0.00
+(1, 7)  CM        -    1.40    0.82    0.00    0.00
+(1, 8)  CM        -    2.16    0.05    0.00    0.00
+(2, 1)  PM     1541    8.50    8.20  250.33  221.14
+(2, 2)  PM    47661    0.14    0.01    8.17    0.00
+(2, 3)  CM        -    4.41    2.18    0.00    0.00
+(2, 4)  CM        -    5.13    0.48    0.00    0.00
+(2, 5)  CM        -    2.50    0.44    0.00    0.00
+(3, 1)  PM    12864    1.94    1.83    9.19    0.00
+(3, 2)  CM        -    1.32    0.05    0.00    0.00
+(3, 3)  PM    15439    0.28    0.16    8.33    0.00
+(3, 4)  PM     7465    0.23    0.19   17.43   14.81
+(3, 5)  PM     9882    0.30    0.25   13.08    0.00
+(3, 6)  CM        -    0.93    0.02    0.00    0.00
+(4, 1)  CM        -    0.26    0.02    0.00    0.00
+(4, 2)  PM    21556    0.46    0.32    3.80    0.00
+(4, 3)  PM    81987    0.10    0.04    1.01    0.00
+(4, 4)  CM        -    0.10    0.01    0.00    0.00
+(4, 5)  PM    42321    0.03    0.00    2.04    0.00
+
+TOTAL year-1  CM failures (-> LEO repair, SCV trips): steady 37.68  from-new 16.06  ratio 2.35x
+TOTAL year-1  PM renewals (-> lunar renewal shop)    : steady 323.97  from-new 235.96  ratio 1.37x
+(Codex steady-state queue inputs for this solution: lambda_r=37.68, lambda_p=323.97)
+
+CM-logistics mass (relative, eq 43 weights): steady 6,960  from-new 2,798  ratio 2.49x
+  -> with LH2 SCV, dV LEO->LSP 6.14 km/s: steady 55.94 t vs from-new 22.49 t
+PM parts with tau > t_MS (PM never happens in a 1-year mission if installed new): 10/12 -> [(1, 2), (1, 3), (1, 5), (2, 2), (3, 1), (3, 3), (3, 5), (4, 2), (4, 3), (4, 5)]

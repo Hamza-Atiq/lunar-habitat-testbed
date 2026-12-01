@@ -1,0 +1,38 @@
+Lunar payload m_LPL (n=2,9,3,2, s=0, p=1, b=5) = 16,411.5 kg
+
+== Feasibility of each propellant as stage 1 on EES->LEO (9.4 km/s) ==
+   LH2-LOX   phi*gamma = 0.667  -> feasible
+             max single-stage dV with gamma_1=0.09: 11.01 km/s
+   RP1-LOX   phi*gamma = 0.983  -> feasible
+             max single-stage dV with gamma_1=0.068: 9.46 km/s
+   MMH-N2O4  phi*gamma = 2.310  -> INFEASIBLE (needs phi*gamma<1)
+             max single-stage dV with gamma_1=0.11: 7.03 km/s
+   LCH4-LOX  phi*gamma = 1.179  -> INFEASIBLE (needs phi*gamma<1)
+             max single-stage dV with gamma_1=0.085: 8.87 km/s
+
+== LEO/GTO reading: 2->3=2.73, 3->2=2.5 ==
+ K=3: min rocket mass 2,051.54 t  path EES->LEO->LLO->LSP  fuels ['LH2-LOX', 'LH2-LOX', 'LH2-LOX']  gear=126.01
+ K=4: min rocket mass 2,024.62 t  path EES->LEO->EML2->LLO->LSP  fuels ['LH2-LOX', 'LH2-LOX', 'LH2-LOX', 'LH2-LOX']  gear=124.37
+   EES->LEO->GTO->LLO->LSP, paper: LCH4 + 3x LH2: INFEASIBLE
+   EES->LEO->GTO->LLO->LSP, 4x LH2: 2,101.60 t (paper 1499.95 t)
+      stage 1 EES->LEO   dV=9.40 LH2-LOX   mass=  2034.11 t
+      stage 2 LEO->GTO   dV=2.73 LH2-LOX   mass=    43.34 t
+      stage 3 GTO->LLO   dV=1.54 LH2-LOX   mass=    13.50 t
+      stage 4 LLO->LSP   dV=1.87 LH2-LOX   mass=    10.66 t
+
+== LEO/GTO reading: 2->3=2.5, 3->2=2.73 ==
+ K=3: min rocket mass 2,051.54 t  path EES->LEO->LLO->LSP  fuels ['LH2-LOX', 'LH2-LOX', 'LH2-LOX']  gear=126.01
+ K=4: min rocket mass 1,969.06 t  path EES->LEO->GTO->LLO->LSP  fuels ['LH2-LOX', 'LH2-LOX', 'LH2-LOX', 'LH2-LOX']  gear=120.98
+   EES->LEO->GTO->LLO->LSP, paper: LCH4 + 3x LH2: INFEASIBLE
+   EES->LEO->GTO->LLO->LSP, 4x LH2: 1,969.06 t (paper 1499.95 t)
+      stage 1 EES->LEO   dV=9.40 LH2-LOX   mass=  1906.81 t
+      stage 2 LEO->GTO   dV=2.50 LH2-LOX   mass=    38.09 t
+      stage 3 GTO->LLO   dV=1.54 LH2-LOX   mass=    13.50 t
+      stage 4 LLO->LSP   dV=1.87 LH2-LOX   mass=    10.66 t
+
+== Eqs (41)-(42) LEO repair-shop rocket, r=1 ==
+   LH2-LOX  : M_E^CM =   25.23 t   (paper 'LEO rocket' 24.68 t)
+   RP1-LOX  : M_E^CM =   46.36 t   (paper 'LEO rocket' 24.68 t)
+   MMH-N2O4 : M_E^CM =   66.00 t   (paper 'LEO rocket' 24.68 t)
+   LCH4-LOX : M_E^CM =   44.60 t   (paper 'LEO rocket' 24.68 t)
+   implied exp(dV/(Isp g0)) = 8.2267 -> dV/c = 2.1074; with Isp=450 dV=9.303 km/s; with dV=9.4 Isp=454.7 s

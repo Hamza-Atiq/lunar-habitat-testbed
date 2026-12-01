@@ -1,0 +1,10 @@
+PASS  V1a: n_cm 858.92 ± 2.00 vs 855.0
+PASS  V1b: A_pos 0.9994815 ± 0.0000013 vs 0.999479723
+PASS  V2: sojourn 52.786 ± 0.262 h vs 53.0909
+PASS  V3: CM/y 8.574 ± 0.043 vs 8.49479; PM/y 250.39 ± 0.03 vs 250.42782
+PASS  V4: s=0: every demand is a stockout
+PASS  V5: totals PM 324.00±0.05 (323.97), CM 37.595±0.082 (37.68); part failures: none
+PASS  V6: D = 5.803e-07, SE_D = 1.506e-06 (mean habitat A 0.993814)
+PASS  V7: per-rep invariants True; coverage {'full': True, 'so21': True, 'so34': True, 'done21': True}
+PASS  WARM-CONV: W = 10 y; failing metrics: none
+sec_per_rep_new_3y=0.1391  sec_per_rep_warm_W+3y=0.3100  (single process; total validate 457 s)

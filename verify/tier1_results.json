@@ -1,0 +1,656 @@
+[
+ {
+  "item": "Table I MTBF (1,1)",
+  "ours": 3.0918180256566017,
+  "paper": 3.09,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table I MTBF (1,2)",
+  "ours": 6.967917364305848,
+  "paper": 6.98,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (1,3)",
+  "ours": 40.350870813776275,
+  "paper": 39.91,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (1,4)",
+  "ours": 8.093531587624488,
+  "paper": 8.08,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (1,5)",
+  "ours": 4.497259526326085,
+  "paper": 4.5,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table I MTBF (1,6)",
+  "ours": 4.978117805002882,
+  "paper": 4.99,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (1,7)",
+  "ours": 7.136649791860985,
+  "paper": 7.05,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (1,8)",
+  "ours": 4.621680352467943,
+  "paper": 4.62,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table I MTBF (2,1)",
+  "ours": 0.9340666483071846,
+  "paper": 0.93,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table I MTBF (2,2)",
+  "ours": 24.641468645539216,
+  "paper": 24.54,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (2,3)",
+  "ours": 10.198902516021311,
+  "paper": 10.22,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (2,4)",
+  "ours": 8.775354403140634,
+  "paper": 8.8,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (2,5)",
+  "ours": 18.00037436204511,
+  "paper": 17.83,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (3,1)",
+  "ours": 5.624056370737681,
+  "paper": 5.62,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table I MTBF (3,2)",
+  "ours": 11.354025268190224,
+  "paper": 11.33,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (3,3)",
+  "ours": 8.60414490730833,
+  "paper": 8.64,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (3,4)",
+  "ours": 3.3780930973633145,
+  "paper": 3.37,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (3,5)",
+  "ours": 4.332241613747599,
+  "paper": 4.25,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (3,6)",
+  "ours": 16.112146147547232,
+  "paper": 16.0,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (4,1)",
+  "ours": 38.981490437243394,
+  "paper": 39.56,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (4,2)",
+  "ours": 10.597945809746214,
+  "paper": 10.57,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (4,3)",
+  "ours": 48.024363108106925,
+  "paper": 49.05,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (4,4)",
+  "ours": 99.56305180896723,
+  "paper": 95.05,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table I MTBF (4,5)",
+  "ours": 14.959363465686645,
+  "paper": 14.93,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "eq(9) pi_p lam=200,mu=365,p=1",
+  "ours": 0.547945205479452,
+  "paper": 0.5479452054835385,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(10) t_p (Little) lam=200,p=1",
+  "ours": 0.006060606060606061,
+  "paper": 0.006060606066759495,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(9) pi_p lam=500,mu=365,p=2",
+  "ours": 0.5568548836173292,
+  "paper": 0.5568548836123411,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(10) t_p (Little) lam=500,p=2",
+  "ours": 0.005160834217037821,
+  "paper": 0.005160834213993596,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(9) pi_p lam=900,mu=365,p=3",
+  "ours": 0.6832094254785103,
+  "paper": 0.6832094254881312,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(10) t_p (Little) lam=900,p=3",
+  "ours": 0.0062433641067742365,
+  "paper": 0.006243364111396729,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(11) pi0 lam=30,r=1,q=20",
+  "ours": 0.7530864197532183,
+  "paper": 0.7530864197532225,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(12) piq lam=30,r=1,q=20",
+  "ours": 5.342497798054456e-13,
+  "paper": 5.342446184877434e-13,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "eq(13) N_R lam=30,r=1,q=20",
+  "ours": 0.3278688524553379,
+  "paper": 0.3278688524553287,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(14) sojourn N_R/lam vs N_R/(lam(1-piq)) lam=30,q=20",
+  "ours": 0.010928961748511264,
+  "paper": 0.010928961748517102,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(11) pi0 lam=100,r=1,q=20",
+  "ours": 0.1799683935484703,
+  "paper": 0.17996839354847072,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(12) piq lam=100,r=1,q=20",
+  "ours": 0.0036615981613914357,
+  "paper": 0.0036615981613913177,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(13) N_R lam=100,r=1,q=20",
+  "ours": 4.293518319119907,
+  "paper": 4.293518319119868,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(14) sojourn N_R/lam vs N_R/(lam(1-piq)) lam=100,q=20",
+  "ours": 0.04293518319119907,
+  "paper": 0.043092972339486224,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "eq(11) pi0 lam=150,r=2,q=20",
+  "ours": 0.23665287712346766,
+  "paper": 0.23665287712346555,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(12) piq lam=150,r=2,q=20",
+  "ours": 3.0538063485183146e-05,
+  "paper": 3.053806348528657e-05,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(13) N_R lam=150,r=2,q=20",
+  "ours": 1.9935670609520624,
+  "paper": 1.993567060952135,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(14) sojourn N_R/lam vs N_R/(lam(1-piq)) lam=150,q=20",
+  "ours": 0.01329044707301375,
+  "paper": 0.013290852949924905,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(11) pi0 lam=300,r=2,q=5",
+  "ours": 0.04839600383785866,
+  "paper": 0.048396003837858685,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(12) piq lam=300,r=2,q=5",
+  "ours": 0.27759676694652413,
+  "paper": 0.2775967669465242,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(13) N_R lam=300,r=2,q=5",
+  "ours": 3.2483399886383486,
+  "paper": 3.2483399886383477,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "eq(14) sojourn N_R/lam vs N_R/(lam(1-piq)) lam=300,q=5",
+  "ours": 0.010827799962127828,
+  "paper": 0.01498858181511807,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table VI case 1 R_LH n=(2, 9, 3, 2) tMS=1.0",
+  "ours": 0.951539218778055,
+  "paper": 0.951,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 1 R_LH n=(2, 9, 3, 2) tMS=1.0",
+  "ours": 0.951539218778055,
+  "paper": 0.951,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 2 R_LH n=(2, 7, 2, 2) tMS=1.0",
+  "ours": 0.9099149255194106,
+  "paper": 0.91,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 2 R_LH n=(2, 7, 2, 2) tMS=1.0",
+  "ours": 0.9099149255194106,
+  "paper": 0.91,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 3 R_LH n=(3, 9, 3, 2) tMS=1.0",
+  "ours": 0.9754211438384706,
+  "paper": 0.975,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 3 R_LH n=(3, 9, 3, 2) tMS=1.0",
+  "ours": 0.9754211438384706,
+  "paper": 0.975,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 4 R_LH n=(2, 3, 2, 2) tMS=0.5",
+  "ours": 0.979943946008036,
+  "paper": 0.98,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 4 R_LH n=(2, 3, 2, 2) tMS=0.5",
+  "ours": 0.979943946008036,
+  "paper": 0.98,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 5 R_LH n=(5, 25, 4, 3) tMS=1.5",
+  "ours": 0.9526038414760011,
+  "paper": 0.952,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 5 R_LH n=(5, 25, 4, 3) tMS=1.5",
+  "ours": 0.9526038414760011,
+  "paper": 0.952,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 6 R_LH n=(2, 9, 3, 2) tMS=1.0",
+  "ours": 0.951539218778055,
+  "paper": 0.951,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 6 R_LH n=(3, 7, 3, 2) tMS=1.0",
+  "ours": 0.9533774992539678,
+  "paper": 0.953,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 8 R_LH n=(2, 9, 3, 2) tMS=1.0",
+  "ours": 0.951539218778055,
+  "paper": 0.951,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 8 R_LH n=(3, 7, 3, 2) tMS=1.0",
+  "ours": 0.9533774992539678,
+  "paper": 0.953,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 9 R_LH n=(3, 7, 3, 2) tMS=1.0",
+  "ours": 0.9533774992539678,
+  "paper": 0.953,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 9 R_LH n=(4, 7, 3, 2) tMS=1.0",
+  "ours": 0.9573799764880889,
+  "paper": 0.957,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 18 R_LH n=(2, 2, 3, 2) tMS=1.0",
+  "ours": 0.9595154522171274,
+  "paper": 0.959,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 18 R_LH n=(3, 2, 2, 2) tMS=1.0",
+  "ours": 0.9623184426114144,
+  "paper": 0.962,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Downtime GA2 (1-0.999903)*8760 h",
+  "ours": 0.8497200000001204,
+  "paper": 0.85,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Downtime GA6 (1-0.999982)*8760 h",
+  "ours": 0.15767999999967142,
+  "paper": 0.16,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Cost 11 t * $3000/kg ($M)",
+  "ours": 33.0,
+  "paper": 33,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Share (1499.95+55.33+24.68)/1586.97 %",
+  "ours": 99.5582777242166,
+  "paper": 98.9,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Downtime A=0.9999 (h/yr)",
+  "ours": 0.8759999999999035,
+  "paper": 0.9,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Downtime A=0.99999 (min/yr)",
+  "ours": 5.25599999997608,
+  "paper": 5,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Mass increase 0.9999->0.99999 (case 1) %",
+  "ours": 1.1646416889812272,
+  "paper": 1.2,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Case 18 n2 9->2 'saving' (9-2)/2 %",
+  "ours": 350.0,
+  "paper": 350,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Case 18 n2 9->2 saving relative to 9: (9-2)/9 %",
+  "ours": 77.77777777777779,
+  "paper": 350,
+  "verdict": "MISMATCH"
+ },
+ {
+  "item": "Table VI case 1 mass %",
+  "ours": 0.0,
+  "paper": 0.0,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 2 mass %",
+  "ours": -17.85984550441161,
+  "paper": -17.9,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 3 mass %",
+  "ours": 11.72096248456893,
+  "paper": 11.7,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 4 mass %",
+  "ours": -36.14119650381787,
+  "paper": -36.1,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 5 mass %",
+  "ours": 123.13440087975084,
+  "paper": 123.1,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 6 mass %",
+  "ours": -0.61047136765775,
+  "paper": -0.6,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 7 mass %",
+  "ours": 0.6692175596568539,
+  "paper": 0.7,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 8 mass %",
+  "ours": 0.41899765328712313,
+  "paper": 0.4,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 9 mass %",
+  "ours": 6.017503481197761,
+  "paper": 6.0,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 10 mass %",
+  "ours": 1.4223851204735904,
+  "paper": 1.4,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 11 mass %",
+  "ours": 0.008401269720259563,
+  "paper": 0.0,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 12 mass %",
+  "ours": 0.021692830770203564,
+  "paper": 0.0,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 13 mass %",
+  "ours": 3.6299127835350165,
+  "paper": 3.6,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 14 mass %",
+  "ours": -1.1327294032527968,
+  "paper": -1.1,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 15 mass %",
+  "ours": -0.7733556865624158,
+  "paper": -0.8,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 16 mass %",
+  "ours": 97.72168850474327,
+  "paper": 97.7,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 17 mass %",
+  "ours": 0.06915373508540323,
+  "paper": 0.1,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VI case 18 mass %",
+  "ours": -30.510088733709217,
+  "paper": -30.5,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 1 mass %",
+  "ours": 0.0,
+  "paper": 0.0,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 2 mass %",
+  "ours": -16.57656641503049,
+  "paper": -16.6,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 3 mass %",
+  "ours": 10.496333292636905,
+  "paper": 10.5,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 4 mass %",
+  "ours": -34.63964753996256,
+  "paper": -34.6,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 5 mass %",
+  "ours": 120.62224640595747,
+  "paper": 120.6,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 6 mass %",
+  "ours": 1.2482236626418564,
+  "paper": 1.2,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 7 mass %",
+  "ours": 4.347618607896875,
+  "paper": 4.3,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 8 mass %",
+  "ours": 5.554319513278916,
+  "paper": 5.6,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 9 mass %",
+  "ours": 18.756759068229336,
+  "paper": 18.8,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 10 mass %",
+  "ours": 5.591689994812743,
+  "paper": 5.6,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 11 mass %",
+  "ours": -0.24907456929434968,
+  "paper": -0.2,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 12 mass %",
+  "ours": 1.8503656171738214,
+  "paper": 1.9,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 13 mass %",
+  "ours": 4.020394490983681,
+  "paper": 4.0,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 14 mass %",
+  "ours": 0.6926243807996224,
+  "paper": 0.7,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 15 mass %",
+  "ours": 1.0505257586734595,
+  "paper": 1.1,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 16 mass %",
+  "ours": 98.28746514722297,
+  "paper": 98.3,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 17 mass %",
+  "ours": 1.9044691501407085,
+  "paper": 1.9,
+  "verdict": "MATCH"
+ },
+ {
+  "item": "Table VII case 18 mass %",
+  "ours": -28.344115822463568,
+  "paper": -28.3,
+  "verdict": "MATCH"
+ }
+]

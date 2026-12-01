@@ -1,0 +1,693 @@
+<title>Moon Base Simulator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: "mission control". Mode tabs (Guided / Side by side / Challenge) over a shared scene renderer.
+   Deliberate single dark look; every color set explicitly. */
+:root {
+  --bg: #0B111D; --panel: #141D2E; --panel-2: #1B2740; --ink: #E8ECF2; --mute: #93A0B5; --line: #26344F;
+  --amber: #E2B04A; --up: #43C07A; --down: #E5573D; --backup: #F2994A; --demo: #7A69E0; --paper: #5DA9E9;
+  --f-display: "DM Serif Display", Georgia, serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 40px; display: flex; flex-direction: column; gap: 16px; }
+.inner { display: flex; flex-direction: column; gap: 16px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0; line-height: 1.1; }
+.sub { color: var(--mute); margin: 0; }
+.demo { border: 1px dashed var(--demo); color: #CFC7FF; background: rgba(122,105,224,.1); border-radius: 6px; padding: 8px 12px; font-size: .9rem; display: flex; flex-direction: column; gap: 4px; }
+.tagp { display: inline-block; font-family: var(--f-mono); font-size: .7rem; padding: 1px 7px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; }
+.tagp.p { background: rgba(93,169,233,.18); color: #9CCBF2; } .tagp.o { background: rgba(122,105,224,.22); color: #CFC7FF; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.tabs button { font: inherit; font-weight: 600; background: transparent; color: var(--mute); border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--amber); }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.stage { position: relative; background: #05080F; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.stage canvas { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 1000 / 600; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+.duo h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; margin: 0 0 6px; }
+.explain { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: min(540px, calc(100% - 24px)); background: rgba(20,29,46,.97); border: 1px solid var(--amber); border-radius: 10px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 8px; }
+.explain .k { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .1em; color: var(--amber); }
+.explain h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.35rem; margin: 0; line-height: 1.15; }
+.explain p { margin: 0; color: #C9D2E0; }
+.side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel h2 { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin: 0; font-weight: 500; }
+.ctrl { display: flex; flex-direction: column; gap: 4px; }
+.ctrl .row { display: flex; justify-content: space-between; gap: 8px; font-size: .95rem; }
+.ctrl .hint { color: var(--mute); font-size: .8rem; }
+.ctrl output { font-family: var(--f-mono); color: var(--amber); }
+input[type=range] { width: 100%; accent-color: var(--amber); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: .9rem; padding: 6px 4px; border: 0; background: transparent; color: var(--mute); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--amber); color: #1A1408; font-weight: 700; }
+.chk { display: flex; gap: 8px; align-items: center; font-size: .92rem; }
+.chk input { accent-color: var(--amber); width: 16px; height: 16px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: inherit; font-weight: 600; border-radius: 6px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--amber); background: var(--amber); color: #1A1408; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 640px) { .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ro { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ro b { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.ro span { color: var(--mute); font-size: .82rem; }
+.ro.bad b { color: var(--down); } .ro.good b { color: var(--up); }
+.mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.mini .ro b { font-size: 1.4rem; }
+.chartbox { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.chartbox canvas { display: block; width: 100%; height: 120px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.step { text-align: left; font: inherit; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.step:hover, .step[aria-pressed="true"] { border-color: var(--amber); }
+.step .n { font-family: var(--f-mono); font-size: .72rem; color: var(--amber); letter-spacing: .1em; }
+.step b { font-size: 1.05rem; } .step span { color: var(--mute); font-size: .9rem; }
+.log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .88rem; max-height: 260px; overflow-y: auto; }
+.log li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px; }
+.log .d { font-family: var(--f-mono); color: var(--mute); font-size: .78rem; padding-top: 1px; }
+.log .bad { color: #F08A73; } .log .good { color: #7CD9A2; } .log .info { color: var(--ink); }
+.tscroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--mute); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--mute); }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.verdict { border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--line); background: var(--panel-2); }
+.verdict.ok { border-color: var(--up); } .verdict.no { border-color: var(--down); }
+.verdict b.big { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; }
+.stars { font-size: 1.4rem; letter-spacing: 2px; color: var(--amber); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+#designS { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 18px; }
+#designS h2 { grid-column: 1 / -1; }
+</style>
+
+<div class="wrap">
+  <div>
+    <a href="index.html#game" style="color:#93A0B5;text-decoration:none;font-size:0.9rem">← Back to the project site</a>
+    <h1>Moon Base Simulator</h1>
+    <p class="sub">One year at a 5-habitat Moon base. Parts wear out and break. Worn parts are renewed in a shop on the Moon; broken parts fly to a repair shop in Earth orbit and back.</p>
+  </div>
+  <div class="demo">
+    <span><b>DEMO RULES.</b> A teaching toy, not our research simulator. Don't read research results from it.</span>
+    <span><span class="tagp p">FROM THE PAPER</span>Two shops and where they are (Fig. 2, p. 4); 4 subsystems with 2, 9, 3, 2 modules (Fig. 3, p. 6; p. 10); 5-day one-way trip, renewal about 1 day, repair about 3 days, repair shop holds 20 parts (p. 9); hands-on replacement times and part masses (Table I, p. 9); 400 kg per renewal server and 600 kg per repair server (p. 9).</span>
+    <span><span class="tagp o">OURS</span>Service intervals of parts (2,1) and (3,4) (our reconstruction); fixed (not random) shop service times; the 20-part limit is shown but not enforced; the random breakdown rate; spares pooled per tracked part and per subsystem; the brand-new start; staggering; the backup bar.</span>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabG" aria-selected="true" type="button">Guided tour</button>
+    <button role="tab" id="tabS" aria-selected="false" type="button">Side by side</button>
+    <button role="tab" id="tabC" aria-selected="false" type="button">Challenge</button>
+  </div>
+
+  <!-- ===================== GUIDED ===================== -->
+  <section id="modeG" class="inner">
+    <div class="steps">
+      <button class="step" type="button" data-step="1" aria-pressed="false"><span class="n">TRY 1</span><b>Service everything at once</b><span>Brand-new base, no spares, one server per shop.</span></button>
+      <button class="step" type="button" data-step="2" aria-pressed="false"><span class="n">TRY 2</span><b>Spread the first service out</b><span>Same base, staggered first service.</span></button>
+      <button class="step" type="button" data-step="3" aria-pressed="false"><span class="n">TRY 3</span><b>Send spares instead</b><span>All at once again, with 2 spares per part type.</span></button>
+    </div>
+    <div class="readouts">
+      <div class="ro"><b id="gDay">0</b><span>day of 365</span></div>
+      <div class="ro" id="gUpBox"><b id="gUp">100%</b><span>life support up · Table VI design point 99.99%</span></div>
+      <div class="ro" id="gQBox"><b id="gQ">0 · 0</b><span>parts at renewal shop · at repair shop</span></div>
+      <div class="ro"><b id="gS">0</b><span>spares on the shelf</span></div>
+    </div>
+    <div class="main">
+      <div class="stage">
+        <canvas id="cvG" width="1000" height="600" role="img" aria-label="Animated Moon base with habitats, spares shelf, renewal shop on the Moon and repair shop in Earth orbit"></canvas>
+        <div class="explain" id="explain" hidden role="dialog" aria-live="polite" aria-labelledby="exH" aria-describedby="exP">
+          <span class="k" id="exK">DAY 0 · PAUSED</span>
+          <h3 id="exH"></h3>
+          <p id="exP"></p>
+          <div class="btns"><button class="btn" id="exGo" type="button">Continue</button><button class="btn ghost" id="exOff" type="button">Stop explaining</button></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="panel">
+          <h2>Playback</h2>
+          <div class="ctrl"><div class="row"><span>Speed</span><output id="oSpeedG">0.5x</output></div>
+            <div class="seg speeds" role="group" aria-label="Speed"><button type="button" data-s="0.2">0.2x</button><button type="button" data-s="0.5" aria-pressed="true">0.5x</button><button type="button" data-s="1">1x</button><button type="button" data-s="2">2x</button><button type="button" data-s="5">5x</button></div></div>
+          <label class="chk"><input type="checkbox" id="inExplain" checked> Pause and explain key moments</label>
+          <label class="chk"><input type="checkbox" id="inTags" checked> Show tags on the picture</label>
+          <div class="btns"><button class="btn" id="bPlayG" type="button">Play</button><button class="btn ghost" id="bResetG" type="button">Reset</button></div>
+        </div>
+        <div class="panel" id="designG"></div>
+        <div class="panel">
+          <h2>What just happened</h2>
+          <ul class="log" id="log" aria-live="polite" aria-relevant="additions"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="chartbox"><canvas id="chG" width="1100" height="120" role="img" aria-label="Chart: share of habitats fully working, by day"></canvas><p class="sub" style="font-size:.8rem;margin:4px 0 0">Chart sampled every half day, for illustration. The percentage above is counted at every step.</p></div>
+    <div class="panel">
+      <h2>Your runs</h2>
+      <div class="tscroll"><table><thead><tr><th>#</th><th>First service</th><th>Spares</th><th>Servers (Moon · orbit)</th><th>Life support up</th><th>Meets 99.99%?</th><th>Backup ran out</th><th>Spares + server mass</th></tr></thead><tbody id="runsG"><tr><td colspan="8" style="color:var(--mute)">Finish a year to log a run here.</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ===================== SIDE BY SIDE ===================== -->
+  <section id="modeS" class="inner" hidden>
+    <p class="sub">Same base, same settings, same random seed and the same first breakdown times. The only setting that differs is when each part gets its first service. (Later random draws can differ, because events happen in a different order.)</p>
+    <div class="panel">
+      <div class="btns">
+        <button class="btn" id="bPlayS" type="button">Play both</button><button class="btn ghost" id="bResetS" type="button">Reset</button>
+        <div class="seg speeds" role="group" aria-label="Speed" style="min-width:240px"><button type="button" data-s="0.5">0.5x</button><button type="button" data-s="1" aria-pressed="true">1x</button><button type="button" data-s="2">2x</button><button type="button" data-s="5">5x</button></div>
+        <span class="sub" id="dayS">Day 0</span>
+      </div>
+      <div id="designS" class="inner"></div>
+    </div>
+    <div class="duo">
+      <div><h3>All at once</h3><div class="stage"><canvas id="cvL" width="1000" height="600" role="img" aria-label="Moon base where all parts get their first service at once"></canvas></div>
+        <div class="mini"><div class="ro" id="lUpBox"><b id="lUp">100%</b><span>life support up</span></div><div class="ro"><b id="lQ">0 · 0</b><span>at renewal · repair</span></div><div class="ro"><b id="lMv">0</b><span>backup ran out</span></div></div></div>
+      <div><h3>Staggered</h3><div class="stage"><canvas id="cvR" width="1000" height="600" role="img" aria-label="Moon base where first services are spread out"></canvas></div>
+        <div class="mini"><div class="ro" id="rUpBox"><b id="rUp">100%</b><span>life support up</span></div><div class="ro"><b id="rQ">0 · 0</b><span>at renewal · repair</span></div><div class="ro"><b id="rMv">0</b><span>backup ran out</span></div></div></div>
+    </div>
+    <div class="chartbox"><canvas id="chS" width="1100" height="120" role="img" aria-label="Chart: share of habitats working, all at once (red) and staggered (green)"></canvas></div>
+  </section>
+
+  <!-- ===================== CHALLENGE ===================== -->
+  <section id="modeC" class="inner" hidden>
+    <div class="panel">
+      <h2>Your mission</h2>
+      <div class="seg" role="group" aria-label="Level" id="levels" style="max-width:420px"><button type="button" data-lv="1" aria-pressed="true">Level 1 · Meet 99.99%</button><button type="button" data-lv="2">Level 2 · All at once</button></div>
+      <p style="margin:0" id="missionText"></p>
+      <p class="sub" style="margin:0;font-size:.85rem">Mass = spare parts (Table I masses, p. 9) + shop servers (400 kg per renewal server, 600 kg per repair server, p. 9). It does not include the rockets that carry them. <b>Demo rule:</b> we judge one simulated first year. The paper's availability is a long-run (steady-state) average, not a one-year result (pp. 5–6).</p>
+    </div>
+    <div class="main">
+      <div class="side">
+        <div class="panel" id="designC"></div>
+        <div class="btns"><button class="btn" id="bRunC" type="button">Run the year</button><button class="btn ghost" id="bWatchC" type="button">Watch this design</button></div>
+      </div>
+      <div class="side">
+        <div class="verdict" id="verdictC"><b class="big">Pick a design and press "Run the year".</b><span class="sub">The year runs in a blink. Then try to make it lighter.</span></div>
+        <div class="panel">
+          <h2>Your attempts</h2>
+          <div class="tscroll"><table><thead><tr><th>#</th><th>Level</th><th>First service</th><th>Spares</th><th>Servers</th><th>Up</th><th>Goal met?</th><th>Mass</th></tr></thead><tbody id="runsC"><tr><td colspan="8" style="color:var(--mute)">No attempts yet.</td></tr></tbody></table></div>
+        </div>
+        <p class="sub" style="font-size:.85rem">One random year of demo rules. A real design study averages thousands of years; our research simulator does that.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel">
+    <h2>Legend</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--up)"></i>module working</span><span><i class="sw" style="background:var(--amber)"></i>part being swapped (hands-on time)</span><span><i class="sw" style="background:var(--down)"></i>module off, waiting for a part</span><span><i class="sw" style="background:var(--backup)"></i>habitat on backup</span></div>
+    <div class="legend"><span><i class="sw" style="background:#5DA9E9"></i>WRM water recovery</span><span><i class="sw" style="background:#E98FD0"></i>ARM air revitalization (part (2,1) due every 64.2 days*)</span><span><i class="sw" style="background:#9BD46B"></i>OGM oxygen generation (part (3,4) due at day 311*)</span><span><i class="sw" style="background:#F2C14E"></i>TCM thermal control</span></div>
+    <p class="sub" style="font-size:.82rem">* Our reconstruction of the service intervals. It matches the paper's shortest interval of 1,540 h (Table VI, p. 11) and the Fig. 7 bars (p. 11), but the paper does not print the full list. <b>Backup bar = our illustration</b>: the paper only counts how much of the time life support works; it does not track stored reserves. The 10 days of reserves is a made-up number.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* ================= MODEL (DEMO) =================
+     FROM THE PAPER: subsystems WRM/ARM/OGM/TCM with n = 2,9,3,2 and k = 1 (Fig. 3, p. 6; p. 10);
+     PM parts -> renewal shop on the Moon (M/M/p, mu_p = 1 part/day); CM parts -> cargo vehicle -> repair shop in LEO
+     (M/M/r/q, mu_r = 0.333 part/day, q = 20), t_ML = 5 days one way (Fig. 2, p. 4; p. 5; p. 9);
+     hands-on replacement t_HR and part masses from Table I (p. 9); 400 kg per PM server, 600 kg per CM server (p. 9).
+     OURS: tau(2,1) = 1,540.56 h and tau(3,4) = 7,465 h (reconstructed); fixed service times (1 day renewal, 3 days repair, rounded from 1/0.333 = 3.003 days) instead of the paper's random (M/M) service times;
+     random module breakdowns with mean 1,500 days and 4 h hands-on time; CM spares pooled per subsystem
+     (mass = average CM part mass in Table I); the repair shop's 20-part limit is shown but not enforced; the backup bar. */
+  var SUBS = [
+    { key: "WRM", name: "Water recovery", n: 2, color: "#5DA9E9", cmMass: 54.0 },
+    { key: "ARM", name: "Air revitalization", n: 9, color: "#E98FD0", cmMass: 30.2 },
+    { key: "OGM", name: "Oxygen generation", n: 3, color: "#9BD46B", cmMass: 30.1 },
+    { key: "TCM", name: "Thermal control", n: 2, color: "#F2C14E", cmMass: 29.7 }
+  ];
+  var PMP = [ { id: "(2,1)", u: 1, tau: 1540.56 / 24, thr: 4.8 / 24, mass: 13.9 },
+              { id: "(3,4)", u: 2, tau: 7465 / 24, thr: 14 / 24, mass: 136.7 } ];
+  var CM_THR = 4 / 24, MTTF = 1500, TRIP = 5, SVC_P = 1, SVC_R = 3, QCAP = 20, DAYS = 365, DT = 0.05;
+  var RES = 10, REFILL = 0.5, TARGET = 0.9999, BASE_SPEED = 8;
+  var POOLS = ["pm0", "pm1", "cm0", "cm1", "cm2", "cm3"];
+  function poolMass(k) { return k.charAt(0) === "p" ? PMP[+k.charAt(2)].mass : SUBS[+k.charAt(2)].cmMass; }
+  var SPARE_SET_MASS = POOLS.reduce(function (a, k) { return a + poolMass(k); }, 0);
+  function designMass(c) { return c.sp * SPARE_SET_MASS + 400 * c.p + 600 * c.r; }
+
+  function makeSim(c) {
+    var seed = c.seed || 12345;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function expo(m) { return -m * Math.log(1 - rnd()); }
+    var S = { c: c, t: 0, mods: [], shelf: {}, wait: {}, ren: { q: [], busy: [] }, rep: { q: [], busy: [] }, trips: [],
+              upTime: 0, hist: [], habPrev: [], reserve: [], moved: [], movedN: 0, maxRen: 0, maxRep: 0, done: false, ev: [], seen: {}, tags: [] };
+    POOLS.forEach(function (k) { S.shelf[k] = c.sp; S.wait[k] = []; });
+    for (var i = 0; i < c.p; i++) S.ren.busy.push(null);
+    for (var j = 0; j < c.r; j++) S.rep.busy.push(null);
+    var idx = [0, 0];
+    for (var h = 0; h < c.hab; h++) {
+      S.habPrev.push(true); S.reserve.push(RES); S.moved.push(false);
+      SUBS.forEach(function (sub, u) {
+        for (var m = 0; m < sub.n; m++) {
+          var pi = u === 1 ? 0 : u === 2 ? 1 : -1, due = Infinity;
+          if (pi >= 0) { var N = c.hab * sub.n; due = c.stag ? PMP[pi].tau * (idx[pi] + 1) / N : PMP[pi].tau; idx[pi]++; }
+          S.mods.push({ h: h, u: u, m: m, pi: pi, state: "up", due: due, fail: expo(MTTF), until: 0, flash: 0, kind: null });
+        }
+      });
+    }
+    function emit(e) { e.t = S.t; S.ev.push(e); }
+    function thr(kind, pi) { return kind === "pm" ? PMP[pi].thr : CM_THR; }
+    function remove(mod, kind) {
+      var pool = kind === "pm" ? "pm" + mod.pi : "cm" + mod.u, pt = { pool: pool, u: mod.u, kind: kind };
+      mod.kind = kind;
+      if (kind === "pm") S.ren.q.push(pt); else { pt.dir = "up"; pt.p = 0; S.trips.push(pt); }
+      if (S.shelf[pool] > 0) { S.shelf[pool]--; mod.state = "swap"; mod.until = S.t + thr(kind, mod.pi); emit({ k: kind, h: mod.h, u: mod.u, spare: true }); }
+      else { mod.state = "wait"; S.wait[pool].push(mod); emit({ k: kind, h: mod.h, u: mod.u, spare: false }); }
+    }
+    function finish(mod) {
+      mod.state = "up"; mod.flash = 1.2;
+      if (mod.kind === "pm") mod.due = S.t + PMP[mod.pi].tau; else mod.fail = S.t + expo(MTTF);
+    }
+    function arrive(pt) {
+      var w = S.wait[pt.pool];
+      if (w.length) { var mod = w.shift(); mod.state = "swap"; mod.until = S.t + thr(mod.kind, mod.pi); emit({ k: "back", h: mod.h, u: mod.u, via: pt.kind }); }
+      else { S.shelf[pt.pool]++; emit({ k: "shelf", u: pt.u, via: pt.kind }); }
+    }
+    function serve(shop, svc, done, dt) {
+      for (var i = 0; i < shop.busy.length; i++) {
+        var b = shop.busy[i];
+        if (b) { b.left -= dt; if (b.left <= 0) { shop.busy[i] = null; done(b.pt); } }
+        if (!shop.busy[i] && shop.q.length) shop.busy[i] = { pt: shop.q.shift(), left: svc };
+      }
+    }
+    function subUp(h, u) { for (var i = 0; i < S.mods.length; i++) { var m = S.mods[i]; if (m.h === h && m.u === u && m.state === "up") return true; } return false; }
+    function downSub(h) { for (var u = 0; u < 4; u++) if (!subUp(h, u)) return u; return -1; }
+    function step(dt) {
+      if (S.done) return;
+      if (S.t + dt > DAYS) dt = DAYS - S.t;
+      S.upTime += S.habPrev.filter(Boolean).length / c.hab * dt;    // interval credited with the state that held during it
+      S.t += dt;
+      for (var h = 0; h < c.hab; h++) {                               // backup reserves: OUR illustration
+        if (S.habPrev[h]) { S.reserve[h] = Math.min(RES, S.reserve[h] + REFILL * dt); S.moved[h] = false; }
+        else { S.reserve[h] = Math.max(0, S.reserve[h] - dt); if (S.reserve[h] <= 0 && !S.moved[h]) { S.moved[h] = true; S.movedN++; emit({ k: "moved", h: h }); } }
+      }
+      S.mods.forEach(function (mod) {
+        if (mod.flash > 0) mod.flash -= dt;
+        if (mod.state === "swap") { if (S.t >= mod.until) finish(mod); return; }
+        if (mod.state !== "up") return;
+        if (S.t >= mod.fail) remove(mod, "cm"); else if (S.t >= mod.due) remove(mod, "pm");
+      });
+      serve(S.ren, SVC_P, arrive, dt);
+      S.trips.forEach(function (pt) {
+        pt.p += dt / TRIP;
+        if (pt.p >= 1) { pt.gone = true; if (pt.dir === "up") S.rep.q.push(pt); else arrive(pt); }
+      });
+      S.trips = S.trips.filter(function (pt) { return !pt.gone; });
+      serve(S.rep, SVC_R, function (pt) { pt.dir = "down"; pt.p = 0; pt.gone = false; S.trips.push(pt); }, dt);
+      var up = 0;
+      for (var h2 = 0; h2 < c.hab; h2++) {
+        var ds = downSub(h2), isUp = ds < 0; if (isUp) up++;
+        if (isUp !== S.habPrev[h2]) { emit({ k: isUp ? "habup" : "habdown", h: h2, u: ds }); S.habPrev[h2] = isUp; }
+      }
+      var nRen = S.nRen(), nRep = S.nRep();
+      if (S.ren.q.length >= 10 && !S.seen.renq) { S.seen.renq = 1; emit({ k: "renq", n: S.ren.q.length }); }
+      if (nRep > QCAP && !S.seen.repq) { S.seen.repq = 1; emit({ k: "repq", n: nRep }); }
+      S.maxRen = Math.max(S.maxRen, nRen); S.maxRep = Math.max(S.maxRep, nRep);
+      if (!S.hist.length || S.t - S.hist[S.hist.length - 1][0] >= 0.5) S.hist.push([S.t, up / c.hab]);
+      if (S.t >= DAYS - 1e-9) { S.t = DAYS; S.done = true; emit({ k: "end" }); }
+    }
+    S.step = step; S.subUp = subUp; S.habUp = function (h) { return downSub(h) < 0; };
+    S.nRen = function () { return S.ren.q.length + S.ren.busy.filter(Boolean).length; };
+    S.nRep = function () { return S.rep.q.length + S.rep.busy.filter(Boolean).length; };
+    S.shelfN = function () { return POOLS.reduce(function (a, k) { return a + S.shelf[k]; }, 0); };
+    S.uptime = function () { return S.t > 0 ? S.upTime / S.t : 1; };
+    return S;
+  }
+  function runYear(c) { var S = makeSim(c); while (!S.done) S.step(DT); S.ev = []; return S; }
+  function fmtUp(x) { var p = x * 100; return p >= 99.9 ? (Math.floor(p * 1000) / 1000).toFixed(3) : (Math.floor(p * 10) / 10).toFixed(1); }
+
+  /* ================= RENDERER ================= */
+  var REPSHOP = { x: 600, y: 64 }, PAD = { x: 600, y: 330 };
+  function habGeom(n) { var W = 150, gap = 10, total = n * W + (n - 1) * gap; return { x0: 190 + (800 - total) / 2, W: W, gap: gap }; }
+  function habAnchor(S, h) { var G = habGeom(S.c.hab); return [G.x0 + h * (G.W + G.gap) + G.W / 2, 392]; }
+  function lane(p, up) {
+    var x0 = PAD.x + (up ? -30 : 30), y0 = PAD.y, x1 = REPSHOP.x + (up ? -40 : 40), y1 = REPSHOP.y + 44, cx = up ? 440 : 760, cy = 200;
+    var a = up ? p : 1 - p;
+    return [(1 - a) * (1 - a) * x0 + 2 * (1 - a) * a * cx + a * a * x1, (1 - a) * (1 - a) * y0 + 2 * (1 - a) * a * cy + a * a * y1];
+  }
+  var STARS = []; (function () { var s = 99; for (var i = 0; i < 140; i++) { s = (s * 16807) % 2147483647; var x = s / 2147483647 * 1000; s = (s * 16807) % 2147483647; var y = s / 2147483647 * 290; s = (s * 16807) % 2147483647; STARS.push([x, y, s / 2147483647]); } })();
+  function draw(cv, S, vclock) {
+    var g = cv.getContext("2d");
+    function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+    var sky = g.createLinearGradient(0, 0, 0, 600); sky.addColorStop(0, "#03050B"); sky.addColorStop(.49, "#0E1730"); sky.addColorStop(.5, "#7D828B"); sky.addColorStop(1, "#4D525A");
+    g.fillStyle = sky; g.fillRect(0, 0, 1000, 600);
+    STARS.forEach(function (s) { g.fillStyle = "rgba(255,255,255," + (0.3 + s[2] * .6) + ")"; g.fillRect(s[0], s[1], 1.4, 1.4); });
+    var eg = g.createRadialGradient(110, 70, 10, 130, 90, 90); eg.addColorStop(0, "#7FC0F5"); eg.addColorStop(.7, "#1F5FA8"); eg.addColorStop(1, "#0B2E5C");
+    g.fillStyle = eg; g.beginPath(); g.arc(130, 90, 70, 0, 7); g.fill();
+    g.fillStyle = "rgba(94,155,87,.85)"; g.beginPath(); g.ellipse(110, 75, 22, 14, .4, 0, 7); g.fill();
+    g.fillStyle = "#93A0B5"; g.font = "12px 'Source Sans 3', sans-serif"; g.fillText("Earth", 112, 178);
+    g.strokeStyle = "rgba(150,170,210,.35)"; g.setLineDash([4, 6]); g.beginPath(); g.ellipse(600, 88, 330, 40, 0, 0, 7); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = "rgba(229,87,61,.22)"; g.lineWidth = 2;
+    [true, false].forEach(function (up) { g.beginPath(); for (var k = 0; k <= 20; k++) { var q = lane(k / 20, up); k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); } g.stroke(); });
+    g.lineWidth = 1;
+    g.fillStyle = "#93A0B5"; g.font = "13px 'Source Sans 3', sans-serif";
+    g.fillText("broken part up (5 days)", 300, 250); g.fillText("repaired part back (5 days)", 775, 230);
+    g.fillStyle = "rgba(232,236,242,.9)"; g.font = "22px 'DM Serif Display', Georgia, serif"; g.textAlign = "right"; g.fillText("Day " + Math.min(DAYS, Math.floor(S.t)), 985, 32); g.textAlign = "left";
+    var hull = g.createLinearGradient(0, REPSHOP.y, 0, REPSHOP.y + 50); hull.addColorStop(0, "#F4F6F9"); hull.addColorStop(1, "#AEB5BF");
+    g.fillStyle = hull; rr(REPSHOP.x - 70, REPSHOP.y, 140, 46, 20); g.fill();
+    g.fillStyle = "#2B3A55"; g.fillRect(REPSHOP.x - 110, REPSHOP.y + 18, 40, 10); g.fillRect(REPSHOP.x + 70, REPSHOP.y + 18, 40, 10);
+    g.fillStyle = "#E8ECF2"; g.font = "600 14px 'Source Sans 3', sans-serif"; g.textAlign = "center"; g.fillText("Repair shop (Earth orbit) · broken parts", REPSHOP.x, REPSHOP.y - 10); g.textAlign = "left";
+    S.rep.busy.forEach(function (b, i) { g.fillStyle = b ? SUBS[b.pt.u].color : "#55627A"; rr(REPSHOP.x - 50 + i * 26, REPSHOP.y + 12, 18, 20, 4); g.fill(); });
+    S.rep.q.forEach(function (pt, i) { var col = i % 12, row = Math.floor(i / 12); if (row > 3) return; g.fillStyle = SUBS[pt.u].color; g.fillRect(REPSHOP.x - 94 - col * 13 - 12, REPSHOP.y + 58 + row * 13, 10, 10); });
+    var nRep = S.nRep();
+    if (S.rep.q.length) { g.fillStyle = nRep > QCAP ? "#E5573D" : "#E8ECF2"; g.font = "600 13px 'IBM Plex Mono', monospace"; g.fillText("waiting: " + S.rep.q.length + (nRep > QCAP ? " (over the paper's 20-part limit; demo keeps them)" : ""), REPSHOP.x - 380, REPSHOP.y + 128); }
+    S.trips.forEach(function (pt) { var q = lane(pt.p, pt.dir === "up"); g.fillStyle = SUBS[pt.u].color; g.fillRect(q[0] - 5, q[1] - 5, 10, 10); g.strokeStyle = "#0B111D"; g.strokeRect(q[0] - 5, q[1] - 5, 10, 10); });
+    g.fillStyle = "#8E939B"; g.beginPath(); g.ellipse(PAD.x, PAD.y + 6, 46, 9, 0, 0, 7); g.fill();
+    g.fillStyle = "#18202C"; g.font = "11px 'IBM Plex Mono', monospace"; g.textAlign = "center"; g.fillText("cargo vehicle pad", PAD.x, PAD.y + 28); g.textAlign = "left";
+    // renewal shop on the Moon
+    g.fillStyle = "rgba(232,236,242,.94)"; rr(14, 302, 166, 76, 10); g.fill(); g.strokeStyle = "#AEB5BF"; rr(14, 302, 166, 76, 10); g.stroke();
+    g.fillStyle = "#18202C"; g.font = "600 13px 'Source Sans 3', sans-serif"; g.fillText("Renewal shop (Moon)", 24, 320);
+    g.fillStyle = "#5B6575"; g.font = "11px 'Source Sans 3', sans-serif"; g.fillText("worn parts · ~1 day each", 24, 335);
+    S.ren.busy.forEach(function (b, i) { g.fillStyle = b ? SUBS[b.pt.u].color : "#B8BFC9"; rr(24 + i * 20, 346, 14, 22, 3); g.fill(); });
+    S.ren.q.forEach(function (pt, i) { if (i >= 12) return; g.fillStyle = SUBS[pt.u].color; g.fillRect(110 + (i % 6) * 10, 343 + Math.floor(i / 6) * 10, 8, 8); });
+    if (S.ren.q.length) { g.fillStyle = "#B23A22"; g.font = "600 11px 'IBM Plex Mono', monospace"; g.textAlign = "right"; g.fillText(S.ren.q.length + " waiting", 172, 373); g.textAlign = "left"; }
+    // spares shelf
+    g.fillStyle = "rgba(11,17,29,.6)"; rr(14, 386, 166, 204, 8); g.fill();
+    g.fillStyle = "#E8ECF2"; g.font = "600 13px 'Source Sans 3', sans-serif"; g.fillText("Spares shelf (Moon)", 24, 404);
+    POOLS.forEach(function (k, i) {
+      var isPm = k.charAt(0) === "p", u = isPm ? PMP[+k.charAt(2)].u : +k.charAt(2), label = isPm ? "part " + PMP[+k.charAt(2)].id : SUBS[u].key + " other";
+      var y = 420 + i * 27;
+      g.fillStyle = "#93A0B5"; g.font = "10px 'IBM Plex Mono', monospace"; g.fillText(label, 24, y + 9);
+      for (var q = 0; q < Math.min(S.shelf[k], 6); q++) { g.fillStyle = SUBS[u].color; g.fillRect(110 + q * 10, y, 8, 11); }
+      if (!S.shelf[k]) { g.fillStyle = "#E5573D"; g.fillText("empty", 110, y + 9); }
+    });
+    // habitats
+    var G = habGeom(S.c.hab);
+    for (var h = 0; h < S.c.hab; h++) {
+      var hx = G.x0 + h * (G.W + G.gap), hy = 400, up = S.habUp(h), mvd = S.moved[h];
+      g.fillStyle = up ? "rgba(232,236,242,.92)" : mvd ? "rgba(229,87,61,.30)" : "rgba(242,153,74,.22)"; rr(hx, hy, G.W, 190, 14); g.fill();
+      g.strokeStyle = up ? "#AEB5BF" : mvd ? "#E5573D" : "#F2994A"; g.lineWidth = up ? 1 : 2; rr(hx, hy, G.W, 190, 14); g.stroke(); g.lineWidth = 1;
+      g.fillStyle = up ? "#18202C" : "#F3E3D3"; g.font = "16px 'DM Serif Display', Georgia, serif"; g.fillText("Habitat " + (h + 1), hx + 10, hy + 22);
+      g.fillStyle = up ? "#1E7A4D" : mvd ? "#FF9A85" : "#FFC58A"; g.font = "600 10px 'IBM Plex Mono', monospace"; g.textAlign = "right";
+      g.fillText(up ? "RUNNING" : mvd ? "CREW MOVED" : "ON BACKUP", hx + G.W - 8, hy + 22); g.textAlign = "left";
+      SUBS.forEach(function (sub, u) {
+        var yy = hy + 34 + u * 34;
+        g.fillStyle = up ? "#5B6575" : "#C9D2E0"; g.font = "9px 'IBM Plex Mono', monospace"; g.fillText(sub.key, hx + 8, yy + 11);
+        S.mods.filter(function (o) { return o.h === h && o.u === u; }).forEach(function (md, mm) {
+          g.fillStyle = md.state === "wait" ? "#E5573D" : md.state === "swap" ? "#E2B04A" : md.flash > 0 ? "#A8E6C0" : "#43C07A";
+          rr(hx + 34 + mm * 12, yy + 1, 9, 13, 2); g.fill();
+        });
+      });
+      var lvl = S.reserve[h] / RES;
+      g.fillStyle = up ? "#5B6575" : "#C9D2E0"; g.font = "9px 'IBM Plex Mono', monospace"; g.fillText("backup*", hx + 8, hy + 181);
+      g.fillStyle = up ? "#D5D9DF" : "rgba(11,17,29,.5)"; rr(hx + 52, hy + 174, G.W - 62, 8, 3); g.fill();
+      if (lvl > 0) { g.fillStyle = lvl > .6 ? "#43C07A" : lvl > .25 ? "#F2994A" : "#E5573D"; rr(hx + 52, hy + 174, Math.max(4, (G.W - 62) * lvl), 8, 3); g.fill(); }
+    }
+    // tags (age on a clock that stops while paused)
+    var LIFE = 3200;
+    S.tags = S.tags.filter(function (t) { return vclock - t.born < LIFE; });
+    S.tags.forEach(function (t) {
+      var alpha = Math.min(1, (LIFE - (vclock - t.born)) / 600);
+      g.save(); g.globalAlpha = Math.max(0, alpha);
+      g.font = "600 13px 'Source Sans 3', sans-serif"; var w1 = g.measureText(t.a).width;
+      g.font = "12px 'Source Sans 3', sans-serif"; var w2 = t.b ? g.measureText(t.b).width : 0;
+      var w = Math.max(w1, w2) + 18, hgt = t.b ? 38 : 24, x = Math.max(6, Math.min(994 - w, t.x - w / 2)), y = t.y - hgt - 8;
+      g.fillStyle = t.tone === "bad" ? "#3A1A16" : "#14301F"; g.strokeStyle = t.tone === "bad" ? "#E5573D" : "#43C07A";
+      rr(x, y, w, hgt, 6); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(t.x - 6, y + hgt); g.lineTo(t.x, y + hgt + 7); g.lineTo(t.x + 6, y + hgt); g.closePath(); g.fill();
+      g.fillStyle = "#F4F6F9"; g.font = "600 13px 'Source Sans 3', sans-serif"; g.fillText(t.a, x + 9, y + 16);
+      if (t.b) { g.fillStyle = t.tone === "bad" ? "#FFB3A3" : "#A6E9C1"; g.font = "12px 'Source Sans 3', sans-serif"; g.fillText(t.b, x + 9, y + 31); }
+      g.restore();
+    });
+  }
+  function drawChart(cv, series) {
+    var g = cv.getContext("2d"), W = cv.width, H = cv.height, L = 40, R = 10, T = 10, B = 22;
+    g.fillStyle = "#141D2E"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#26344F"; g.fillStyle = "#93A0B5"; g.font = "12px 'IBM Plex Mono', monospace";
+    [0, .5, 1].forEach(function (v) { var y = T + (1 - v) * (H - T - B); g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); g.fillText(Math.round(v * 100) + "%", 2, y + 4); });
+    [0, 90, 180, 270, 365].forEach(function (d) { g.fillText("day " + d, L + d / DAYS * (W - L - R) - (d ? 30 : 0), H - 5); });
+    series.forEach(function (s) {
+      if (!s.hist.length) return;
+      g.beginPath(); s.hist.forEach(function (p, i) { var x = L + p[0] / DAYS * (W - L - R), y = T + (1 - p[1]) * (H - T - B); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+      g.strokeStyle = s.color; g.lineWidth = 2; g.stroke(); g.lineWidth = 1;
+    });
+    g.fillStyle = "#E8ECF2"; g.fillText(series.map(function (s) { return s.label; }).join("   "), L + 6, T + 12);
+  }
+
+  /* ================= SHARED DESIGN CONTROLS ================= */
+  var design = { hab: 5, sp: 0, p: 1, r: 1, stag: false };
+  function designPanel(host, opts) {
+    function ctl(k, label, min, max, hint) { return '<div class="ctrl"><div class="row"><label for="' + host.id + k + '">' + label + '</label><output data-k="' + k + '"></output></div><input id="' + host.id + k + '" type="range" min="' + min + '" max="' + max + '" data-k="' + k + '"><span class="hint">' + hint + '</span></div>'; }
+    host.innerHTML = '<h2>Your base</h2>' +
+      ctl("hab", "Habitats (b)", 1, 5, "Paper's baseline is 5 (implied by Case 16, p. 11).") +
+      ctl("sp", "Spares per part type", 0, 6, "Per tracked part type (demo simplification).") +
+      ctl("p", "Renewal servers on the Moon (p)", 1, 4, "Paper's solutions use 1 (p. 11). 400 kg each (p. 9).") +
+      ctl("r", "Repair servers in orbit (r)", 1, 4, "Paper's solutions use 1 (p. 11). 600 kg each (p. 9).") +
+      (opts.policy ? '<div class="ctrl"><div class="row"><span>First service</span></div><div class="seg" role="group" aria-label="First service"><button type="button" data-pol="0">All at once</button><button type="button" data-pol="1">Staggered</button></div><span class="hint">The brand-new start and staggering are our research questions, not the paper\'s.</span></div>' : "") +
+      '<div class="sub" style="font-size:.85rem">Maintenance mass: <b class="mass" style="color:var(--ink)"></b></div>';
+    host.querySelectorAll("input[data-k]").forEach(function (el) { el.addEventListener("input", function () { design[el.dataset.k] = +el.value; syncPanels(); opts.onChange(); }); });
+    host.querySelectorAll("[data-pol]").forEach(function (b) { b.addEventListener("click", function () { design.stag = b.dataset.pol === "1"; syncPanels(); opts.onChange(); }); });
+  }
+  function syncPanels() {
+    document.querySelectorAll("input[data-k]").forEach(function (el) { el.value = design[el.dataset.k]; });
+    document.querySelectorAll("output[data-k]").forEach(function (o) { o.textContent = design[o.dataset.k]; });
+    document.querySelectorAll("[data-pol]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.pol === "1") === design.stag)); });
+    document.querySelectorAll(".mass").forEach(function (m) { m.textContent = Math.round(designMass(design)).toLocaleString() + " kg"; });
+  }
+  function cfgOf(stag) { return { hab: design.hab, sp: design.sp, p: design.p, r: design.r, stag: stag === undefined ? design.stag : stag, seed: 12345 }; }
+
+  /* ================= GUIDED MODE ================= */
+  var G = { S: null, running: false, mult: 0.5, explain: true, tags: true, log: [], pending: [], runs: [] };
+  var cvG = document.getElementById("cvG"), chG = document.getElementById("chG"), explainEl = document.getElementById("explain"), playG = document.getElementById("bPlayG");
+  var vclock = 0;
+  function resetG() { G.S = makeSim(cfgOf()); G.running = false; playG.textContent = "Play"; G.log = []; G.pending = []; renderLog(); hideExplain(); paintG(); }
+  var ROUTINE = { pm: 1, cm: 1, back: 1, shelf: 1, habup: 1 };
+  function addTag(S, at, a, b, tone, kind) {
+    if (S === G.S && !G.tags) return;
+    if (S.quiet && ROUTINE[kind]) return;   // side by side: only the important tags, so the two pictures stay readable
+    var same = S.tags.filter(function (t) { return Math.abs(t.x - at[0]) < 5; }).length;
+    S.tags.push({ x: at[0], y: at[1] - same * 34, a: a, b: b, tone: tone, born: vclock }); if (S.tags.length > 10) S.tags.shift();
+  }
+  function addLog(t, text, tone) { G.log.unshift({ d: Math.floor(t), text: text, tone: tone }); if (G.log.length > 40) G.log.pop(); renderLog(); }
+  function renderLog() {
+    var ul = document.getElementById("log"); ul.innerHTML = "";
+    if (!G.log.length) { ul.innerHTML = '<li><span class="d">—</span><span class="info">Press a TRY button or Play.</span></li>'; return; }
+    G.log.forEach(function (it) { var li = document.createElement("li"), d = document.createElement("span"), t = document.createElement("span"); d.className = "d"; d.textContent = "d " + it.d; t.className = it.tone; t.textContent = it.text; li.appendChild(d); li.appendChild(t); ul.appendChild(li); });
+  }
+  // Turn a sim's raw events into tags (both modes) and, for the guided sim, log lines and explain cards.
+  function processEvents(S, guided) {
+    if (!S.ev.length) return;
+    var groups = {}, order = [];
+    S.ev.forEach(function (e) { var key = [e.k, e.h, e.u, e.spare ? 1 : 0, e.via].join("|"); if (!groups[key]) { groups[key] = { e: e, n: 0 }; order.push(key); } groups[key].n++; });
+    var evs = S.ev; S.ev = [];
+    order.forEach(function (key) {
+      var gp = groups[key], e = gp.e, n = gp.n, s = e.u >= 0 ? SUBS[e.u].key : "";
+      if (e.k === "pm" || e.k === "cm") {
+        var a = e.k === "pm" ? (n > 1 ? n + " " + s + " parts due" : s + " part due") : (n > 1 ? n + " " + s + " broke" : s + " part broke");
+        addTag(S, habAnchor(S, e.h), a, e.spare ? "spare fitted" : "no spare: off", e.spare ? "good" : "bad", e.k);
+        if (guided) addLog(e.t, "Habitat " + (e.h + 1) + ": " + a + " → " + (e.k === "pm" ? "renewal shop on the Moon" : "repair shop in Earth orbit") + "; " + (e.spare ? "spare being fitted." : "no spare, module off."), e.spare ? "good" : "bad");
+      } else if (e.k === "back") {
+        addTag(S, habAnchor(S, e.h), n > 1 ? n + " parts back" : "Part back", e.via === "pm" ? "renewed on the Moon" : "repaired in orbit", "good", "back");
+        if (guided) addLog(e.t, "Habitat " + (e.h + 1) + ": a " + (e.via === "pm" ? "renewed" : "repaired") + " " + s + " part arrived; fitting it now.", "good");
+      } else if (e.k === "shelf") {
+        addTag(S, [95, 386], "Part back on the shelf", e.via === "pm" ? "renewed" : "repaired", "good", "shelf");
+        if (guided) addLog(e.t, "A " + (e.via === "pm" ? "renewed" : "repaired") + " " + s + " part went onto the spares shelf.", "good");
+      } else if (e.k === "habdown") {
+        addTag(S, habAnchor(S, e.h), "ON BACKUP", "no " + s + " working", "bad");
+        if (guided) addLog(e.t, "Habitat " + (e.h + 1) + " is ON BACKUP: no " + s + " module working.", "bad");
+      } else if (e.k === "habup") {
+        addTag(S, habAnchor(S, e.h), "Running again", "", "good", "habup");
+        if (guided) addLog(e.t, "Habitat " + (e.h + 1) + " running again.", "good");
+      } else if (e.k === "moved") {
+        addTag(S, habAnchor(S, e.h), "BACKUP EMPTY", "crew must leave", "bad");
+        if (guided) addLog(e.t, "Habitat " + (e.h + 1) + ": backup reserves ran out. The crew would need another safe place to live.", "bad");
+      } else if (e.k === "renq") {
+        addTag(S, [95, 300], "Renewal shop busy", e.n + " parts waiting", "bad");
+        if (guided) addLog(e.t, "Renewal shop on the Moon: " + e.n + " parts waiting.", "bad");
+      } else if (e.k === "repq") {
+        addTag(S, [REPSHOP.x, REPSHOP.y + 60], "Over the 20-part limit", e.n + " parts (demo keeps them)", "bad");
+        if (guided) addLog(e.t, "Repair shop in orbit holds " + e.n + " parts, more than the paper's 20-part capacity (q = 20, p. 9). The demo does not turn parts away.", "bad");
+      }
+    });
+    if (guided) milestones(S, evs);
+  }
+  function milestones(S, evs) {
+    function once(id, cond, title, body) { if (!S.seen["m" + id] && cond) { S.seen["m" + id] = 1; G.pending.push({ title: title, body: body, t: S.t }); } }
+    var pm = evs.filter(function (e) { return e.k === "pm"; });
+    once("pm", pm.length > 0, pm.length > 4 ? pm.length + " parts came due for service around now" : "A part came due for service",
+      "Each worn part is taken out and sent to the renewal shop, here on the Moon (the paper's Fig. 2, p. 4). One server renews about one part per day.");
+    once("cm", evs.some(function (e) { return e.k === "cm"; }), "A part broke",
+      "Broken parts go by cargo vehicle to the repair shop in Earth orbit (Fig. 2, p. 4): 5 days each way plus about 3 days of repair (p. 9).");
+    once("off", evs.some(function (e) { return (e.k === "pm" || e.k === "cm") && !e.spare; }), "No spare on the shelf",
+      "The module stays off (red) until a renewed or repaired part of the same type comes back. The paper measures this wait with its turnaround times (eqs 10, 14 and 18, pp. 5–6).");
+    once("spare", evs.some(function (e) { return (e.k === "pm" || e.k === "cm") && e.spare; }), "A spare is being fitted",
+      "Fitting takes the hands-on replacement time from Table I (p. 9): 4.8 h for part (2,1), 14 h for part (3,4). The module is briefly off (amber).");
+    var rq = evs.filter(function (e) { return e.k === "renq"; })[0];
+    once("renq", !!rq, "The renewal shop is overloaded", rq ? rq.n + " worn parts are waiting. With one server at about one part per day, the line takes weeks to clear." : "");
+    var hd = evs.filter(function (e) { return e.k === "habdown"; })[0];
+    once("habdown", !!hd, hd ? "Habitat " + (hd.h + 1) + " is on backup" : "", hd ? "None of its " + SUBS[hd.u].name.toLowerCase() + " modules is working. One working module per subsystem is enough (k = 1, p. 9), so this happens only when all of them are off. The crew lives on stored reserves for now (our illustration: the bar at the bottom)." : "");
+    var mv = evs.filter(function (e) { return e.k === "moved"; })[0];
+    once("moved", !!mv, mv ? "Habitat " + (mv.h + 1) + " ran out of backup" : "", "In real life the crew would need another safe place to live. A good design must never get here. (The reserve bar and its 10 days are our illustration; the paper does not model reserves.)");
+    once("back", evs.some(function (e) { return e.k === "back"; }), "A part came back", "The module that was waiting for it is being fitted now.");
+    if (evs.some(function (e) { return e.k === "end"; })) {
+      var u = S.uptime(), ok = u >= TARGET;
+      G.pending.push({ end: true, t: S.t, title: (ok ? "✅ " : "❌ ") + "Life support up " + fmtUp(u) + "% of the year",
+        body: "The paper's Table VI design point is 99.99% (on average about 53 minutes per habitat per year without full life support). " + (ok ? "This run meets it." : "This run misses it.") + (S.movedN ? " Backup ran out " + S.movedN + " time" + (S.movedN > 1 ? "s" : "") + "." : "") + " Your run is logged below." });
+      logRunG(S);
+    }
+    if (G.explain && G.pending.length && explainEl.hidden) showNext();
+    else if (!G.explain) { G.pending = G.pending.filter(function (p) { return p.end; }); if (G.pending.length && explainEl.hidden) showNext(); }
+  }
+  function showNext() {
+    var p = G.pending.shift(); if (!p) return;
+    G.running = false; playG.textContent = "Play"; playG.disabled = true;
+    document.getElementById("exK").textContent = "DAY " + Math.floor(p.t) + " · PAUSED";
+    document.getElementById("exH").textContent = p.title; document.getElementById("exP").textContent = p.body;
+    document.getElementById("exGo").textContent = p.end ? "OK" : "Continue"; document.getElementById("exOff").hidden = !!p.end;
+    explainEl.hidden = false; document.getElementById("exGo").focus({ preventScroll: true });
+  }
+  function hideExplain() { var had = explainEl.contains(document.activeElement); explainEl.hidden = true; playG.disabled = false; if (had) playG.focus({ preventScroll: true }); }
+  document.getElementById("exGo").addEventListener("click", function () { hideExplain(); if (G.pending.length) { showNext(); return; } if (!G.S.done) { G.running = true; playG.textContent = "Pause"; } });
+  document.getElementById("exOff").addEventListener("click", function () { G.explain = false; document.getElementById("inExplain").checked = false; G.pending = G.pending.filter(function (p) { return p.end; }); hideExplain(); if (!G.S.done) { G.running = true; playG.textContent = "Pause"; } });
+  document.getElementById("inExplain").addEventListener("change", function (e) {
+    G.explain = e.target.checked;
+    if (!G.explain) { G.pending = G.pending.filter(function (p) { return p.end; }); if (!explainEl.hidden && document.getElementById("exGo").textContent !== "OK") { hideExplain(); if (!G.S.done) { G.running = true; playG.textContent = "Pause"; } } }
+  });
+  document.getElementById("inTags").addEventListener("change", function (e) { G.tags = e.target.checked; if (!G.tags) G.S.tags = []; });
+  function logRunG(S) {
+    G.runs.push({ pol: S.c.stag ? "Staggered" : "All at once", sp: S.c.sp, srv: S.c.p + " · " + S.c.r, up: S.uptime(), mv: S.movedN, mass: designMass(S.c) });
+    var tb = document.getElementById("runsG"); tb.innerHTML = "";
+    G.runs.slice().reverse().forEach(function (r, i) {
+      var tr = document.createElement("tr");
+      [G.runs.length - i, r.pol, r.sp, r.srv, fmtUp(r.up) + "%", r.up >= TARGET ? "✅ yes" : "❌ no", r.mv, Math.round(r.mass).toLocaleString() + " kg"].forEach(function (v) { var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+  function readoutG() {
+    var S = G.S, u = S.uptime();
+    document.getElementById("gDay").textContent = Math.floor(S.t);
+    document.getElementById("gUp").textContent = fmtUp(u) + "%"; document.getElementById("gUpBox").className = "ro " + (u < TARGET ? "bad" : "good");
+    document.getElementById("gQ").textContent = S.nRen() + " · " + S.nRep(); document.getElementById("gQBox").className = "ro " + (S.ren.q.length >= 10 || S.nRep() > QCAP ? "bad" : "");
+    document.getElementById("gS").textContent = S.shelfN();
+  }
+  function paintG() { draw(cvG, G.S, vclock); drawChart(chG, [{ hist: G.S.hist, color: "#43C07A", label: "habitats fully working" }]); readoutG(); }
+  playG.addEventListener("click", function () { if (!explainEl.hidden) return; if (G.S.done) resetG(); G.running = !G.running; playG.textContent = G.running ? "Pause" : "Play"; });
+  document.getElementById("bResetG").addEventListener("click", resetG);
+  document.querySelectorAll(".step").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var s = b.dataset.step;
+      design.hab = 5; design.p = 1; design.r = 1; design.sp = s === "3" ? 2 : 0; design.stag = s === "2"; syncPanels();
+      document.querySelectorAll(".step").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      resetG(); setSpeed("G", 0.5); G.explain = true; document.getElementById("inExplain").checked = true;
+      G.running = true; playG.textContent = "Pause";
+      document.querySelector("#modeG .stage").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+
+  /* ================= SIDE-BY-SIDE MODE ================= */
+  var D = { L: null, R: null, running: false, mult: 1 };
+  var cvL = document.getElementById("cvL"), cvR = document.getElementById("cvR"), chS = document.getElementById("chS"), playS = document.getElementById("bPlayS");
+  function resetS() { D.L = makeSim(cfgOf(false)); D.R = makeSim(cfgOf(true)); D.L.quiet = D.R.quiet = true; D.running = false; playS.textContent = "Play both"; paintS(); }
+  function paintS() {
+    draw(cvL, D.L, vclock); draw(cvR, D.R, vclock);
+    drawChart(chS, [{ hist: D.L.hist, color: "#E5573D", label: "red: all at once" }, { hist: D.R.hist, color: "#43C07A", label: "green: staggered" }]);
+    [["l", D.L], ["r", D.R]].forEach(function (pr) {
+      var u = pr[1].uptime();
+      document.getElementById(pr[0] + "Up").textContent = fmtUp(u) + "%"; document.getElementById(pr[0] + "UpBox").className = "ro " + (u < TARGET ? "bad" : "good");
+      document.getElementById(pr[0] + "Q").textContent = pr[1].nRen() + " · " + pr[1].nRep();
+      document.getElementById(pr[0] + "Mv").textContent = pr[1].movedN;
+    });
+    document.getElementById("dayS").textContent = "Day " + Math.floor(D.L.t) + (D.L.done ? " · year done" : "");
+  }
+  playS.addEventListener("click", function () { if (D.L.done) resetS(); D.running = !D.running; playS.textContent = D.running ? "Pause" : "Play both"; });
+  document.getElementById("bResetS").addEventListener("click", resetS);
+
+  /* ================= CHALLENGE MODE ================= */
+  var C = { tries: [], lightest: null, lightestKey: null, level: 1 };
+  var MISSION = {
+    1: "Keep life support up at least <b>99.99%</b> of the first year (the paper's Table VI design point, p. 11) with as <b>little maintenance mass</b> as you can.",
+    2: "First service must happen <b>all at once</b> (say, a planned shutdown; our scenario, not the paper's). Make sure <b>no habitat's backup ever runs out</b>, with as <b>little maintenance mass</b> as you can."
+  };
+  function meets(S, lv) { return lv === 1 ? S.uptime() >= TARGET : S.movedN === 0; }
+  function levelCfg(lv) { var c = cfgOf(); if (lv === 2) c.stag = false; return c; }
+  function setLevel(lv) {
+    C.level = lv; document.getElementById("missionText").innerHTML = MISSION[lv];
+    document.querySelectorAll("#levels button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.lv === lv)); });
+    document.querySelectorAll("#designC [data-pol]").forEach(function (b) { b.disabled = lv === 2; });
+    if (lv === 2) { design.stag = false; syncPanels(); }
+  }
+  document.querySelectorAll("#levels button").forEach(function (b) { b.addEventListener("click", function () { setLevel(+b.dataset.lv); }); });
+  // The lightest design in the demo's search range that meets the target, for the current number of habitats.
+  function lightestFor(hab, lv) {
+    var best = Infinity;
+    for (var st = 0; st < (lv === 2 ? 1 : 2); st++) for (var sp = 0; sp <= 6; sp++) for (var p = 1; p <= 4; p++) for (var r = 1; r <= 4; r++) {
+      var c = { hab: hab, sp: sp, p: p, r: r, stag: !!st, seed: 12345 }, m = designMass(c);
+      if (m >= best) continue;
+      if (meets(runYear(c), lv)) best = m;
+    }
+    return best;
+  }
+  function runChallenge() {
+    var key = design.hab + "/" + C.level;
+    if (C.lightestKey !== key) { C.lightest = lightestFor(design.hab, C.level); C.lightestKey = key; }
+    var c = levelCfg(C.level), S = runYear(c), u = S.uptime(), ok = meets(S, C.level), mass = designMass(c);
+    C.tries.push({ lv: C.level, pol: c.stag ? "Staggered" : "All at once", sp: c.sp, srv: c.p + " · " + c.r, up: u, ok: ok, mass: mass });
+    var stars = !ok ? "☆☆☆" : mass <= C.lightest ? "★★★" : mass <= C.lightest * 1.25 ? "★★☆" : "★☆☆";
+    var v = document.getElementById("verdictC"); v.className = "verdict " + (ok ? "ok" : "no"); v.innerHTML = "";
+    function add(tag, cls, text) { var el = document.createElement(tag); if (cls) el.className = cls; el.textContent = text; v.appendChild(el); }
+    add("b", "big", C.level === 1 ? (ok ? "✅ Meets 99.99%: " : "❌ Misses 99.99%: ") + fmtUp(u) + "% up" : (ok ? "✅ Backup never ran out" : "❌ Backup ran out " + S.movedN + " time" + (S.movedN > 1 ? "s" : "")) + " · " + fmtUp(u) + "% up");
+    add("span", "", "Maintenance mass " + Math.round(mass).toLocaleString() + " kg" + (C.level === 1 && S.movedN ? " · backup ran out " + S.movedN + " time" + (S.movedN > 1 ? "s" : "") : ""));
+    add("span", "stars", stars);
+    add("span", "sub", !ok ? (C.level === 1 ? "Not there yet. Try spreading the first service, or adding a spare or a server." : "Not there yet. Which shop is the bottleneck when everything comes due at once?") : stars === "★★★" ? "As light as the lightest design we found in the demo. Well done." : "Done. Can you make it lighter?");
+    var tb = document.getElementById("runsC"); tb.innerHTML = "";
+    C.tries.slice().reverse().forEach(function (r, i) {
+      var tr = document.createElement("tr");
+      [C.tries.length - i, r.lv, r.pol, r.sp, r.srv, fmtUp(r.up) + "%", r.ok ? "✅" : "❌", Math.round(r.mass).toLocaleString() + " kg"].forEach(function (x) { var td = document.createElement("td"); td.textContent = x; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  }
+  document.getElementById("bRunC").addEventListener("click", runChallenge);
+  document.getElementById("bWatchC").addEventListener("click", function () { selectTab("G"); resetG(); G.running = true; playG.textContent = "Pause"; });
+
+  /* ================= TABS, SPEED, LOOP ================= */
+  var mode = "G";
+  function selectTab(m) {
+    mode = m;
+    ["G", "S", "C"].forEach(function (k) { document.getElementById("tab" + k).setAttribute("aria-selected", String(k === m)); document.getElementById("mode" + k).hidden = k !== m; });
+    G.running = false; playG.textContent = "Play"; D.running = false; playS.textContent = "Play both";
+    if (m === "S") resetS();
+    if (m === "G") resetG();
+  }
+  ["G", "S", "C"].forEach(function (k) { document.getElementById("tab" + k).addEventListener("click", function () { selectTab(k); }); });
+  function setSpeed(which, m) {
+    (which === "G" ? G : D).mult = m;
+    document.querySelectorAll("#mode" + which + " .speeds button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.s === m)); });
+    if (which === "G") document.getElementById("oSpeedG").textContent = m + "x";
+  }
+  document.querySelectorAll("#modeG .speeds button").forEach(function (b) { b.addEventListener("click", function () { setSpeed("G", +b.dataset.s); }); });
+  document.querySelectorAll("#modeS .speeds button").forEach(function (b) { b.addEventListener("click", function () { setSpeed("S", +b.dataset.s); }); });
+
+  var last = 0;
+  function frame(ts) {
+    var dtReal = Math.min(0.1, Math.max(0, (ts - last) / 1000)); last = ts;
+    if (mode === "G") {
+      if (G.running) {
+        vclock += dtReal * 1000;
+        var sd = dtReal * BASE_SPEED * G.mult, n = Math.max(1, Math.ceil(sd / DT));
+        for (var i = 0; i < n && G.running; i++) { G.S.step(sd / n); processEvents(G.S, true); if (G.S.done) { G.running = false; playG.textContent = "Play"; } }
+      }
+      paintG();
+    } else if (mode === "S") {
+      if (D.running) {
+        vclock += dtReal * 1000;
+        var sd2 = dtReal * BASE_SPEED * D.mult, n2 = Math.max(1, Math.ceil(sd2 / DT));
+        for (var j = 0; j < n2; j++) { D.L.step(sd2 / n2); D.R.step(sd2 / n2); processEvents(D.L, false); processEvents(D.R, false); }
+        if (D.L.done && D.R.done) { D.running = false; playS.textContent = "Play again"; }
+      }
+      paintS();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  designPanel(document.getElementById("designG"), { policy: true, onChange: function () { document.querySelectorAll(".step").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); resetG(); } });
+  designPanel(document.getElementById("designS"), { policy: false, onChange: resetS });
+  designPanel(document.getElementById("designC"), { policy: true, onChange: function () {} });
+  syncPanels(); setLevel(1); resetG();
+  window.__sim = { makeSim: makeSim, runYear: runYear, design: design, designMass: designMass, lightestFor: lightestFor, meets: meets, POOLS: POOLS, G: G, process: processEvents };   // test hook
+  requestAnimationFrame(frame);
+})();
+</script>
