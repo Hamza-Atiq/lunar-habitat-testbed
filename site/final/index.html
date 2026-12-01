@@ -221,7 +221,7 @@ footer a { color: var(--night-mute); }
     <details><summary>Show the details: wear-out curves, the 24 parts, symbols</summary><div class="in">
       <h3>Parts wear out <span class="tag p">p. 4, 9</span></h3>
       <div class="eq">R(t) = exp(−(α·t)^β)   chance a part still works at age t, eq. (2)</div>
-      <div class="art"><svg id="weib" viewBox="0 0 520 250" role="img" aria-label="Survival curves of parts (2,1) and (3,4)"></svg><div class="cap">Computed from Table I. β above 1 means wear-out.</div></div>
+      <div class="art"><svg id="weib" viewBox="0 0 520 266" role="img" aria-label="Survival curves of parts (2,1) and (3,4)"></svg><div class="cap">Computed from Table I. β above 1 means wear-out.</div></div>
       <h3>From parts to a habitat <span class="tag p">p. 6</span></h3>
       <div class="eq">module = product of its parts (15) · system = at least k of n modules (16) · habitat = product of systems (17)</div>
       <p>Modules are assumed to fail independently. Shared power or cooling would make the result "optimistic or upper bound" (p. 6).</p>
@@ -509,7 +509,7 @@ footer a { color: var(--night-mute); }
     <a class="back" href="#home">← All topics</a>
     <h1>Play the game <span class="tag x">Our extension</span></h1>
     <p class="lead">Run a small Moon base: two shops, a spares shelf, five habitats. Watch the rush when everything is due at once.</p>
-    <div class="art"><svg class="pic" data-pic="dots" viewBox="0 0 460 210" role="img" aria-label="Four ways to pick each part's first service time"></svg><div class="cap">Schematic: four ways to pick each part's first service time.</div></div>
+    <div class="art"><svg class="pic" data-pic="dots" viewBox="0 0 460 272" role="img" aria-label="Four ways to pick each part's first service time"></svg><div class="cap">Schematic: four ways to pick each part's first service time.</div></div>
     <ul class="pts">
       <li>Guided tour with pauses that explain each moment, speeds 0.2× to 5×.</li>
       <li>Side by side: all at once versus staggered.</li>
@@ -647,11 +647,11 @@ var pics = {
     box(790, 190, 140, 70, "Spares shelf", "per kind of part", "#FFFFFF");
     box(600, 300, 150, 70, "Renewal shop", "on the Moon", "#E3EDF9");
     arr("M95,300 C95,200 160,110 245,100", "#18202C", "ahk", "Launch 1: repair equipment", 140, 215, "start");
-    arr("M170,350 C330,410 470,330 556,300", "#18202C", "ahk", "Launch 2: habitats, spares, renewal shop, cargo vehicle", 260, 405, "start");
+    arr("M170,350 C330,410 470,330 556,300", "#18202C", "ahk", "Launch 2: habitats, spares, renewal shop, cargo vehicle", 200, 405, "start");
     arr("M650,140 L650,295", "#1F5FA8", "ahb", "PM: part due", 643, 230, "end");
     arr("M750,330 C800,330 850,300 858,265", "#1F5FA8", "ahb", "renewed", 830, 320, "start");
     arr("M790,215 C760,190 760,140 755,115", "#18202C", "ahk", "spare in", 800, 160, "start");
-    arr("M600,95 C520,80 480,85 445,92", "#A2421F", "ahr", "CM: broken part, by cargo vehicle", 520, 50);
+    arr("M600,95 C520,80 480,85 445,92", "#A2421F", "ahr", "CM: broken part, by cargo vehicle", 445, 46);
     arr("M445,120 C560,170 700,225 785,225", "#A2421F", "ahr", "repaired, flown back", 470, 175);
   },
   goals: function (s) {
@@ -664,10 +664,13 @@ var pics = {
     el("rect", { x: 610, y: 170, width: 130, height: 86, rx: 8, fill: "#E2F2E9", stroke: "#1E7A4D" }, s);
     txt(s, 675, 205, "Most uptime", { "text-anchor": "middle", "font-family": "DM Serif Display, Georgia, serif", "font-size": 21 });
     txt(s, 675, 232, "life support on", { "text-anchor": "middle", "font-size": 13, fill: "#5B6575" });
-    ["backups", "spares", "replacement ages", "shop servers", "route", "stages", "fuels"].forEach(function (w, i) {
-      var x = 250 + (i % 4) * 85, y = 40 + Math.floor(i / 4) * 44;
-      el("rect", { x: x - 40, y: y, width: 80 + (w.length > 8 ? 30 : 0), height: 28, rx: 14, fill: "#FFF3D6", stroke: "#E2B04A" }, s);
-      txt(s, x + (w.length > 8 ? 15 : 0), y + 19, w, { "text-anchor": "middle", "font-size": 13 });
+    [["backups", "spares", "replacement ages", "shop servers"], ["route", "stages", "fuels"]].forEach(function (row, j) {
+      var ws = row.map(function (w) { return w.length * 7.4 + 26; }), gap = 10, tot = ws.reduce(function (a, b) { return a + b; }, 0) + gap * (row.length - 1), x = 400 - tot / 2, y = 40 + j * 44;
+      row.forEach(function (w, i) {
+        el("rect", { x: x, y: y, width: ws[i], height: 28, rx: 14, fill: "#FFF3D6", stroke: "#E2B04A" }, s);
+        txt(s, x + ws[i] / 2, y + 19, w, { "text-anchor": "middle", "font-size": 13 });
+        x += ws[i] + gap;
+      });
     });
     txt(s, 400, 140, "decided together", { "text-anchor": "middle", "font-size": 13, fill: "#5B6575", "font-family": "IBM Plex Mono, monospace" });
   },
@@ -738,10 +741,10 @@ var pics = {
   dots: function (s) {
     clear(s);
     var N = 10, X0 = 120, W = 320, rows = [["All at once", function () { return 1; }], ["Spread evenly", function (j) { return (j + 1) / N; }], ["By habitat", function (j) { return (Math.floor(j / 2) + 1) / 5; }], ["Random", function (j) { return [.83, .21, .57, .94, .38, .12, .69, .46, .77, .29][j]; }]];
-    rows.forEach(function (r, i) { var y = 32 + i * 44, seen = {}; txt(s, 0, y + 4, r[0], { "font-size": 13 });
+    rows.forEach(function (r, i) { var y = 92 + i * 44, seen = {}; txt(s, 0, y + 4, r[0], { "font-size": 13 });
       el("line", { x1: X0, x2: X0 + W, y1: y, y2: y, stroke: "#B8BFC9" }, s);
       for (var j = 0; j < N; j++) { var f = r[1](j), k = f.toFixed(3), off = (seen[k] = (seen[k] || 0) + 1) - 1; el("circle", { cx: X0 + f * W, cy: y - off * 7, r: 4.5, fill: "#8A5F0E" }, s); } });
-    [["0", 0], ["½ interval", .5], ["normal interval", 1]].forEach(function (a) { txt(s, X0 + a[1] * W, 204, a[0], { fill: "#5B6575", "font-size": 11, "font-family": "IBM Plex Mono, monospace", "text-anchor": a[1] === 1 ? "end" : "middle" }); });
+    [["0", 0], ["½ interval", .5], ["normal interval", 1]].forEach(function (a) { txt(s, X0 + a[1] * W, 264, a[0], { fill: "#5B6575", "font-size": 11, "font-family": "IBM Plex Mono, monospace", "text-anchor": a[1] === 1 ? "end" : "middle" }); });
   },
   sliders: function (s) {
     clear(s);
@@ -764,10 +767,10 @@ var pics = {
 
 function weibull() {
   var s = $("#weib"); clear(s);
-  var W = 520, H = 250, L = 46, B = 34, xs = function (t) { return L + t / 5 * (W - L - 12); }, ys = function (r) { return H - B - r * (H - B - 14); };
+  var W = 520, H = 266, L = 46, B = 40, xs = function (t) { return L + t / 5 * (W - L - 12); }, ys = function (r) { return H - B - r * (H - B - 14); };
   for (var r = 0; r <= 1.0001; r += .25) { el("line", { x1: L, x2: W - 12, y1: ys(r), y2: ys(r), stroke: "#E3E6EB" }, s); txt(s, L - 6, ys(r) + 4, r.toFixed(2), { "text-anchor": "end", "font-size": 11, fill: "#5B6575" }); }
   for (var t = 0; t <= 5; t++) txt(s, xs(t), H - B + 16, String(t), { "text-anchor": "middle", "font-size": 11, fill: "#5B6575" });
-  txt(s, (W + L) / 2, H - 4, "years in service", { "text-anchor": "middle", "font-size": 12, fill: "#5B6575" });
+  txt(s, (W + L) / 2, H - 6, "years in service", { "text-anchor": "middle", "font-size": 12, fill: "#5B6575" });
   [["2,1", "#A2421F"], ["3,4", "#1F5FA8"]].forEach(function (c) { var a = T1[c[0]][2], b = T1[c[0]][3], d = "";
     for (var i = 0; i <= 100; i++) { var tt = i / 20; d += (i ? "L" : "M") + xs(tt).toFixed(1) + "," + ys(Math.exp(-Math.pow(a * tt, b))).toFixed(1); }
     el("path", { d: d, fill: "none", stroke: c[1], "stroke-width": 2.6 }, s); });
